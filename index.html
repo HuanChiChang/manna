@@ -131,7 +131,10 @@ select{min-height:48px;border:2px solid #c9a866;border-radius:14px;background:va
 #die.spin{animation:roll 1.5s linear}
 @keyframes roll{0%{transform:none;animation-timing-function:ease-out}10%{transform:translate(0,3px) scale(1.12,.84);animation-timing-function:ease-out}28%{transform:translate(28cqw,-10px) rotate(230deg);animation-timing-function:ease-in}44%{transform:translate(54cqw,4px) rotate(430deg) scale(1.08,.9);animation-timing-function:ease-out}56%{transform:translate(calc(100cqw - 104px),-16px) rotate(600deg);animation-timing-function:ease-in-out}72%{transform:translate(48cqw,4px) rotate(470deg) scale(1.05,.94);animation-timing-function:ease-out}84%{transform:translate(20cqw,-8px) rotate(390deg);animation-timing-function:ease-in}94%{transform:translate(0,2px) rotate(360deg) scale(1.1,.88)}100%{transform:rotate(360deg)}}
 #luckt.open{animation:flip .55s cubic-bezier(.2,.8,.3,1)}@keyframes flip{from{clip-path:inset(0 0 100% 0);transform:translateY(-14px)}to{clip-path:inset(0);transform:none}}
-#luckt{display:grid;gap:8px}#luckt:empty{display:none}#luckt h3{margin:0;font-weight:400;font-size:28px;line-height:1.25}#luckt .ref{color:#ffd98a;font-size:20px}#luckt div{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}#luckt button{color:var(--ink)}#luckt button,#luckt .main{box-shadow:0 4px 0 #123f46}#luckt .main{color:#fff}
+#luckt{display:grid;gap:18px}#luckt aside{display:grid;gap:8px;align-content:start}#luckt article{background:#fffdf5;color:var(--ink);border-radius:16px;padding:16px 18px;font-size:20px;line-height:1.75;min-width:0}#luckt article>p{margin:0 0 6px}#luckt article sup{font-size:13px;color:#9a3521;margin-right:4px;line-height:0}#luckt article small{display:block;font-size:14px;color:#6b4d2a;margin-top:8px}
+#vv{overflow:hidden;position:relative}#vv.cut{max-height:330px}#vv.cut::after{content:'';position:absolute;inset:auto 0 0;height:70px;background:linear-gradient(#fffdf500,#fffdf5)}#luckt article button{background:var(--sand);margin-top:8px;box-shadow:0 4px 0 #d3b780}
+@container (min-width:620px){#luckt:has(article){grid-template-columns:minmax(0,4fr) minmax(0,7fr);align-items:start}}
+#luckt:empty{display:none}#luckt h3{margin:0;font-weight:400;font-size:28px;line-height:1.25}#luckt .ref{color:#ffd98a;font-size:20px}#luckt div{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}#luckt button{color:var(--ink)}#luckt button,#luckt .main{box-shadow:0 4px 0 #123f46}#luckt .main{color:#fff}
 #words{font-size:22px}
 .track{height:22px;border-radius:11px;background:#5f9aa9;overflow:hidden}.track i{display:block;height:100%;width:0;background:var(--cream);transition:width .5s}
 </style>
@@ -289,19 +292,25 @@ const PIP=[[],[[30,30]],[[17,17],[43,43]],[[17,17],[30,30],[43,43]],[[17,17],[43
 const face=n=>{$('pips').innerHTML=PIP[n].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5.4"/>`).join('')};
 const named=x=>{const o=one(x);return o.includes(':')?o:o+(x.book==='詩篇'?' 篇':' 章')};
 let rolling=false;
+let verses=null;const loadV=()=>verses??=fetch('verses.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{verses=null;return null});
+// 和合本經文。太長就先收起來，按一下看全部
+async function scripture(x){
+ const d=await loadV(),l=d&&d[`${x.book} ${x.a}:${x.v}-${x.b}:${x.w}`],a=document.createElement('article');if(!l){const p=document.createElement('p');p.textContent='經文現在載入不了，請重新整理再試，或先用自己的聖經。';a.append(p);return a}
+ const v=document.createElement('div');v.id='vv';v.style.display='block';let c=0;for(const[ch,n,t]of l){const p=document.createElement('p'),s=document.createElement('sup');s.textContent=ch!==c&&x.a!==x.b?ch+':'+n:n;c=ch;p.append(s,t);v.append(p)}
+ const m=document.createElement('small');m.textContent='和合本';a.append(v,m);a.fit=()=>{if(v.scrollHeight>430){v.className='cut';const b=document.createElement('button');b.textContent='看全部經文';b.onclick=()=>{v.className='';b.remove()};v.after(b)}};return a}
 function rollDie(){
- if(rolling)return;rolling=true;const box=$('luckt'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ if(rolling)return;rolling=true;loadV();const box=$('luckt'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
  // 60 段都出現過才會重複
  let left=LUCK.map((_,i)=>i).filter(i=>!(S.seen||[]).includes(i));if(!left.length){const l=(S.seen||[]).at(-1);S.seen=[];left=LUCK.map((_,i)=>i).filter(i=>i!==l)}
  const i=left[Math.floor(Math.random()*left.length)];S.seen=[...(S.seen||[]),i];save();
  box.replaceChildren();$('rl').textContent='骰子滾動中…';box.classList.remove('open');void $('die').getBoundingClientRect();if(!calm){$('die').classList.add('spin');$('luck').classList.add('rolling')}else $('die').animate([{transform:'none'},{transform:'translateY(-5px) rotate(-14deg)'},{transform:'rotate(12deg)'},{transform:'translateY(-3px) rotate(-8deg)'},{transform:'none'}],{duration:700,easing:'ease-in-out'});
  let was=0,stop=false;const turn=w=>{if(stop)return;let n;do n=1+Math.floor(Math.random()*6);while(n===was);face(was=n);setTimeout(()=>turn(w*1.16),w)};turn(80);
- setTimeout(()=>{stop=true;face(1+i%6);$('die').classList.remove('spin');$('luck').classList.remove('rolling');try{navigator.vibrate?.(25)}catch{}rolling=false;$('rl').textContent='再擲一次';
-  const[book,a,b,v,w,title,why]=LUCK[i],x={book,a,b,v,w},n=count(x),el=(k,t,c)=>{const e=document.createElement(k);e.textContent=t;if(c)e.className=c;return e},row=document.createElement('div'),old=S.reads.filter(r=>r.book);
-  const use=(l,t)=>{S.reads=l;touch();chaps();all();box.replaceChildren(el('p','填好了：'+t));$('rl').textContent='再擲一次'};
+ setTimeout(async()=>{stop=true;face(1+i%6);$('die').classList.remove('spin');$('luck').classList.remove('rolling');try{navigator.vibrate?.(25)}catch{}rolling=false;$('rl').textContent='再擲一次';
+  const[book,a,b,v,w,title,why]=LUCK[i],x={book,a,b,v,w},n=count(x),el=(k,t,c)=>{const e=document.createElement(k);e.textContent=t;if(c)e.className=c;return e},row=document.createElement('div'),side=document.createElement('aside'),old=S.reads.filter(r=>r.book);
+  const use=(l,t)=>{S.reads=l;touch();chaps();all();side.replaceChildren(el('h3',title),el('p','填好了：'+t));$('rl').textContent='再擲一次'};
   const yes=el('button',old.length?'換成這段':'今天讀這段','main');yes.onclick=()=>use([x],named(x));row.append(yes);
   if(old.length&&old.length<MAX){const m=el('button','加在後面');m.onclick=()=>use([...old,x],text());row.append(m)}
-  box.append(el('h3',title),el('p',named(x),'ref'),el('p',why),el('p',`${n.toLocaleString()} 字，大約 ${Math.max(1,Math.round(n/180))} 分鐘`),row);box.classList.add('open')},calm?700:1500);
+  side.append(el('h3',title),el('p',named(x),'ref'),el('p',why),el('p',`${n.toLocaleString()} 字，大約 ${Math.max(1,Math.round(n/180))} 分鐘`),row);box.append(side);box.classList.add('open');const art=await scripture(x);if(side.isConnected){box.append(art);art.fit?.()}},calm?700:1500);
 }
 function showRef(t){
  const h=$('heard');h.replaceChildren();if(!t.trim())return;const r=hearRef(t),el=(k,x,c)=>{const e=document.createElement(k);e.textContent=x;if(c)e.className=c;return e};
