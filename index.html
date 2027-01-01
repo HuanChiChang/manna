@@ -132,7 +132,6 @@ select{min-height:48px;border:2px solid #c9a866;border-radius:14px;background:va
 @keyframes roll{0%{transform:none;animation-timing-function:ease-out}10%{transform:translate(0,3px) scale(1.12,.84);animation-timing-function:ease-out}28%{transform:translate(28cqw,-10px) rotate(230deg);animation-timing-function:ease-in}44%{transform:translate(54cqw,4px) rotate(430deg) scale(1.08,.9);animation-timing-function:ease-out}56%{transform:translate(calc(100cqw - 104px),-16px) rotate(600deg);animation-timing-function:ease-in-out}72%{transform:translate(48cqw,4px) rotate(470deg) scale(1.05,.94);animation-timing-function:ease-out}84%{transform:translate(20cqw,-8px) rotate(390deg);animation-timing-function:ease-in}94%{transform:translate(0,2px) rotate(360deg) scale(1.1,.88)}100%{transform:rotate(360deg)}}
 #luckt.open{animation:flip .55s cubic-bezier(.2,.8,.3,1)}@keyframes flip{from{clip-path:inset(0 0 100% 0);transform:translateY(-14px)}to{clip-path:inset(0);transform:none}}
 #luckt{display:grid;gap:8px}#luckt:empty{display:none}#luckt h3{margin:0;font-weight:400;font-size:28px;line-height:1.25}#luckt .ref{color:#ffd98a;font-size:20px}#luckt div{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}#luckt button{color:var(--ink)}#luckt button,#luckt .main{box-shadow:0 4px 0 #123f46}#luckt .main{color:#fff}
-#ways{display:flex;flex-wrap:wrap;gap:10px}#ways button[aria-pressed=true]{background:var(--teal);color:#fff;box-shadow:0 4px 0 #123f46}
 #words{font-size:22px}
 .track{height:22px;border-radius:11px;background:#5f9aa9;overflow:hidden}.track i{display:block;height:100%;width:0;background:var(--cream);transition:width .5s}
 </style>
@@ -142,7 +141,6 @@ select{min-height:48px;border:2px solid #c9a866;border-radius:14px;background:va
 <label for="said" id="sl">說或打一句，例如：羅馬書第三章第五節到第二十節</label><input id="said" autocomplete="off" enterkeyhint="done">
 <div id="heard" aria-live="polite"></div></div>
 <div id="luck"><button id="roll"><svg id="die" viewBox="0 0 60 60" aria-hidden="true"><rect x="3" y="3" width="54" height="54" rx="13" fill="#fffdf5" stroke="#c9a866" stroke-width="3"/><g id="pips" fill="#b5442e"></g></svg><span id="rl">不知道讀什麼？擲骰子</span></button><div id="luckt" aria-live="polite"></div></div>
-<div id="ways" role="group" aria-label="選一條讀經路線"></div><p id="way" aria-live="polite"></p>
 <div id="rows"></div><button id="add">＋ 再加一段</button>
 <p id="words" aria-live="polite"></p><div class="track"><i id="rt"></i></div></div></section>
 
@@ -183,7 +181,6 @@ const CARDS=[['詩篇',23,1],['詩篇',119,105],['詩篇',46,1],['詩篇',27,1],
 const VERSE=["耶和華是我的牧者，我必不致缺乏。", "你的話是我腳前的燈，是我路上的光。", "神是我們的避難所，是我們的力量，是我們在患難中隨時的幫助。", "耶和華是我的亮光，是我的拯救，我還怕誰呢？耶和華是我性命的保障，我還懼誰呢？", "我的幫助從造天地的耶和華而來。", "你必將生命的道路指示我。在你面前有滿足的喜樂；在你右手中有永遠的福樂。", "你們要嘗嘗主恩的滋味，便知道他是美善；投靠他的人有福了！", "我的心哪，你當默默無聲，專等候神，因為我的盼望是從他而來。", "我的心哪，你要稱頌耶和華！不可忘記他的一切恩惠！", "但那等候耶和華的必重新得力。他們必如鷹展翅上騰；他們奔跑卻不困倦，行走卻不疲乏。", "你不要害怕，因為我與你同在；不要驚惶，因為我是你的神。我必堅固你，我必幫助你；我必用我公義的右手扶持你。", "你從水中經過，我必與你同在；你蹚過江河，水必不漫過你；你從火中行過，必不被燒，火焰也不著在你身上。", "堅心倚賴你的，你必保守他十分平安，因為他倚靠你。", "每早晨，這都是新的；你的誠實極其廣大！", "凡勞苦擔重擔的人可以到我這裡來，我就使你們得安息。", "你們要先求他的國和他的義，這些東西都要加給你們了。", "耶穌卻回答說：「經上記著說：人活著，不是單靠食物，乃是靠神口裡所出的一切話。」", "我留下平安給你們；我將我的平安賜給你們。我所賜的，不像世人所賜的。你們心裡不要憂愁，也不要膽怯。", "我是葡萄樹，你們是枝子。常在我裡面的，我也常在他裡面，這人就多結果子；因為離了我，你們就不能做甚麼。", "耶穌又對眾人說：「我是世界的光。跟從我的，就不在黑暗裡走，必要得著生命的光。」", "我將這些事告訴你們，是要叫你們在我裡面有平安。在世上，你們有苦難；但你們可以放心，我已經勝了世界。", "我們曉得萬事都互相效力，叫愛神的人得益處，就是按他旨意被召的人。", "在指望中要喜樂；在患難中要忍耐；禱告要恆切。", "應當一無掛慮，只要凡事藉著禱告、祈求，和感謝，將你們所要的告訴神。", "我靠著那加給我力量的，凡事都能做。", "他對我說：「我的恩典夠你用的，因為我的能力是在人的軟弱上顯得完全。」所以，我更喜歡誇自己的軟弱，好叫基督的能力覆庇我。", "所以，我們只管坦然無懼地來到施恩的寶座前，為要得憐恤，蒙恩惠，作隨時的幫助。", "你們親近神，神就必親近你們。有罪的人哪，要潔淨你們的手！心懷二意的人哪，要清潔你們的心！", "你們要將一切的憂慮卸給神，因為他顧念你們。", "你們尋求我，若專心尋求我，就必尋見。"];
 // 路線：每天一段，讀完接著下一段
 const range=(b,a,z)=>Array.from({length:z-a+1},(_,i)=>[[b,a+i]]);
-const ROUTE={gospel:{t:'福音書',d:'從馬可福音開始，每天一章',p:[...range('馬可福音',1,16),...range('約翰福音',1,12)]},wisdom:{t:'詩篇與箴言',d:'每天一篇詩篇、一章箴言',p:Array.from({length:28},(_,i)=>[['詩篇',i+1],['箴言',i+1]])},free:{t:'自由讀',d:'照自己的進度，想讀哪裡就選哪裡',p:[]}};
 const SAY=[['讚美','先安靜下來，說出神是怎樣的神。'],['認罪','有什麼想交給祂、求祂赦免的？'],['感謝','數算今天三件值得感謝的事。'],['代求','為一位家人、一位隊友禱告。']];
 const $=i=>document.getElementById(i),KEY='manna-day';
 const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -222,8 +219,6 @@ const hash=t=>[...t].reduce((h,c)=>Math.imul(h^c.charCodeAt(),16777619)>>>0,2166
 const dayNo=d=>Math.round((Date.parse(d+'T00:00Z')-Date.parse(SEASON+'T00:00Z'))/864e5);
 // 同一天每個人為不同的人禱告，輪流不重複
 function mate(){const all=Object.values(TEAM).flat(),i=all.indexOf(S.who),n=all.length;if(i<0)return'';const k=1+((dayNo(S.day)%(n-1))+(n-1))%(n-1);return all[(i+k)%n]}
-function plan(){const r=ROUTE[S.route],n=(S.step||{})[S.route]||0;return r&&r.p.length?r.p[n%r.p.length]:null}
-function fill(){const p=plan();if(p)S.reads=p.map(([b,c])=>({book:b,a:c,b:c,v:1,w:last(b,c)}))}
 let club=null;
 // 代禱事項只放在記憶體，不存在手機裡；換人、換天或換通關碼就重新拿
 let cared=null,asking='',mode='ask';const ckey=()=>S.who+'|'+pin()+'|'+S.day,cnote=(t,bad)=>{$('cn').textContent=t;$('cn').className=bad?'bad':''};
@@ -406,7 +401,6 @@ function us(){
  const prev=S.days.filter(x=>x<S.day).sort().at(-1);$('back').hidden=!(prev&&dayNo(S.day)-dayNo(prev)>=4&&!S.days.includes(S.day));
  const w=Math.floor(dayNo(S.day)/7),g=GOALS[w];$('goal').hidden=!club||!g;
  if(club&&g){const ok=club.days>=g[0];$('gt').textContent=ok?`這週大家合計打卡 ${club.days} 天，${g[1]}了！`:`這週大家合計打卡 ${club.days} 天，滿 ${g[0]} 天就${g[1]}`;$('gb').style.width=Math.min(100,club.days/g[0]*100)+'%'}
- const r=ROUTE[S.route];document.querySelectorAll('#ways button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===S.route));$('way').textContent=r?r.d:'選一條路線，會幫你排好今天的經文，隨時可以換。';
  const c=hash(S.who+S.day)%CARDS.length,q=CARDS[c];$('gift').hidden=!S.days.includes(S.day);$('gv').textContent=VERSE[c];$('gr').textContent=q[0]+' '+q[1]+':'+q[2];
 }
 function bell(){try{for(const[f,t]of[[523,0],[659,.35],[784,.7]]){const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.frequency.value=f;g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.25,n+.03);g.gain.exponentialRampToValueAtTime(.0001,n+2.2);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+2.3)}}catch{}}
@@ -444,7 +438,7 @@ let busy=false;const tell=(t,bad)=>{$('note').textContent=t;$('note').className=
 function bank(m){if(S.g&&m>0){const k=gnow();S.gi=k;gmark(S.g.m==='one'?[S.g.i]:WAY.map((_,i)=>i).filter(i=>i<k||left()<=0))}S.on=false;S.g=null;S.pray+=m;S.banked=m;S.left=S.len*60;try{lock?.release()}catch{}touch();all();guide()}
 function tick(){
  const t=iso(new Date());
- if(t!==S.day&&!S.on&&S.left===S.len*60){Object.assign(S,{day:t,pray:0,banked:0,saved:false,sent:false,word:'',g:null,gi:null,reads:[blank()]});$('word').value='';tell('');fill();chaps();all();care()}
+ if(t!==S.day&&!S.on&&S.left===S.len*60){Object.assign(S,{day:t,pray:0,banked:0,saved:false,sent:false,word:'',g:null,gi:null,reads:[blank()]});$('word').value='';tell('');chaps();all();care()}
  if(S.on){if(left()<=0){bell();bank(S.len)}else{draw();if(S.g)guide()}}
 }
 async function awake(){try{lock=await navigator.wakeLock.request('screen')}catch{}}
@@ -459,8 +453,6 @@ function boot(d){
  $('names').onclick=e=>{const n=e.target.dataset.who;if(!n)return;S.who=$('who').value=n;S.sent=false;tell('');cnote('');all();care();$('run').focus({preventScroll:true})};
  $('mic').hidden=!(window.SpeechRecognition||window.webkitSpeechRecognition);$('mic').onclick=listen;face(5);$('roll').onclick=rollDie;
  let wait;$('said').oninput=e=>{if(ear)return;clearTimeout(wait);const v=e.target.value;wait=setTimeout(()=>showRef(v),500)};$('said').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){clearTimeout(wait);showRef(e.target.value);e.target.blur()}};
- $('ways').innerHTML=Object.entries(ROUTE).map(([k,r])=>`<button data-r="${k}">${r.t}</button>`).join('');
- $('ways').onclick=e=>{const k=e.target.dataset.r;if(!k)return;S.route=k;touch();if(k==='free')S.reads=[blank()];else fill();chaps();all()};
  $('lens').innerHTML=[5,10,15,30].map(n=>`<button id="len${n}" data-n="${n}">${n} 分</button>`).join('');
  $('lens').onclick=e=>{const n=+e.target.dataset.n;if(n){S.g=null;S.len=n;S.left=n*60;S.banked=0;all();guide()}};
  $('run').onclick=()=>{try{ac??=new(window.AudioContext||webkitAudioContext)();ac.resume()}catch{}
@@ -479,7 +471,7 @@ function boot(d){
   if(!S.who){tell('請先選你的名字。',1);$('scene').scrollIntoView({behavior:'smooth'});return}
   if(!/^\d{4}$/.test(pin())){tell('請先填上面的通關碼，4 個數字。',1);$('code').focus();return}
   busy=true;tell('');rest();
-  const state=()=>JSON.stringify([S.who,S.day,S.pray,text(),S.word]),sent=state(),day=S.day,end=(ok,m)=>{busy=false;S.sent=ok&&sent===state();if(ok){const p=plan();if(p&&!S.days.includes(day)&&p.every(([b,c])=>S.reads.some(x=>x.book===b&&x.a<=c&&x.b>=c))){S.step={...S.step,[S.route]:((S.step||{})[S.route]||0)+1}}S.days=[...new Set([...S.days,day])].slice(-40)}rest();us();save();tell(m,!ok);if(ok)$('gift').scrollIntoView({block:'center',behavior:'smooth'})};
+  const state=()=>JSON.stringify([S.who,S.day,S.pray,text(),S.word]),sent=state(),day=S.day,end=(ok,m)=>{busy=false;S.sent=ok&&sent===state();if(ok){S.days=[...new Set([...S.days,day])].slice(-40)}rest();us();save();tell(m,!ok);if(ok)$('gift').scrollIntoView({block:'center',behavior:'smooth'})};
   const stop=new AbortController(),clock=setTimeout(()=>stop.abort(),45000);
   // text/plain 不觸發預檢；不帶 cookie，登入幾個 Google 帳號都沒關係
   fetch(API,{method:'POST',credentials:'omit',signal:stop.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({who:S.who,pin:pin(),day:S.day,pray:S.pray,read:paste()||'',word:S.word||''})})
