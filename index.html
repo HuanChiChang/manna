@@ -96,7 +96,7 @@ select{min-height:48px;border:2px solid #c9a866;border-radius:14px;background:va
 #said{width:100%;min-height:52px;border:2px solid #c9a866;border-radius:14px;background:#fff;padding:8px 14px;font-size:19px}
 #heard{display:grid;gap:10px}#heard:empty{display:none}#heard p{font-size:18px}#heard .ref{font-size:25px;line-height:1.35}#heard .bad{color:#9a2e1b}#heard div{display:flex;flex-wrap:wrap;gap:10px}#heard button:not(.main){background:var(--sand)}
 #luck{display:grid;gap:14px;background:var(--teal);color:#fff;border-radius:20px;padding:18px}#roll{display:flex;align-items:center;gap:16px;width:100%;text-align:left;font-size:21px;background:none;box-shadow:none;color:#fff;padding:0;min-height:64px}#roll:active{transform:none;box-shadow:none}
-#die{width:64px;flex:none;filter:drop-shadow(0 4px 0 #123f46)}#die.go{animation:roll .9s cubic-bezier(.3,.7,.3,1)}@keyframes roll{0%{transform:none}35%{transform:translate(26px,-26px) rotate(260deg)}65%{transform:translate(40px,0) rotate(480deg)}82%{transform:translate(14px,-8px) rotate(640deg)}100%{transform:rotate(720deg)}}
+#die{width:64px;flex:none;filter:drop-shadow(0 4px 0 #123f46)}#die.spin{animation:roll .9s cubic-bezier(.3,.7,.3,1)}@keyframes roll{0%{transform:none}35%{transform:translate(26px,-26px) rotate(260deg)}65%{transform:translate(40px,0) rotate(480deg)}82%{transform:translate(14px,-8px) rotate(640deg)}100%{transform:rotate(720deg)}}
 #luckt{display:grid;gap:8px}#luckt:empty{display:none}#luckt h3{margin:0;font-weight:400;font-size:28px;line-height:1.25}#luckt .ref{color:#ffd98a;font-size:20px}#luckt div{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}#luckt button{color:var(--ink)}#luckt button,#luckt .main{box-shadow:0 4px 0 #123f46}#luckt .main{color:#fff}
 #first{display:grid;gap:10px;justify-items:start;background:var(--cream);border-radius:20px;padding:18px}
 #ways{display:flex;flex-wrap:wrap;gap:10px}#ways button[aria-pressed=true]{background:var(--teal);color:#fff;box-shadow:0 4px 0 #123f46}
@@ -243,9 +243,9 @@ function rollDie(){
  // 60 段都出現過才會重複
  let left=LUCK.map((_,i)=>i).filter(i=>!(S.seen||[]).includes(i));if(!left.length){const l=(S.seen||[]).at(-1);S.seen=[];left=LUCK.map((_,i)=>i).filter(i=>i!==l)}
  const i=left[Math.floor(Math.random()*left.length)];S.seen=[...(S.seen||[]),i];save();
- box.replaceChildren();$('rl').textContent='骰子滾動中…';$('die').classList.remove('go');void $('die').getBoundingClientRect();if(!calm)$('die').classList.add('go');
+ box.replaceChildren();$('rl').textContent='骰子滾動中…';$('die').classList.remove('spin');void $('die').getBoundingClientRect();if(!calm)$('die').classList.add('spin');
  const spin=setInterval(()=>face(1+Math.floor(Math.random()*6)),110);
- setTimeout(()=>{clearInterval(spin);face(1+i%6);$('die').classList.remove('go');rolling=false;$('rl').textContent='再擲一次';
+ setTimeout(()=>{clearInterval(spin);face(1+i%6);$('die').classList.remove('spin');rolling=false;$('rl').textContent='再擲一次';
   const[book,a,b,v,w,title,why]=LUCK[i],x={book,a,b,v,w},n=count(x),el=(k,t,c)=>{const e=document.createElement(k);e.textContent=t;if(c)e.className=c;return e},row=document.createElement('div'),old=S.reads.filter(r=>r.book);
   const use=(l,t)=>{S.reads=l;touch();chaps();all();box.replaceChildren(el('p','填好了：'+t));$('rl').textContent='再擲一次'};
   const yes=el('button',old.length?'換成這段':'今天讀這段','main');yes.onclick=()=>use([x],named(x));row.append(yes);
