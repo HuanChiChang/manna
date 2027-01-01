@@ -337,6 +337,7 @@ html:has(#prog:not([hidden])){scroll-padding-top:74px}body:has(#prog:not([hidden
 <style>
 #scene:not(.asking){height:auto!important;min-height:min(540px,calc(92vh - 62px))}#scene:not(.asking) #top{padding-bottom:64px}@media(min-width:720px) and (max-width:999px){#scene:not(.asking),#scene:not(.asking) #cover{--ch:clamp(150px,calc(100vh - 470px),400px)}}@media(min-width:1000px){#scene:not(.asking){min-height:clamp(540px,calc(92vh - 62px),780px)}}
 </style>
+<style>#wmo{margin-top:12px;min-height:44px;padding:6px 18px;font-size:16px;background:#2e2e2e}#wmo[hidden]{display:none}#board #wwin{margin:0;padding:16px 18px;border-radius:14px;background:linear-gradient(135deg,#3b2f16,#242424);box-shadow:inset 0 0 0 1px #f3c06988;font-size:20px;font-weight:800}</style>
 <aside id="drawer" aria-label="禱告幫手"><button id="shut" aria-label="關閉">✕</button>
 <div class="pane" data-p="music" inert><section id="music"><div class="wrap"><h2>詩歌</h2><div id="player" hidden></div><input id="sq" class="sb" type="search" autocomplete="off" enterkeyhint="search" aria-label="搜尋詩歌" placeholder="搜尋歌名或教會"><div id="sk" role="group" aria-label="詩歌類別"><button data-k="敬拜" aria-pressed="true">敬拜</button><button data-k="讚美" aria-pressed="false">讚美</button></div><p id="sn" role="status"></p><div id="songs2" class="songs"></div></div></section></div>
 <div class="pane" data-p="guide" inert><section id="guide"><div class="wrap"><header><h2>禱告轉盤</h2><p>不知道怎麼禱告？轉一下，或直接點一個主題。</p></header>
@@ -353,7 +354,7 @@ html:has(#prog:not([hidden])){scroll-padding-top:74px}body:has(#prog:not([hidden
 <button id="bk" hidden>回到搜尋結果</button><div id="bo" hidden><div id="bt"></div><small>和合本</small><button id="bu" class="main">今天讀這段</button></div></div>
 <footer id="bbar"><div id="brc" hidden><p>最近讀過</p><div></div></div><div id="bnav"><button id="bpl" aria-label="朗讀這一章"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="bpi" d="M8 5v14l11-7z"/></svg></button><div><button id="bp" aria-label="上一章"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 6l-6 6 6 6"/></svg></button><button id="bnm"></button><button id="bx" aria-label="下一章"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 6l6 6-6 6"/></svg></button></div></div></footer></section></div>
 <div class="pane" data-p="me" inert><section id="prof"><div class="wrap"><header><i id="pa" aria-hidden="true"></i><div><h2 id="pn"></h2><p id="pl"></p></div></header><div><h3>你的家族</h3><div id="pf" role="group" aria-label="選家族"></div><p id="ph2"></p></div><p id="pt2" role="status"></p><div id="padm" hidden></div><button id="pout">登出</button></div></section></div>
-<div class="pane" data-p="board" inert><section id="board"><div class="wrap"><header><h2>戰況</h2><p id="wt" role="status">讀取中…</p></header>
+<div class="pane" data-p="board" inert><section id="board"><div class="wrap"><header><h2>戰況</h2><p id="wt" role="status">讀取中…</p><button id="wmo" hidden>看上個月的結果</button></header><p id="wwin" hidden></p>
 <svg id="wm" viewBox="0 0 1000 900" role="img" aria-label="進迦南路線圖"><rect width="1000" height="900" fill="#26221e"/><ellipse cx="710" cy="94" rx="80" ry="150" fill="#34402c"/><ellipse cx="101" cy="337" rx="95" ry="82" fill="#34402c"/><g fill="#16384a"><path d="M-78 247Q0 238 39 221Q78 205 140 212Q203 220 242 247Q281 274 335 284Q390 295 452 292Q515 288 550 267Q585 247 604 215Q624 184 638 152Q652 121 665 44Q679 -32 300 -32L-78 -32Z"/><path d="M320 490Q285 562 307 607Q328 652 355 697Q382 742 421 796Q460 850 480 904L770 940Q718 868 688 854Q658 841 668 791Q679 742 690 688Q702 634 700 598Q699 562 690 575Q680 589 661 647Q643 706 627 769Q612 832 594 866Q577 900 562 888Q546 877 511 832Q476 787 442 728Q409 670 378 611Q346 553 333 521Z"/><ellipse cx="780" cy="241" rx="13" ry="58"/></g><g fill="none" stroke="#16384a" stroke-width="6"><path stroke-width="9" d="M78 958Q62 778 86 706Q109 634 111 553L112 472"/><path d="M112 472Q133 364 164 328Q195 292 203 256L211 220M112 472Q55 382 39 346Q23 310 12 272L0 234M780 184Q796 130 789 98Q783 67 789 17L796 -32"/></g><path d="M566 679L590 649L614 679Z" fill="#4a4036"/><path d="M590 649L614 679L594 679Z" fill="#3a322a"/><path d="M496 666L530 624L564 666Z" fill="#4a4036"/><path d="M530 624L564 666L534 666Z" fill="#3a322a"/><path d="M452 454L468 434L484 454Z" fill="#4a4036"/><path d="M468 434L484 454L472 454Z" fill="#3a322a"/><path d="M797 400L819 372L841 400Z" fill="#4a4036"/><path d="M819 372L841 400L823 400Z" fill="#3a322a"/><path d="M850 414L866 394L882 414Z" fill="#4a4036"/><path d="M866 394L882 414L870 414Z" fill="#3a322a"/><path d="M793 544L811 522L829 544Z" fill="#4a4036"/><path d="M811 522L829 544L815 544Z" fill="#3a322a"/><text x="250" y="94" font-size="26" fill="#6fa0b5" letter-spacing="4" text-anchor="middle">地中海</text><text x="78" y="535" font-size="30" fill="#9a8a72" letter-spacing="6" text-anchor="middle">埃及</text><text x="382" y="385" font-size="24" fill="#9a8a72" letter-spacing="6" text-anchor="middle">西奈曠野</text><text x="616" y="889" font-size="20" fill="#6fa0b5" letter-spacing="4" text-anchor="middle">紅海</text><g id="wl2"></g></svg>
 <div><h3>家族</h3><div id="wf"></div></div><div id="wg" hidden><h3>這週一起走</h3><div class="wc"><b id="wgt"></b><div class="wb"><i id="wgb"></i></div><small id="wgs"></small></div></div>
 <div><h3>個人</h3><p id="wup" hidden></p><p id="wno" hidden></p><ol id="wrk"></ol></div><p id="wx2">嗎哪：禱告 1 分鐘算 1，讀經 100 字算 1，每天各最多 30。<br>個人等級：瓦器 0、木器 80、銀器 200、金器 360、貴重的器皿 420。</p></div></section></div>
@@ -433,6 +434,8 @@ function picked(e){
   if(g==='v'){if(pk.vhalf&&n!==x.v){x.w=Math.max(x.v,n);x.v=Math.min(x.v,n);pk.vhalf=false}else{x.v=x.w=n;pk.vhalf=true}}
   if(g==='v1')x.v=n;if(g==='v2')x.w=n;save();for(const[k,y]of tops){const q=$('pk').querySelector(`[data-g=${k}]`);if(q)q.scrollTop=y}$('pk').querySelector(`[data-g=${g}] [data-n="${n}"]`)?.focus({preventScroll:true})}}
 const hash=t=>[...t].reduce((h,c)=>Math.imul(h^c.charCodeAt(),16777619)>>>0,2166136261);
+// 這一週算在它的星期一那個月；回傳 0 到 3
+const wkNo=d=>{const x=new Date(d+'T00:00Z');x.setUTCDate(x.getUTCDate()-(x.getUTCDay()+6)%7);return x.toISOString().slice(0,10)<SEASON?-1:Math.min(3,Math.floor((x.getUTCDate()-1)/7))};
 const dayNo=d=>Math.round((Date.parse(d+'T00:00Z')-Date.parse(SEASON+'T00:00Z'))/864e5);
 // 同一天每個人為不同的人禱告，輪流不重複
 function mate(){const all=ALL||Object.values(TEAM).flat(),i=all.indexOf(S.who),n=all.length;if(i<0)return'';const k=1+((dayNo(S.day)%(n-1))+(n-1))%(n-1);return all[(i+k)%n]}
@@ -703,7 +706,7 @@ function us(){
  drawCare();
  const m=mate();$('mate2').replaceChildren();if(m){const b=document.createElement('b');b.textContent=m;$('mate2').append('今天為 ',b,' 禱告')}else $('mate2').textContent='選好名字，看今天為誰禱告。';
  const prev=S.days.filter(x=>x<S.day).sort().at(-1);$('back').hidden=!(prev&&dayNo(S.day)-dayNo(prev)>=4&&!S.days.includes(S.day));
- const w=Math.floor(dayNo(S.day)/7),g=GOALS[w];$('goal').hidden=!club||!g;
+ const g=GOALS[wkNo(S.day)];$('goal').hidden=!club||!g;
  if(club&&g){const ok=club.days>=g[0];$('gt').textContent=ok?`這週大家合計打卡 ${club.days} 天，${g[1]}了！`:`這週大家合計打卡 ${club.days} 天，滿 ${g[0]} 天就${g[1]}`;$('gb').style.width=Math.min(100,club.days/g[0]*100)+'%'}
  const c=hash(S.who+S.day)%CARDS.length,q=CARDS[c];$('gift').hidden=!S.days.includes(S.day);$('gv').textContent=VERSE[c];$('gr').textContent=q[0]+' '+q[1]+':'+q[2];
  $('us').hidden=$('back').hidden&&$('goal').hidden;
@@ -836,7 +839,7 @@ function drawer(k){
  for(const b of document.querySelectorAll('#nav [data-open]'))b.setAttribute('aria-expanded',b.dataset.open===pane);
  if(!pane&&prev&&from?.isConnected){from.focus({preventScroll:true});from=null}
  if((ch||pane==='care')&&pane!==prev){us();care()}
- if(pane==='board'){if(war)warDraw();board()}
+ if(pane==='board'){if(prev!=='board'&&warLast){warLast=false;war=null}if(war&&war.month!==S.day.slice(0,7)&&!war.past)war=null;if(war)warDraw();board()}
  if(pane==='me'&&prev!=='me'){meDraw();idFresh()}
  if(pane!=='bible')hush();else if(prev!=='bible'&&!found.length&&!bv){const r=recent()[0],s=S.reads.find(x=>x.book);r?chapter(...r):s?look([{...s}]):chapter('創世記',1)}}
 // 戰況：成績從 Notion 算出來，打開時讀一次，送出後再讀
@@ -882,10 +885,10 @@ function gateDraw(){
  else t=`<h2>你是誰？</h2><p>選你的名字，只要選一次。</p><div id="names"><div>${ID.free.map(n=>`<button data-n="${esc(n)}">${esc(n)}</button>`).join('')}</div></div><form id="nf"><label for="nn">名單上沒有你？填你的名字</label><div><input id="nn" maxlength="10" autocomplete="off"><button>送出</button></div></form>`;
  t+=`<p id="im" role="status">${esc(idMsg)}</p>`;if(box.dataset.t===t)return;box.dataset.t=t;box.innerHTML=t;if($('nn'))$('nn').value=typed}
 function meDraw(){
- if(!ID?.name)return;const a=ID.admin,lock=ID.locked&&ID.team!=='無黨籍',lab=t=>t==='無黨籍'?'還沒有家族':t;
+ if(!ID?.name)return;const a=ID.admin,lock=false,lab=t=>t==='無黨籍'?'還沒有家族':t;
  $('pa').textContent=ID.name[0];$('pn').textContent=ID.name;$('pl').textContent=ID.line?'LINE：'+ID.line:'';
  $('pf').innerHTML=['銳奇家族','複利家族','無黨籍'].map(t=>`<button data-t="${t}" aria-pressed="${t===ID.team}"${lock||idBusy?' disabled':''}>${lab(t)}</button>`).join('');
- $('ph2').textContent=lock?'比賽開始了，要換家族請找煥基。':ID.locked?'選好家族後就不能自己換，想清楚再選。':'1 月 4 日開賽前都可以改。';$('pt2').textContent=idMsg;
+ $('ph2').textContent='家族是固定的，選錯了可以在這裡改。';$('pt2').textContent=idMsg;
  $('padm').hidden=!a;if(!a||$('padm').contains(document.activeElement)&&document.activeElement.tagName==='SELECT'&&!idBusy&&$('padm').dataset.t)return;
  const t=(a.wait.length?`<h3>等你同意</h3>${a.wait.map(w=>`<div class="ar"><p><b>${esc(w.n)}</b><small>LINE：${esc(w.l||'沒有名稱')}</small></p><button class="main" data-a="yes" data-u="${w.u}">同意</button><button data-a="no" data-u="${w.u}">不同意</button></div>`).join('')}`:'')
  +`<h3>管理名單</h3><p class="sm">只有你看得到。已登入 ${a.all.filter(x=>x.on).length} 位，共 ${a.all.length} 位。</p>${a.all.map(x=>`<div class="ar"><p><b>${esc(x.n)}</b><small>${x.on?'LINE：'+esc(x.l||'沒有名稱'):'還沒登入'}</small></p><select data-m="${esc(x.n)}" aria-label="${esc(x.n)}的家族">${['銳奇家族','複利家族','無黨籍'].map(k=>`<option value="${k}"${k===x.t?' selected':''}>${lab(k)}</option>`).join('')}</select>${x.on&&x.n!==ID.name?`<button data-a="free" data-n="${esc(x.n)}">解除</button>`:'<i></i>'}</div>`).join('')}`;
@@ -900,26 +903,26 @@ document.addEventListener('click',e=>{
  else if(b.dataset.a&&b.closest('#padm')){if(b.dataset.a==='yes'||b.dataset.sure)idSend({op:'admin',act:b.dataset.a,u:b.dataset.u,name:b.dataset.n});else{b.dataset.sure='1';b.textContent='確定？'}}});
 document.addEventListener('submit',e=>{if(e.target.id!=='nf')return;e.preventDefault();const n=$('nn').value.trim();if(!n)return;if(ID.free.includes(n)){idSure=n;gateDraw();return}idSend({op:'claim',name:n})});
 document.addEventListener('change',e=>{if(e.target.dataset.m&&GATE)idSend({op:'admin',act:'move',name:e.target.dataset.m,team:e.target.value})});
-let war=null,warAt=0,warN=0;
+let war=null,warAt=0,warN=0,warLast=false;document.addEventListener('click',e=>{if(e.target.id==='wmo'){warLast=!warLast;$('wt').textContent='讀取中…';board(true)}});
 async function board(force){
  if(GATE&&!ID?.name||!force&&war&&Date.now()-warAt<12e4)return;const n=++warN;if(!war)$('wt').textContent='讀取中…';
- try{const d=GATE?await post({op:'board'}):await(await fetch(API+'?board=1&t='+Date.now(),{credentials:'omit'})).json();if(n!==warN)return;if(!d.ok||!Array.isArray(d.people))throw 0;war=d;warAt=Date.now();warDraw()}catch{if(n===warN)$('wt').textContent=war?'現在更新不了，這是剛才的成績。':'現在讀不到成績，請關掉再打開一次。'}}
+ try{const d=GATE?await post({op:'board',last:warLast}):await(await fetch(API+'?board=1&t='+Date.now(),{credentials:'omit'})).json();if(n!==warN)return;if(!d.ok||!Array.isArray(d.people))throw 0;war=d;warAt=Date.now();warDraw()}catch{if(n===warN)$('wt').textContent=war?'現在更新不了，這是剛才的成績。':'現在讀不到成績，請關掉再打開一次。'}}
 function warDraw(){
- const d=war,esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),hue=t=>HUE[t]||'#9aa7b0',day=dayNo(S.day),w=Math.floor(day/7);
- $('wt').textContent=day<0?'1 月 4 日開始，還有 '+-day+' 天':day>27?'第一季結束了':`第 ${w+1} 週，${d.at} 更新`;
+ const d=war,esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),hue=t=>HUE[t]||'#9aa7b0',day=dayNo(S.day),w=wkNo(S.day),mo=+d.month.slice(5),rest=Math.round((Date.parse(d.to)-Date.parse(S.day))/864e5);
+ $('wt').textContent=d.past?`${mo} 月的結果`:d.trial?`試玩中，正式開始時會重新計分。${d.at} 更新`:S.day<d.from?`第一輪 ${mo} 月 ${+d.from.slice(8)} 日開始，還有 ${Math.round((Date.parse(d.from)-Date.parse(S.day))/864e5)} 天`:`${mo} 月這一輪，${rest>0?'還有 '+rest+' 天':'今天最後一天'}。${d.at} 更新`;$('wmo').hidden=!d.past&&(d.trial||d.month<='2027-01');$('wmo').textContent=d.past?'看這個月':'看上個月的結果';
  const fam=Object.keys(TEAM).filter(t=>t!=='無黨籍').map(t=>{const p=d.people.filter(x=>x.t===t);return[t,p.length?p.reduce((a,x)=>a+x.m,0)/p.length:0]}).sort((a,b)=>b[1]-a[1]),lead=fam[0][1];
  const way=STOP.slice(0,5).map((s,i)=>`M${s[2]} ${s[3]}Q${CURVE[i]} ${STOP[i+1][2]} ${STOP[i+1][3]}`).join('');let s=`<g fill="none" stroke-linecap="round"><path d="${way}" stroke="#121212" stroke-width="13"/><path d="${way}" stroke="#8a7a62" stroke-width="5" stroke-dasharray="3 13"/>`;
- if(lead>0){const k=Math.max(2,Math.ceil(lead/6));s+=`<path stroke="#e0602c" stroke-width="8" stroke-linejoin="round" d="M${Array.from({length:k+1},(_,i)=>along(lead*i/k).map(x=>x.toFixed(0)).join(' ')).join('L')}"/>`}s+='</g>';
+ const won=d.past&&lead>0?fam.filter(x=>x[1]===lead).map(x=>x[0]):[];$('wwin').hidden=!won.length;$('wwin').textContent=won.length>1?'平手！'+won.join('和')+'一樣多':`🏆 ${mo} 月由${won[0]}獲勝`;if(lead>0){const k=Math.max(2,Math.ceil(lead/6));s+=`<path stroke="#e0602c" stroke-width="8" stroke-linejoin="round" d="M${Array.from({length:k+1},(_,i)=>along(lead*i/k).map(x=>x.toFixed(0)).join(' ')).join('L')}"/>`}s+='</g>';
  STOP.forEach(([t,v,x,y,lx,ly,an],i)=>{const on=lead>=v&&lead>0;s+=`<circle cx="${x}" cy="${y}" r="24" fill="${on?'#e0602c':'#1a1a1a'}" stroke="#f3c069" stroke-width="4"/><text x="${x}" y="${y+9}" text-anchor="middle" font-size="25" font-weight="800" fill="${on?'#fff':'#f3c069'}">${i+1}</text><text class="s1" x="${lx}" y="${ly}" text-anchor="${an}">${t}</text><text class="s2" x="${lx}" y="${ly+27}" text-anchor="${an}">${v?v+' 嗎哪':'出發'}</text>`});
  [...fam].reverse().forEach(([t,v],r)=>{const first=r===fam.length-1,[x,y]=along(v),fx=Math.min(Math.max(x+(first?150:-150)-75,8),842),fy=Math.min(Math.max(first?y+72:v>=390?y+80:y-96,8),842);s+=`<path d="M${x.toFixed(0)} ${y.toFixed(0)}L${(fx+75).toFixed(0)} ${(fy+25).toFixed(0)}" stroke="${hue(t)}" stroke-width="4"/><rect x="${fx.toFixed(0)}" y="${fy.toFixed(0)}" width="150" height="50" rx="25" fill="${hue(t)}"/><text x="${(fx+75).toFixed(0)}" y="${(fy+35).toFixed(0)}" text-anchor="middle" font-size="28" font-weight="800" fill="#1a1a1a">${t}</text><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${first?14:11}" fill="${hue(t)}" stroke="#121212" stroke-width="5"/>`});
  $('wl2').innerHTML=s;
  $('wf').innerHTML=fam.map(([t,v])=>{const n=STOP.find(s=>s[1]>v);return`<div class="wc"><p><b>${t}</b><span>每人平均 <strong>${Math.round(v*10)/10}</strong></span></p><div class="wb"><i style="width:${Math.min(100,v/4.2)}%;background:${hue(t)}"></i></div><small>${n?`再 ${Math.ceil(n[1]-v)} 嗎哪到${n[0].replace(/^[過進]/,'')}`:'已經進迦南'}</small></div>`}).join('');
- const g=GOALS[w];$('wg').hidden=!g||day<0;if(g&&day>=0){$('wgt').textContent=`第 ${w+1} 週，${g[1]}`;$('wgb').style.width=Math.min(100,d.week/g[0]*100)+'%';$('wgs').textContent=d.week>=g[0]?`大家合計打卡 ${d.week} 天，達成了！`:`大家合計打卡 ${d.week} 天，還差 ${g[0]-d.week} 天`}
+ const g=GOALS[w];$('wg').hidden=!g||d.past;if(g&&!d.past){$('wgt').textContent=g[1];$('wgb').style.width=Math.min(100,d.week/g[0]*100)+'%';$('wgs').textContent=d.week>=g[0]?`大家合計打卡 ${d.week} 天，達成了！`:`大家合計打卡 ${d.week} 天，還差 ${g[0]-d.week} 天`}
  const all=[...d.people].filter(x=>x.m>0||x.d>0).sort((a,b)=>b.m-a.m||b.d-a.d);all.forEach((x,i)=>{x.r=i&&all[i-1].m===x.m?all[i-1].r:i+1});
  const row=x=>`<li${x.n===S.who?' class="me"':''}><em>${x.r}</em><i style="background:${hue(x.t)}">${esc(x.n[0])}</i><div><p><b>${esc(x.n)}</b><span>${[...RANKS].reverse().find(k=>x.m>=k[1])[0]}，${x.d} 天</span></p><div class="wb"><i style="width:${Math.min(100,x.m/4.2)}%;background:${hue(x.t)}"></i></div>${x.b.length?`<small>${x.b.map(esc).join('、')}</small>`:''}</div><strong>${x.m}</strong></li>`;
  const top=all.slice(0,10),me=all.find(x=>x.n===S.who);$('wrk').innerHTML=top.map(row).join('')+(me&&!top.includes(me)?'<li class="gap" aria-hidden="true">⋯</li>'+row(me):'');
  $('wup').hidden=!d.up;if(d.up)$('wup').textContent=`這週進步最多：${d.up.n.join('、')}，比上週多 ${d.up.by} 嗎哪`;
- $('wno').hidden=!!me&&all.length>0;$('wno').textContent=day<0?'大家打完卡，成績就會出現在這裡。現在的測試紀錄不會算進來。':!all.length?'還沒有人打卡，第一個就是你。':S.who&&!me?'你還沒有成績，送出今天的紀錄就會上榜。':'';if(!$('wno').textContent)$('wno').hidden=true}
+ $('wno').hidden=!!me&&all.length>0;$('wno').textContent=d.past?(me?'':'你那個月沒有紀錄。'):S.day<d.from?'大家打完卡，成績就會出現在這裡。現在的測試紀錄不會算進來。':!all.length?'還沒有人打卡，第一個就是你。':S.who&&!me?'你還沒有成績，送出今天的紀錄就會上榜。':'';if(!$('wno').textContent)$('wno').hidden=true}
 const narrow=()=>innerWidth<720;
 function navSetup(){
  document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)drawer(b.dataset.open===pane&&b.closest('#nav')&&b.id!=='npo'?'':b.dataset.open)});
