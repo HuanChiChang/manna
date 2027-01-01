@@ -94,7 +94,7 @@ select{min-height:48px;border:2px solid #c9a866;border-radius:14px;background:va
 </style>
 <section id="us"><div class="wrap"><p id="back" hidden>歡迎回來，很高興又見到你。今天就從這裡開始。</p>
 <p id="mate"></p>
-<div id="help"><button id="toCare" data-open="care" hidden></button><button data-open="guide">不知道怎麼禱告？轉一下</button><button data-open="world" id="toWorld" hidden>為世界禱告，今天 10 則</button></div>
+<div id="help"><button id="toCare" data-open="care" hidden></button><button data-open="church">為教會禱告</button><button data-open="guide">不知道怎麼禱告？轉一下</button><button data-open="world" id="toWorld" hidden>為世界禱告，今天 10 則</button></div>
 <div id="goal" hidden><p id="gt"></p><div class="track"><i id="gb"></i></div></div></div></section>
 
 
@@ -198,7 +198,7 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 #drawer.open{visibility:visible;transform:none;opacity:1;transition:transform .28s cubic-bezier(.2,.8,.3,1),opacity .2s}
 .pane{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;visibility:hidden}.pane.show{visibility:inherit}.pane>section{min-height:100%}.pane .wrap{padding:22px 18px 30px;max-width:none}.pane h2{padding-right:54px}
 #shut{position:absolute;z-index:2;top:12px;right:12px;width:44px;min-height:44px;padding:0;font-size:20px;color:var(--ink);box-shadow:0 0 0 2px #e0c891}
-#music{background:var(--teal);color:#fff}#music .wrap,#pray .wrap{display:grid;gap:16px;align-content:start}#songs2{display:grid;gap:10px}#pray{background:#e6bd83}#pray #mate2{font-size:22px;line-height:1.4}#mate2 b{font-weight:400;color:#8f2f1d}
+#music{background:var(--teal);color:#fff}#music .wrap,#pray .wrap{display:grid;gap:16px;align-content:start}#songs2{display:grid;gap:10px}#pray{background:#e6bd83}#pray #mate2{font-size:22px;line-height:1.4}#pray.church :is(#mate2,#theirs,#ask2),#pray:not(.church) :is(#church,#ask3,#chint){display:none!important}#church h2{display:none}#mate2 b{font-weight:400;color:#8f2f1d}
 #help{display:flex;flex-wrap:wrap;gap:10px}#help button{box-shadow:0 4px 0 #b98d52}#world header{padding-right:54px}#world h2{padding-right:0}
 @media(max-width:719px){body:has(#drawer.open) #orb{display:none}}
 @media(min-width:720px){#drawer{inset:0 auto 0 92px;width:min(420px,calc(100vw - 92px));height:auto;border-radius:0;transform:translateX(-24px)}}
@@ -212,14 +212,14 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 <div id="gc" hidden aria-live="polite"><h3 id="gh"></h3><p id="gx"></p><p id="gq"></p><button class="main" id="g5">用 5 分鐘做這一項</button></div>
 <div id="walk"><p>想都做，就照順序走一遍，從讚美開始，也在讚美結束。</p><div><button data-w="1">12 分鐘</button><button data-w="2">24 分鐘</button><button data-w="5">60 分鐘</button></div></div>
 <p id="gs" role="status"></p><p id="src">十二個方向參考《1 小時改變世界》。這不是規定，可以隨自己的需要調整。</p></div></section></div>
-<div class="pane" data-p="care" inert><section id="pray"><div class="wrap"><h2>代禱事項</h2><p id="mate2"></p><div id="care" hidden><label id="key">填通關碼，就能看到代禱事項<input id="code2" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 個數字"></label>
+<div class="pane" data-p="care" inert><section id="pray"><div class="wrap"><h2 id="ph">為弟兄姐妹禱告</h2><p id="mate2"></p><p id="chint"></p><div id="care" hidden><label id="key">填通關碼，就能看到代禱事項<input id="code2" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 個數字"></label>
 <div id="theirs" hidden><p id="tt"></p><p id="td"></p></div>
 <button id="ask2" hidden></button>
 <div id="church" hidden><h2>為教會禱告</h2><p id="ct"></p><p id="cd"></p></div><button id="ask3" hidden></button>
 <div id="mine" hidden><label for="mt" id="ml"></label><textarea id="mt" rows="4"></textarea><small id="mh"></small><div id="mb"><button class="main" id="ms">儲存</button><button id="mx">取消</button></div></div>
 <p id="cn" role="status"></p></div></div></section></div>
 <div class="pane" data-p="world" inert><section id="world" hidden><div class="wrap"><header><h2>為世界禱告</h2><span id="wn"></span></header><div id="wc" aria-live="polite"></div><div id="wb"><button id="wp">上一則</button><button class="main" id="wx">禱告了，下一則</button></div></div></section></div></aside>
-<nav id="nav" aria-label="禱告幫手"><button data-open="music" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span>詩歌</span></button><button data-open="guide" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.500"/><path d="M12 3v6.500M12 14.500V21M3 12h6.500M14.500 12H21"/></svg><span>轉盤</span></button><button data-open="care" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9.300A4.200 4.200 0 0 1 12 7.500 4.200 4.200 0 0 1 20 9.300C20 15 12 20 12 20Z"/></svg><span>代禱</span></button><button data-open="world" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.500 6 3.500 9s-.5 6-3.500 9c-3-3-3.500-6-3.500-9S9 6 12 3Z"/></svg><span>世界</span></button></nav>
+<nav id="nav" aria-label="禱告幫手"><button data-open="music" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span>詩歌</span></button><button data-open="guide" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.500"/><path d="M12 3v6.500M12 14.500V21M3 12h6.500M14.500 12H21"/></svg><span>轉盤</span></button><button data-open="church" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500v6M9.800 4.500h4.400M12 8.500l6 5V21H6v-7.500ZM6 15.500 3 17.500V21h3M18 15.500l3 2V21h-3M10 21v-4a2 2 0 0 1 4 0v4"/></svg><span>教會</span></button><button data-open="care" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.500" cy="8" r="3.300"/><circle cx="16.800" cy="9" r="2.600"/><path d="M2.500 20c0-4 2.500-6.500 6-6.500s6 2.500 6 6.500M16.500 14c3 0 5 2 5 5.500"/></svg><span>弟兄姐妹</span></button><button data-open="world" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.500 6 3.500 9s-.5 6-3.500 9c-3-3-3.500-6-3.500-9S9 6 12 3Z"/></svg><span>世界</span></button></nav>
 <div id="orb" hidden><button id="orbB"><svg class="ring" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="34" fill="none" stroke="#33696e" stroke-width="5"/><circle id="orbR" cx="38" cy="38" r="34" pathLength="60" fill="none" stroke="#ffc46b" stroke-width="5" stroke-dasharray="0 60"/></svg><svg class="hg" viewBox="0 0 60 84" aria-hidden="true"><defs><clipPath id="g3"><path d="M10 9H50C50 27 34 33 32 42H28C26 33 10 27 10 9Z"/></clipPath><clipPath id="g4"><path d="M28 42H32C34 51 50 57 50 75H10C10 57 26 51 28 42Z"/></clipPath></defs><path fill="#ffffff26" d="M10 9H50C50 27 34 33 32 42 34 51 50 57 50 75H10C10 57 26 51 28 42 26 33 10 27 10 9Z"/><g fill="#ffc46b"><g clip-path="url(#g3)"><path class="up" d="M0 0h60v42H0z"/></g><g clip-path="url(#g4)"><path class="dn" d="M0 6Q30 -6 60 6V48H0z"/></g><path class="th" d="M29 40h2v35h-2z"/></g><path fill="none" stroke="#f3dfb4" stroke-width="2.5" d="M10 9H50C50 27 34 33 32 42 34 51 50 57 50 75H10C10 57 26 51 28 42 26 33 10 27 10 9Z"/><path fill="#c48b4c" d="M5 3h50v7H5zM5 74h50v7H5z"/></svg><svg id="orbI" viewBox="0 0 30 30" aria-hidden="true"><path id="orbP" fill="#fff" d=""/></svg></button><div id="orbT"><b id="orbC"></b><span id="orbM"></span><small id="orbS"></small></div></div>
 
 <script>
@@ -291,7 +291,7 @@ async function care(text){
  finally{if(save)$('ms').disabled=false;us()}
 }
 function drawCare(){
- const on=!!S.who,ok=on&&cared&&cared.k===ckey();if(shown!==S.who){shown=S.who;$('mine').hidden=true}$('care').hidden=!on;if(!on)return;
+ const on=!!S.who,ok=on&&cared&&cared.k===ckey();$('chint').textContent=!on?'先在頁面上選你的名字。':ok&&!cared.church?(S.who===PASTOR?'還沒有寫教會的代禱事項。':PASTOR+'還沒有寫教會的代禱事項。可以先為聚會、同工和新朋友禱告。'):'';$('chint').hidden=!$('chint').textContent;if(shown!==S.who){shown=S.who;$('mine').hidden=true}$('care').hidden=!on;if(!on)return;
  $('key').hidden=ok;if(document.activeElement!==$('code2'))$('code2').value=pin();
  $('theirs').hidden=$('ask2').hidden=!ok;if(!ok){$('church').hidden=$('ask3').hidden=true;$('ct').textContent=$('tt').textContent='';$('mine').hidden=true;return}
  const t=cared.theirs;$('tt').textContent=t?t.text:cared.mate+'還沒有寫代禱事項。可以為他的平安、工作和家人禱告。';$('td').textContent=t?when(t.day):'';
@@ -543,12 +543,12 @@ function orb(acc,min,sec){
 // 側邊欄是輔助：按了在旁邊打開（手機從底部升起），頁面留在原地。再按一次就收起來
 let pane='',from=null;
 function drawer(k){
- const prev=pane;pane=k||'';if(pane&&!prev)from=document.activeElement;
+ const prev=pane;pane=k||'';const ch=pane==='church';if(ch||pane==='care'){if(pane!==prev){$('mine').hidden=true;cnote('')}$('pray').classList.toggle('church',ch);$('ph').textContent=ch?'為教會禱告':'為弟兄姐妹禱告'}if(pane&&!prev)from=document.activeElement;
  $('drawer').classList.toggle('open',!!pane);
- for(const p of document.querySelectorAll('.pane')){const on=p.dataset.p===pane;if(pane)p.classList.toggle('show',on);p.inert=!on}
+ for(const p of document.querySelectorAll('.pane')){const on=p.dataset.p===(ch?'care':pane);if(pane)p.classList.toggle('show',on);p.inert=!on}
  for(const b of document.querySelectorAll('#nav button'))b.setAttribute('aria-expanded',b.dataset.open===pane);
  if(!pane&&prev&&from?.isConnected){from.focus({preventScroll:true});from=null}
- if(pane==='care'&&prev!=='care')care()}
+ if((ch||pane==='care')&&pane!==prev){us();care()}}
 const narrow=()=>innerWidth<720;
 function navSetup(){
  document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)drawer(b.dataset.open===pane&&b.closest('#nav')?'':b.dataset.open)});
