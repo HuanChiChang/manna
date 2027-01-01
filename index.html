@@ -123,7 +123,7 @@ select{min-height:48px;border:2px solid #454545;border-radius:14px;background:va
 #words{font-size:22px}
 .track{height:22px;border-radius:11px;background:#383838;overflow:hidden}.track i{display:block;height:100%;width:0;background:var(--cream);transition:width .5s}
 </style>
-<section id="read"><form id="sf" role="search"><input id="sfq" class="sb" type="search" autocomplete="off" enterkeyhint="search" aria-label="搜尋經文" placeholder="搜尋經文：詩篇 23，或「平安」"><button class="main">搜尋</button></form><div id="shelf"></div><div class="wrap"><h2>自己選經文</h2>
+<section id="read"><div class="wrap"><h2>今天讀哪裡？</h2><form id="sf" role="search"><input id="sfq" class="sb" type="search" autocomplete="off" enterkeyhint="search" aria-label="搜尋經文" placeholder="搜尋經文：詩篇 23，或「平安」"><button class="main">搜尋</button></form>
 <div id="tell"><button class="main" id="mic" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2" width="7" height="12" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg><span id="micl">用說的</span></button>
 <label for="said" id="sl">說或打一句，例如：羅馬書第三章第五節到第二十節</label><input id="said" autocomplete="off" enterkeyhint="done">
 <div id="heard" aria-live="polite"></div></div>
@@ -206,7 +206,7 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 </style>
 <style>
 body{font-weight:400;-webkit-font-smoothing:antialiased}h1,h2{font-weight:800;letter-spacing:.01em}h2{font-size:24px}
-button{border-radius:10px;font-weight:600;transition:background .15s,transform .15s}button:active{transform:scale(.97)}.main{background:var(--red)}@media(hover:hover){button:not(.main):not(#spin):not(#orbB):not(#roll):not(.poster):hover{background:#414141}.main:hover{background:#e25426}}
+button{border-radius:10px;font-weight:600;transition:background .15s,transform .15s}button:active{transform:scale(.97)}.main{background:var(--red)}@media(hover:hover){button:not(.main):not(#spin):not(#orbB):not(#roll):hover{background:#414141}.main:hover{background:#e25426}}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}::placeholder{color:#9c9a95}select,input,textarea{border-width:1px!important;border-radius:10px!important}select{background:#1a1a1a}select:disabled{opacity:.45}
 .wrap{max-width:1240px;padding:34px 20px}.track{height:8px;border-radius:4px;background:#2c2c2c}.track i{background:linear-gradient(90deg,#e0602c,var(--gold))!important}
 #scene{height:clamp(600px,92vh,820px);background:#121212}#scene.asking{min-height:clamp(600px,92vh,820px)}#top,#scene:not(.asking) #got{max-width:1240px!important}#scene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#12121288,transparent 22%);pointer-events:none}#top{z-index:1;max-width:1000px;padding:18px 20px 0}
@@ -217,10 +217,7 @@ button{border-radius:10px;font-weight:600;transition:background .15s,transform .
 #ask{background:#161616e6;border:1px solid #3a3a3a;border-radius:18px;padding:22px 18px 24px}#ask h2{font-size:30px;font-weight:900}#ask>p{color:var(--mu);font-size:16px}#names span{color:var(--mu);font-size:15px;margin-top:6px}#names button{font-size:18px;background:#2e2e2e;min-height:50px}
 @media(min-width:900px){#top{text-align:left}#crow,#lens,#ctl{justify-content:flex-start}#say{margin-inline:0;font-size:21px}#scene:not(.asking) #got{justify-content:flex-start;max-width:1000px;margin:auto;padding-inline:20px}#ask{text-align:center}#fire{transform:translate(120px,0)}}
 #us{border-bottom:1px solid #262626}#gt{font-weight:600}
-#shelf{padding:30px 0 6px}.row{margin:0 auto 30px;max-width:1240px}.row h2{font-size:21px;padding:0 20px;margin-bottom:12px}.rail{position:relative}.strip{display:flex;gap:12px;overflow-x:auto;padding:4px 20px 10px;scroll-snap-type:x proximity;scroll-padding:20px;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}
-.poster{position:relative;flex:0 0 138px;height:207px;padding:0;border-radius:10px;overflow:hidden;background:#1f1f1f;text-align:left;scroll-snap-align:start;color:#fff}.poster svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .3s}.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 34%,#07090dd9 74%,#07090df2)}.poster .pt{position:absolute;z-index:1;inset:auto 11px 10px;display:grid;gap:1px}.poster b{font-size:17px;font-weight:800;line-height:1.3;margin-bottom:3px}.poster small{font-size:13px;font-weight:500;color:#d5d0c6;line-height:1.35}
-.arr{display:none}@media(hover:hover) and (min-width:720px){.poster{flex-basis:168px;height:250px}.poster:hover svg{transform:scale(1.07)}.poster:hover{box-shadow:0 0 0 2px #f4f1eb}.poster b{font-size:19px}.arr{display:grid;place-items:center;position:absolute;z-index:2;top:4px;bottom:10px;width:44px;min-height:0;padding:0;font-size:34px;border-radius:0;background:#121212b3!important;opacity:0;transition:opacity .15s}.arr:first-child{left:0}.arr:last-child{right:0}.rail:hover .arr,.arr:focus-visible{opacity:1}}
-#read>.wrap{border-top:1px solid #262626}#tell,#luck,#card,#gc,#bo,#page{background:#1f1f1f;border:1px solid #323232;border-radius:16px}#mic{font-size:19px;min-height:56px}#mic.on{background:#1c6b63}#sl{color:var(--mu);font-size:16px}#said,#bq{min-height:52px;font-size:18px}#roll{font-size:19px;font-weight:700}#die{width:56px;filter:none}#luckt article{background:#191919}#vv.cut::after{background:linear-gradient(#19191900,#191919)}#luckt h3{font-weight:800;font-size:25px}#words{font-size:18px;color:#e4dfd6}
+#tell,#luck,#card,#gc,#bo,#page{background:#1f1f1f;border:1px solid #323232;border-radius:16px}#mic{font-size:19px;min-height:56px}#mic.on{background:#1c6b63}#sl{color:var(--mu);font-size:16px}#said,#bq{min-height:52px;font-size:18px}#roll{font-size:19px;font-weight:700}#die{width:56px;filter:none}#luckt article{background:#191919}#vv.cut::after{background:linear-gradient(#19191900,#191919)}#luckt h3{font-weight:800;font-size:25px}#words{font-size:18px;color:#e4dfd6}
 @media(min-width:900px){#read>.wrap{grid-template-columns:1fr 1fr}#read>.wrap>*{grid-column:1/-1}#read>.wrap>#tell,#read>.wrap>#luck:not(:has(article)){grid-column:auto}}
 #pt,#vv,#bt{color:#ece6db}#pt sup,#vv sup,#bt sup{color:var(--gold)!important;font-weight:600}.zoom button{background:#383838!important}#luckt article button,#open2,#copy,#heard button:not(.main),#bn button:not(.main){background:#383838}.fold{box-shadow:0 4px 18px #000a}
 #bag .wrap{border-top:1px solid #262626}#sum{font-size:72px;font-weight:900;letter-spacing:-.02em}#sum small{font-size:20px;font-weight:600;color:var(--mu);letter-spacing:0}#code{background:#161616}#done,#send{min-height:58px!important;font-weight:700}#gift{background:linear-gradient(135deg,#2a1c1a,#1f1f1f);border:1px solid #43302a;border-radius:16px}#gift blockquote{font-weight:700}#week{color:var(--mu);font-size:14px}
@@ -235,7 +232,7 @@ button{border-radius:10px;font-weight:600;transition:background .15s,transform .
 </style>
 <style>
 .sb{width:100%;min-height:50px;padding:10px 16px;font:inherit;font-size:17px;color:#fff;background:#1f1f1f;border:1px solid #4a4a4a!important;border-radius:12px!important}
-#sf{display:flex;gap:10px;max-width:1240px;margin:0 auto;padding:30px 20px 0}#sf .sb{flex:1;min-width:0;max-width:520px}#sf button{min-width:84px;flex:none}#shelf{padding-top:26px}
+#sf{display:flex;gap:10px;}#sf .sb{flex:1;min-width:0;max-width:520px}#sf button{min-width:84px;flex:none}
 #sk{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:#121212;border-radius:12px}#sk button{background:none;color:#b0aea9;min-height:44px}#sk button[aria-pressed=true]{background:#383838;color:#fff}#sn:empty{display:none}#sn{color:var(--mu);font-size:16px}#music .wrap{gap:14px}
 #bl{display:grid;gap:8px}#bl button{display:grid;gap:3px;text-align:left;background:#282828;border-radius:12px;padding:12px 14px;font-weight:400;font-size:17px;line-height:1.6}#bl b{color:var(--gold);font-size:15px;font-weight:600}#bl mark{background:#f3c06938;color:#ffe3ae;border-radius:3px}#bl .more{text-align:center;justify-items:center;font-weight:600}#bl[hidden],#bk[hidden]{display:none}#be{color:#e4dfd6!important}#bk{justify-self:start;background:#383838}#bt .hit{background:#f3c0691f;border-radius:8px;box-shadow:0 0 0 8px #f3c0691f}
 </style>
@@ -449,10 +446,9 @@ async function page(){
  if(pageKey===k)return;pageKey=k;const got=await Promise.all(l.map(verses));if(pageKey!==k)return;
  if(got.some(v=>!v))pageKey='';$('pt').replaceChildren(...l.flatMap((x,i)=>{const h=document.createElement('h3');h.textContent=named(x);return[h,got[i]||noText()]}))}
 const openPage=()=>{pageOpen=true;page();$('page').scrollIntoView({behavior:'smooth',block:'start'})};
-// 經文海報牆：每段配一張用程式畫的插圖，按了在側邊打開和合本
-const ART='光山夜城火海田山山田光夜田山山海城田夜田光海光山山夜田山田火山田海城海城海光山光城田山光夜田光光田海光夜光火光光海山火城',SHELF=[['耶穌的故事',[30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49]],['曠野與勇士',[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,29]],['安慰與盼望',[19,24,21,20,23,25,27,18,17,22,26,28,52,56,55,54,57,53,58,59,50,51]]];
+// 經文圖卡的插圖，用程式畫的
 let artN=0;
-function art(i,k=ART[i]){
+function art(i,k){
  const q=n=>(Math.imul(i+3,n*7919+13)>>>0)%1000/1000,u='a'+artN++,P={光:['#10182c','#5b3f5c','#f2a65a'],山:['#0e1a2c','#35506b','#d98a5e'],夜:['#070b18','#1a2547','#4b4f86'],城:['#14142a','#4a3357','#e08a52'],火:['#14090c','#5a1f1c','#f0702f'],海:['#071a26','#14505e','#7fc0b4'],田:['#1a1a24','#6a4a3a','#efc070']}[k],W=160,x=30+q(1)*100;
  const hill=(y,a,f)=>`<path fill="${f}" d="M0 ${y}Q${40+q(2)*30} ${y-a} 90 ${y-a*.3}T160 ${y-a*.6}V240H0z"/>`,peak=(y,f)=>`<path fill="${f}" d="M0 ${y+22}L${24+q(3)*20} ${y-18} 58 ${y+12} ${88+q(4)*24} ${y-46} 128 ${y+4} 160 ${y-22}V240H0z"/>`;
  let s='';
@@ -464,12 +460,6 @@ function art(i,k=ART[i]){
  if(k==='田')s=`<circle cx="${x}" cy="84" r="28" fill="#ffe0a0"/>`+hill(132,24,'#7a5638')+hill(154,18,'#573a2a')+hill(178,14,'#2e211d')+Array.from({length:12},(_,n)=>`<path stroke="#e6b765" stroke-width="1.600" fill="none" d="M${8+n*13} 190q${q(n+3)*6-3} -14 ${q(n+6)*8-4} -26"/>`).join('');
  if(k==='光')s=`<g fill="#ffd9a0" opacity=".2">`+Array.from({length:7},(_,n)=>`<path d="M80 30L${-60+n*44} 240h22z"/>`).join('')+`</g><circle cx="80" cy="44" r="70" fill="url(#${u}g)"/><circle cx="80" cy="44" r="15" fill="#fff3d6"/>`+hill(168,26,'#2c2236')+hill(192,14,'#14111c');
  return`<svg viewBox="0 0 160 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${u}" x2="0" y2="1"><stop stop-color="${P[0]}"/><stop offset=".5" stop-color="${P[1]}"/><stop offset=".85" stop-color="${P[2]}"/></linearGradient><radialGradient id="${u}g"><stop stop-color="#ffb765" stop-opacity=".7"/><stop offset="1" stop-color="#ffb765" stop-opacity="0"/></radialGradient></defs><path fill="url(#${u})" d="M0 0h160v240H0z"/>${s}</svg>`}
-function shelf(){
- const seed=hash(S.day),pick=[...LUCK.keys()].sort((a,b)=>hash(S.day+a+seed)-hash(S.day+b+seed)).slice(0,10);
- const card=i=>{const[book,a,b,v,w,t]=LUCK[i],x={book,a,b,v,w},m=Math.max(1,Math.round(count(x)/180));return`<button class="poster" data-i="${i}">${art(i)}<span class="pt"><b>${t}</b><small>${named(x)}</small><small>${m} 分鐘</small></span></button>`};
- $('shelf').innerHTML=[['今天推薦',pick],...SHELF].map(([t,l])=>`<section class="row"><h2>${t}</h2><div class="rail"><button class="arr" data-d="-1" aria-label="往左看更多">‹</button><div class="strip">${l.map(card).join('')}</div><button class="arr" data-d="1" aria-label="往右看更多">›</button></div></section>`).join('');
- $('shelf').onclick=e=>{const p=e.target.closest('.poster'),a=e.target.closest('.arr');if(a){const s=a.parentElement.querySelector('.strip');s.scrollBy({left:a.dataset.d*s.clientWidth*.8,behavior:still()?'auto':'smooth'})}
-  if(p){const[book,a1,b,v,w]=LUCK[p.dataset.i];$('bq').value='';if(pane!=='bible')drawer('bible');look([{book,a:a1,b,v,w}])}}}
 function rollDie(){
  if(rolling)return;rolling=true;const box=$('luckt'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
  // 60 段都出現過才會重複
@@ -711,7 +701,7 @@ function orbSetup(){
 function bank(s){const t=S.sec+s;if(S.g&&s>=60){const k=gnow();S.gi=k;gmark(S.g.m==='one'?[S.g.i]:WAY.map((_,i)=>i).filter(i=>i<k||left()<=0))}S.on=false;S.g=null;S.pray+=Math.floor(t/60);S.sec=t%60;S.banked=s;if(S.free){S.free=false;S.len=5}S.left=S.len*60;try{lock?.release()}catch{}touch();all();guide()}
 function tick(){
  const t=iso(new Date());
- if(t!==S.day&&!S.on&&S.left===S.len*60){Object.assign(S,{day:t,pray:0,sec:0,banked:0,saved:false,sent:false,word:'',g:null,gi:null,reads:[blank()]});$('word').value='';tell('');chaps();all();care();shelf()}
+ if(t!==S.day&&!S.on&&S.left===S.len*60){Object.assign(S,{day:t,pray:0,sec:0,banked:0,saved:false,sent:false,word:'',g:null,gi:null,reads:[blank()]});$('word').value='';tell('');chaps();all();care()}
  if(S.on){if(left()<=0){bell();bank(S.len*60)}else{draw();if(S.g)guide()}}
 }
 async function awake(){try{lock=await navigator.wakeLock.request('screen')}catch{}}
@@ -755,7 +745,7 @@ function boot(d){
  $('done').onclick=()=>{hold=false;settle();if(!total()){$('sum').textContent='還沒有';setTimeout(rest,1400);return}S.saved=true;all();$('card').scrollIntoView({block:'center',behavior:'smooth'})};
  $('copy').onclick=async()=>{const t=`🍞 ${S.who||'我'}今天收了 ${total()} 嗎哪\n`+(S.pray?`🙏 禱告 ${S.pray} 分鐘\n`:'')+(text()?`📖 ${text()}`:'');try{await navigator.clipboard.writeText(t.trim());$('note').textContent='複製好了，可以貼到群組。'}catch{$('note').textContent='這裡不能自動複製，請自己打字分享。'}};
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();if(S.on)awake()}});
- $('pz').append(zoomBar());bibleSetup();zoom(0);shelf();disc();orbSetup();navSetup();wasOpen=pageOpen;tick();all();guide();pull();sing();globe();care();setInterval(tick,500);
+ $('pz').append(zoomBar());bibleSetup();zoom(0);disc();orbSetup();navSetup();wasOpen=pageOpen;tick();all();guide();pull();sing();globe();care();setInterval(tick,500);
 }
 boot();
 }
