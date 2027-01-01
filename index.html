@@ -91,6 +91,10 @@ select{min-height:48px;border:2px solid #c9a866;border-radius:14px;background:va
 #rows{display:grid;gap:18px}.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}.pick>:first-child{grid-column:1/-1;display:flex;gap:12px}.pick select{width:100%}.pick button{flex:none;width:48px;padding:0;font-size:22px}
 .span{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:center}.pick+.pick{border-top:2px dashed #5f9aa9;padding-top:18px}#add{justify-self:start}
 @media(max-width:560px){.pick{grid-template-columns:1fr}}
+#tell{display:grid;gap:10px;background:var(--cream);border-radius:20px;padding:18px}#mic{display:flex;align-items:center;justify-content:center;gap:10px;font-size:22px;min-height:64px}#mic svg{width:30px;fill:currentColor}
+#mic.on{background:var(--teal);box-shadow:0 4px 0 #123f46}#mic.on svg{animation:hear 1s ease-in-out infinite alternate}@keyframes hear{to{transform:scale(1.25)}}
+#said{width:100%;min-height:52px;border:2px solid #c9a866;border-radius:14px;background:#fff;padding:8px 14px;font-size:19px}
+#heard{display:grid;gap:10px}#heard:empty{display:none}#heard p{font-size:18px}#heard .ref{font-size:25px;line-height:1.35}#heard .bad{color:#9a2e1b}#heard div{display:flex;flex-wrap:wrap;gap:10px}#heard button:not(.main){background:var(--sand)}
 #first{display:grid;gap:10px;justify-items:start;background:var(--cream);border-radius:20px;padding:18px}
 #ways{display:flex;flex-wrap:wrap;gap:10px}#ways button[aria-pressed=true]{background:var(--teal);color:#fff;box-shadow:0 4px 0 #123f46}
 #words{font-size:22px}
@@ -98,6 +102,9 @@ select{min-height:48px;border:2px solid #c9a866;border-radius:14px;background:va
 </style>
 <section id="song" hidden><div class="wrap"><h2>先唱一首詩歌</h2><div id="player" hidden></div><div id="songs"></div></div></section>
 <section id="read"><div class="wrap"><h2>今天讀哪裡？</h2>
+<div id="tell"><button class="main" id="mic" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2" width="7" height="12" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg><span id="mt">用說的</span></button>
+<label for="said" id="sl">說或打一句，例如：羅馬書第三章第五節到第二十節</label><input id="said" autocomplete="off" enterkeyhint="done">
+<div id="heard" aria-live="polite"></div></div>
 <div id="first" hidden><p>第一次來？先讀一篇短的就好。</p><button class="main" id="easy">禱告 5 分鐘，讀詩篇 23 篇</button></div>
 <div id="ways" role="group" aria-label="選一條讀經路線"></div><p id="way" aria-live="polite"></p>
 <div id="rows"></div><button id="add">＋ 再加一段</button>
@@ -182,6 +189,65 @@ function mate(){const all=Object.values(TEAM).flat(),i=all.indexOf(S.who),n=all.
 function plan(){const r=ROUTE[S.route],n=(S.step||{})[S.route]||0;return r&&r.p.length?r.p[n%r.p.length]:null}
 function fill(){const p=plan();if(p)S.reads=p.map(([b,c])=>({book:b,a:c,b:c,v:1,w:last(b,c)}))}
 let club=null;
+// 把一句口語變成經文範圍，回傳 {reads, err}
+const SIMP='创創记記约約书書师師纪紀历歷诗詩传傳赛賽亚亞结結弥彌鸿鴻该該马馬玛瑪罗羅门門来來启啟啓啟录錄犹猶节節从從读讀后後誌志编篇編篇张張撒撒';
+const ALIAS=(()=>{const a=[],put=(n,...l)=>l.forEach(x=>a.push([x,n]));
+ for(const b of books){put(b,b);const t=b.replace(/(福音|記|書)$/,'');if(t!==b&&t.length>1&&!/^(約翰|約翰.)$/.test(t)&&!/[前後上下]$/.test(t))put(b,t)}
+ for(const[b,...l]of[['創世記','創世紀'],['出埃及記','出埃及紀'],['民數記','民數紀'],['箴言','真言','針言','珍言'],['詩篇','詩片','詩偏'],['傳道書','傳道'],['啟示錄','啟示路'],['約翰福音','約翰福因','約翰'],['馬太福音','瑪太福音','瑪太'],['馬可福音','瑪可福音','瑪可'],['腓立比書','腓利比書','菲立比書','菲利比書','腓利比','菲立比','菲利比'],['腓利門書','菲利門書','腓力門書','菲利門'],['歌羅西書','哥羅西書','哥羅西'],['瑪拉基書','馬拉基書','馬拉基'],['以弗所書','以佛所書','以佛所'],['耶利米哀歌','哀歌'],['尼希米記','尼西米記','尼西米'],['希伯來書','西伯來書','希伯萊書'],['哈巴谷書','哈巴古書'],['俄巴底亞書','俄巴底雅書'],['撒迦利亞書','撒加利亞書','撒加利亞'],['西番雅書','西番亞書'],['使徒行傳','使徒行傳記','使徒形傳','行傳'],['雅歌','雅各歌']])put(b,...l);
+ const two=(x,y,...v)=>{for(const k of[x,...v]){put(y+'前書',k+'前書',k+'前',k+'第一書');put(y+'後書',k+'後書',k+'後',k+'第二書')}};
+ two('哥林多','哥林多','歌林多');two('帖撒羅尼迦','帖撒羅尼迦','帖撒羅尼加','鐵撒羅尼迦','鐵撒羅尼加');two('提摩太','提摩太','提莫太');two('彼得','彼得');
+ for(const k of['撒母耳記','列王紀','歷代志']){const m=k.slice(0,-1);for(const e of'上下')put(k+e,k+e,m+e,m+'記'+e,m+'紀'+e,k+'第'+(e==='上'?'一':'二')+'卷')}
+ '一二三'.split('').forEach((n,i)=>put('約翰'+n+'書','約翰'+n+'書','約翰'+(i+1)+'書','約翰第'+n+'書','約翰'+'壹貳參'[i]+'書','約翰'+n));
+ return a.sort((x,y)=>y[0].length-x[0].length)})();
+const num=t=>{if(/^\d+$/.test(t))return+t;const d={零:0,〇:0,一:1,二:2,兩:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9};if(!/[十百廿]/.test(t))return+[...t].map(c=>c in d?d[c]:c).join('');let n=0,c=0;for(const x of t){if(x==='百'){n+=(c||1)*100;c=0}else if(x==='十'){n+=(c||1)*10;c=0}else if(x==='廿'){n+=20;c=0}else c=x in d?d[x]:+x}return n+c};
+function hearRef(raw){
+ let t=raw.normalize('NFKC').replace(/\s/g,'');for(let i=0;i<SIMP.length;i+=2)t=t.replaceAll(SIMP[i],SIMP[i+1]);
+ let out='';for(let i=0;i<t.length;){const h=ALIAS.find(([k])=>t.startsWith(k,i));if(h){out+='\u0001'+String.fromCharCode(0xE000+books.indexOf(h[1]));i+=h[0].length}else out+=t[i++]}
+ const part=out.split('\u0001').slice(1);
+ if(!part.length)return{err:/哥林多|歌林多|帖撒羅尼|提摩太|彼得|撒母耳|列王|歷代/.test(t)?'請說清楚是前書還是後書，或是上還是下。':'沒有聽到書卷名稱，例如「羅馬書」或「詩篇」。'};
+ const reads=[];
+ for(const p of part){
+  const book=books[p.charCodeAt(0)-0xE000],C=CH[book].length;let c0=C===1?1:null,got=false;
+  const say=p.slice(1).replace(/[零〇一二兩三四五六七八九十百廿\d]+/g,x=>num(x)).replace(/(\d)[張]/g,'$1章').replace(/(\d)[片偏]/g,'$1篇').replace(/(\d)[結截傑]/g,'$1節').replace(/([\d章篇節])[道倒](?=第?\d)/g,'$1到').replace(/[~〜–—－-]|一直到|至/g,'到').replace(/(最後|結束|末了|完|底)(一節)?/g,'末').replace(/第/g,'');
+  for(const q of say.split(/[,，。;；、]+(?!到)|和|跟|與|還有|以及|然後|再來|接著/)){
+   const side=x=>{let m=/(\d+)[章篇:：](\d+)?/.exec(x);if(m)return{c:+m[1],v:m[2]?+m[2]:0};m=/(\d+)節/.exec(x);if(m)return{v:+m[1]};if(/末/.test(x))return{z:1};m=/^\D{0,3}?(\d+)$/.exec(x.replace(/[從的了讀是在有]/g,''));return m?{n:+m[1]}:null};
+   const k=q.replace(/,|，/g,'').split('到'),L=side(k[0]),Z=k.length>1?side(k[1]):null;if(!L)continue;
+   let a,b,v=1,w=0;const whole=c=>{a=b=c};
+   if(L.c){a=b=L.c;if(L.v){v=w=L.v;if(Z){if(Z.c){b=Z.c;w=Z.v||0}else if(Z.z)w=0;else w=Z.v||Z.n}}
+    else if(Z){if(Z.c){b=Z.c;w=Z.v||0}else if(Z.n)b=Z.n;else if(Z.v)w=Z.v}}
+   else if(L.n){if(Z&&Z.c){a=L.n;b=Z.c;w=Z.v||0}else if(Z&&Z.v){if(!c0)return{err:`${book}第幾章？`};whole(c0);v=L.n;w=Z.v}else{a=L.n;b=Z&&Z.n?Z.n:L.n}}
+   else if(L.v){if(!c0)return{err:`${book}第幾章？`};whole(c0);v=w=L.v;if(Z)w=Z.z?0:Z.v||Z.n||v}
+   else continue;
+   const u=book==='詩篇'?'篇':'章';
+   if(a<1||Math.max(a,b)>C)return{err:`${book}只有 ${C} ${u}，請再說一次。`};
+   if(v>last(book,a))return{err:`${book}第 ${a} ${u}只有 ${last(book,a)} 節，請再說一次。`};
+   if(w>last(book,b))return{err:`${book}第 ${b} ${u}只有 ${last(book,b)} 節，請再說一次。`};
+   if(!w)w=last(book,b);if(b<a||(a===b&&w<v))return{err:'結束的地方比開始還前面，請再說一次。'};
+   reads.push({book,a,b,v,w});c0=b;got=true}
+  if(!got){if(C===1)reads.push({book,a:1,b:1,v:1,w:last(book,1)});else return{err:`聽到${book}了，是第幾${book==='詩篇'?'篇':'章'}？`}}
+ }
+ return reads.length>MAX?{err:`一次最多 ${MAX} 段，請分開說。`}:{reads};
+}
+function showRef(t){
+ const h=$('heard');h.replaceChildren();if(!t.trim())return;const r=hearRef(t),el=(k,x,c)=>{const e=document.createElement(k);e.textContent=x;if(c)e.className=c;return e};
+ if(r.err){h.append(el('p',r.err,'bad'));return}
+ const old=S.reads.filter(x=>x.book),n=add(r.reads.map(count)),row=document.createElement('div');
+ const use=l=>{S.reads=l;touch();chaps();all();$('said').value='';h.replaceChildren(el('p','填好了：'+text()));};
+ h.append(el('p','你讀的是'),el('p',r.reads.map(x=>{const o=one(x);return o.includes(':')?o:o+(x.book==='詩篇'?' 篇':' 章')}).join('、'),'ref'),el('p',n.toLocaleString()+' 字'));
+ const yes=el('button',old.length?'換成這段':'對，就是這段','main');yes.onclick=()=>use(r.reads);row.append(yes);
+ if(old.length&&old.length+r.reads.length<=MAX){const m=el('button','加在後面');m.onclick=()=>use([...old,...r.reads]);row.append(m)}
+ h.append(row)}
+let ear=null;
+function listen(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(ear){ear.stop();return}
+ const off=()=>{ear=null;$('mic').classList.remove('on');$('mt').textContent='再說一次'},hand=m=>{$('heard').replaceChildren();const p=document.createElement('p');p.className='bad';p.textContent=m;$('heard').append(p)};
+ try{const r=ear=new SR();let fin=false,bad=false;r.lang='zh-TW';r.interimResults=true;r.maxAlternatives=5;
+  r.onresult=e=>{const x=e.results[e.results.length-1],l=Array.from(x,y=>y.transcript),pre=Array.from(e.results).slice(0,-1).map(y=>y[0].transcript).join('');$('said').value=pre+l[0];if(x.isFinal){fin=true;const ok=l.find(y=>!hearRef(pre+y).err);if(ok)$('said').value=pre+ok;showRef($('said').value)}};
+  r.onerror=e=>{bad=true;if(e.error==='aborted')return;if(e.error==='no-speech')hand('沒有聽到聲音，請再說一次。');else if(e.error==='not-allowed'||e.error==='service-not-allowed'){hand('這裡不能使用麥克風。請點上面的格子，按手機鍵盤上的麥克風來說，也可以打字。');$('mic').hidden=true}else hand('現在沒辦法聽寫，請點上面的格子，用鍵盤的麥克風說或打字。')};
+  r.onend=()=>{off();if(!fin&&!bad&&$('said').value)showRef($('said').value)};
+  $('said').value='';$('heard').replaceChildren();$('mic').classList.add('on');$('mt').textContent='請說，我在聽';r.start()}
+ catch{off();$('mic').hidden=true;hand('這個瀏覽器不能聽寫，請點上面的格子，用鍵盤的麥克風說或打字。')}
+}
 // 詩歌清單在 songs.json，最新的放最前面
 const embed=u=>{let m=/^https:\/\/(?:www\.youtube\.com\/watch\?(?:.*&)?v=|youtu\.be\/)([\w-]{11})/.exec(u);if(m)return['yt','https://www.youtube-nocookie.com/embed/'+m[1]+'?playsinline=1&rel=0'];m=/^https:\/\/open\.spotify\.com\/(?:intl-[\w-]+\/)?(track|album|playlist)\/(\w{22})/.exec(u);return m?['sp','https://open.spotify.com/embed/'+m[1]+'/'+m[2]]:null};
 async function sing(){try{
@@ -247,6 +313,8 @@ function boot(d){
  chaps();
  $('names').innerHTML=Object.entries(TEAM).map(([t,p])=>`<div><span>${t==='無黨籍'?'還沒選家族':t}</span>${p.map(n=>`<button data-who="${n}">${n}</button>`).join('')}</div>`).join('');
  $('names').onclick=e=>{const n=e.target.dataset.who;if(!n)return;S.who=$('who').value=n;S.sent=false;tell('');all();$('run').focus({preventScroll:true})};
+ $('mic').hidden=!(window.SpeechRecognition||window.webkitSpeechRecognition);$('mic').onclick=listen;
+ let wait;$('said').oninput=e=>{if(ear)return;clearTimeout(wait);const v=e.target.value;wait=setTimeout(()=>showRef(v),500)};$('said').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){clearTimeout(wait);showRef(e.target.value);e.target.blur()}};
  $('ways').innerHTML=Object.entries(ROUTE).map(([k,r])=>`<button data-r="${k}">${r.t}</button>`).join('');
  $('ways').onclick=e=>{const k=e.target.dataset.r;if(!k)return;S.route=k;touch();if(k==='free')S.reads=[blank()];else fill();chaps();all()};
  $('easy').onclick=()=>{S.reads=[{book:'詩篇',a:23,b:23,v:1,w:6}];S.len=5;S.left=300;touch();chaps();all();$('scene').scrollIntoView({behavior:'smooth'});if(S.who&&!S.on)$('run').click()};
