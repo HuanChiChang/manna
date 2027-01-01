@@ -137,7 +137,7 @@ select{min-height:48px;border:2px solid #c9a866;border-radius:14px;background:va
 </style>
 <section id="song" hidden><div class="wrap"><h2>先唱一首詩歌</h2><div id="player" hidden></div><div id="songs"></div></div></section>
 <section id="read"><div class="wrap"><h2>今天讀哪裡？</h2>
-<div id="tell"><button class="main" id="mic" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2" width="7" height="12" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg><span id="mt">用說的</span></button>
+<div id="tell"><button class="main" id="mic" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2" width="7" height="12" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg><span id="micl">用說的</span></button>
 <label for="said" id="sl">說或打一句，例如：羅馬書第三章第五節到第二十節</label><input id="said" autocomplete="off" enterkeyhint="done">
 <div id="heard" aria-live="polite"></div></div>
 <div id="luck"><button id="roll"><svg id="die" viewBox="0 0 60 60" aria-hidden="true"><rect x="3" y="3" width="54" height="54" rx="13" fill="#fffdf5" stroke="#c9a866" stroke-width="3"/><g id="pips" fill="#b5442e"></g></svg><span id="rl">不知道讀什麼？擲骰子</span></button><div id="luckt" aria-live="polite"></div></div>
@@ -315,12 +315,12 @@ function showRef(t){
 let ear=null;
 function listen(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(ear){ear.stop();return}
- const off=()=>{ear=null;$('mic').classList.remove('on');$('mt').textContent='再說一次'},hand=m=>{$('heard').replaceChildren();const p=document.createElement('p');p.className='bad';p.textContent=m;$('heard').append(p)};
+ const off=()=>{ear=null;$('mic').classList.remove('on');$('micl').textContent='再說一次'},hand=m=>{$('heard').replaceChildren();const p=document.createElement('p');p.className='bad';p.textContent=m;$('heard').append(p)};
  try{const r=ear=new SR();let fin=false,bad=false;r.lang='zh-TW';r.interimResults=true;r.maxAlternatives=5;
   r.onresult=e=>{const x=e.results[e.results.length-1],l=Array.from(x,y=>y.transcript),pre=Array.from(e.results).slice(0,-1).map(y=>y[0].transcript).join('');$('said').value=pre+l[0];if(x.isFinal){fin=true;const ok=l.find(y=>!hearRef(pre+y).err);if(ok)$('said').value=pre+ok;showRef($('said').value)}};
   r.onerror=e=>{bad=true;if(e.error==='aborted')return;if(e.error==='no-speech')hand('沒有聽到聲音，請再說一次。');else if(e.error==='not-allowed'||e.error==='service-not-allowed'){hand('這裡不能使用麥克風。請點上面的格子，按手機鍵盤上的麥克風來說，也可以打字。');$('mic').hidden=true}else hand('現在沒辦法聽寫，請點上面的格子，用鍵盤的麥克風說或打字。')};
   r.onend=()=>{off();if(!fin&&!bad&&$('said').value)showRef($('said').value)};
-  $('said').value='';$('heard').replaceChildren();$('mic').classList.add('on');$('mt').textContent='請說，我在聽';r.start()}
+  $('said').value='';$('heard').replaceChildren();$('mic').classList.add('on');$('micl').textContent='請說，我在聽';r.start()}
  catch{off();$('mic').hidden=true;hand('這個瀏覽器不能聽寫，請點上面的格子，用鍵盤的麥克風說或打字。')}
 }
 // 禱告轉盤：S.g={m:'one'|'all',i,n}，S.gd=今天做過的項目
