@@ -144,6 +144,10 @@ select{min-height:48px;border:2px solid #454545;border-radius:14px;background:va
 #week svg{width:34px;display:block;margin:auto}
 @media(max-width:520px){#bag .wrap{grid-template-columns:120px minmax(0,1fr);gap:18px}#sum{font-size:50px}}
 </style>
+<section id="heart"><div class="wrap"><h2 id="hh">今天有什麼感動？</h2><p>一句話、一個夢、一個畫面都可以，不寫也沒關係。</p>
+<div id="hk" role="group" aria-label="這是什麼"><button data-h="感動">感動</button><button data-h="異夢">異夢</button><button data-h="意象">意象</button><button data-h="想法">想法</button></div>
+<textarea id="word" rows="4" maxlength="900" aria-labelledby="hh"></textarea>
+<div id="hb"><button id="hm" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2" width="7" height="12" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg><span id="hml">用說的</span></button><small>送出後，弟兄姐妹看得到。</small></div><p id="hn" role="status"></p></div></section>
 <section id="bag"><div class="wrap">
 <svg viewBox="0 0 200 170" aria-hidden="true"><g id="pile" fill="#fffdf5" stroke="#d9bf8a" stroke-width="2"></g><path fill="#8a5a2b" d="M18 78h164l-20 82q-2 8-12 8H50q-10 0-12-8z"/><path fill="none" stroke="#c48b4c" stroke-width="7" d="M26 98h148M32 120h136M37 142h126"/><path fill="none" stroke="#6b411b" stroke-width="4" d="M62 82l10 82M100 82v84M138 82l-10 82"/><path fill="#a56d36" d="M10 70h180q6 0 6 8t-6 8H10q-6 0-6-8t6-8z"/></svg>
 <div><p>今天收了</p><p id="sum">0</p>
@@ -151,7 +155,6 @@ select{min-height:48px;border:2px solid #454545;border-radius:14px;background:va
 <label id="pin">通關碼<input id="code" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 個數字"><span>主辦人私下傳給你的，這支手機會記住</span></label>
 <button class="main" id="done" style="grid-column:1/-1;font-size:21px;min-height:60px">收進籃子</button>
 <div id="card" hidden><h2>確認今天的紀錄</h2><dl id="list"></dl>
-<label id="wl">今天的一句領受（選填，隊友看得到）<textarea id="word" rows="2" maxlength="200"></textarea></label>
 <button class="main" id="send">確認送出</button>
 <button id="copy" hidden>複製，貼到 LINE 群組</button><p id="note" role="status"></p></div>
 <div id="gift" hidden><p>今天送給你的一節經文</p><blockquote id="gv"></blockquote><p id="gr"></p></div>
@@ -260,6 +263,11 @@ body:not(.slim) #bar h1{visibility:hidden}
 @media(min-width:1180px){:root,body{--rail:248px}}
 @media(min-width:720px) and (max-height:620px){#nav{gap:0;padding-block:8px}#nav button{min-height:40px}#nav h3{margin:8px 14px 2px}#nav .nb{margin-bottom:4px}.slim #nav button{min-height:46px;padding:2px 0}}
 </style>
+<style>
+#heart .wrap{border-top:1px solid #262626;display:grid;gap:14px;align-content:start}#heart p{margin:0;color:var(--mu);font-size:16px}#heart h2+p{margin-top:-6px}#hk{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;background:#1a1a1a;border-radius:12px;width:100%;max-width:520px}#hk button{min-height:44px;padding:0;background:none;color:#b0aea9}#hk button[aria-pressed=true]{background:#383838;color:#fff}
+#word{width:100%;min-height:128px;padding:14px 16px;font:inherit;font-size:18px;line-height:1.7;color:#f4f1eb;background:#1f1f1f;border:1px solid #454545!important;border-radius:14px!important;resize:vertical;field-sizing:content;max-height:420px}
+#hb{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}#hm{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;background:#383838}#hm[hidden]{display:none}#hm svg{width:22px;height:22px;fill:currentColor}#hm.on{background:#1c6b63!important}#hb small{color:var(--mu);font-size:15px}#hn:empty{display:none}#heart #hn{color:#ffb38a}#list dd{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
 <aside id="drawer" aria-label="禱告幫手"><button id="shut" aria-label="關閉">✕</button>
 <div class="pane" data-p="music" inert><section id="music"><div class="wrap"><h2>詩歌</h2><div id="player" hidden></div><input id="sq" class="sb" type="search" autocomplete="off" enterkeyhint="search" aria-label="搜尋詩歌" placeholder="搜尋歌名或教會"><div id="sk" role="group" aria-label="詩歌類別"><button data-k="敬拜" aria-pressed="true">敬拜</button><button data-k="讚美" aria-pressed="false">讚美</button></div><p id="sn" role="status"></p><div id="songs2" class="songs"></div></div></section></div>
 <div class="pane" data-p="guide" inert><section id="guide"><div class="wrap"><header><h2>禱告轉盤</h2><p>抽一項，或直接按想做的。</p></header>
@@ -276,7 +284,7 @@ body:not(.slim) #bar h1{visibility:hidden}
 <div id="mine" hidden><label for="mt" id="ml"></label><textarea id="mt" rows="4"></textarea><small id="mh"></small><label id="key">通關碼<input id="code2" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 個數字"></label><div id="mb"><button class="main" id="ms">儲存</button><button id="mx">取消</button></div></div>
 <p id="cn" role="status"></p></div></div></section></div>
 <div class="pane" data-p="world" inert><section id="world" hidden><div class="wrap"><header><h2>為世界禱告</h2><span id="wn"></span></header><div id="wc" aria-live="polite"></div><div id="wb"><button id="wp">上一則</button><button class="main" id="wx">下一則</button></div></div></section></div></aside>
-<nav id="nav" aria-label="禱告幫手"><div class="nb"><button id="fold" aria-label="收合側邊欄"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="15" rx="3.500"/><path d="M9 4.500v15"/></svg></button><b aria-hidden="true">今天的嗎哪</b></div><button data-open="music" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span>詩歌</span></button><button data-open="bible" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.500A1.500 1.500 0 0 1 6.500 3H19v18H6.500A1.500 1.500 0 0 1 5 19.500ZM5 18.500h14M12 6.500v7.500M9.500 9h5"/></svg><span>聖經</span></button><button data-open="guide" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.500"/><path d="M12 3v6.500M12 14.500V21M3 12h6.500M14.500 12H21"/></svg><span>轉盤</span></button><h3>代禱</h3><button data-open="care" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.500" cy="8" r="3.300"/><circle cx="16.800" cy="9" r="2.600"/><path d="M2.500 20c0-4 2.500-6.500 6-6.500s6 2.500 6 6.500M16.500 14c3 0 5 2 5 5.500"/></svg><span>肢體</span></button><button data-open="church" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500v6M9.800 4.500h4.400M12 8.500l6 5V21H6v-7.500ZM6 15.500 3 17.500V21h3M18 15.500l3 2V21h-3M10 21v-4a2 2 0 0 1 4 0v4"/></svg><span>教會</span></button><button data-open="world" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.500 6 3.500 9s-.5 6-3.500 9c-3-3-3.500-6-3.500-9S9 6 12 3Z"/></svg><span>世界</span><i class="dot" hidden></i></button><button id="me" hidden><i id="av" aria-hidden="true"></i><span><b id="mn"></b><small id="ms2"></small></span></button></nav>
+<nav id="nav" aria-label="禱告幫手"><div class="nb"><button id="fold" aria-label="收合側邊欄"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="15" rx="3.500"/><path d="M9 4.500v15"/></svg></button><b aria-hidden="true">今天的嗎哪</b></div><button data-open="music" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span>詩歌</span></button><button data-open="bible" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.500A1.500 1.500 0 0 1 6.500 3H19v18H6.500A1.500 1.500 0 0 1 5 19.500ZM5 18.500h14M12 6.500v7.500M9.500 9h5"/></svg><span>聖經</span></button><button data-open="guide" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.500"/><path d="M12 3v6.500M12 14.500V21M3 12h6.500M14.500 12H21"/></svg><span>轉盤</span></button><h3>代禱</h3><button data-open="world" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.500 6 3.500 9s-.5 6-3.500 9c-3-3-3.500-6-3.500-9S9 6 12 3Z"/></svg><span>世界</span><i class="dot" hidden></i></button><button data-open="church" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500v6M9.800 4.500h4.400M12 8.500l6 5V21H6v-7.500ZM6 15.500 3 17.500V21h3M18 15.500l3 2V21h-3M10 21v-4a2 2 0 0 1 4 0v4"/></svg><span>教會</span></button><button data-open="care" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.500" cy="8" r="3.300"/><circle cx="16.800" cy="9" r="2.600"/><path d="M2.500 20c0-4 2.500-6.500 6-6.500s6 2.500 6 6.500M16.500 14c3 0 5 2 5 5.500"/></svg><span>肢體</span></button><button id="me" hidden><i id="av" aria-hidden="true"></i><span><b id="mn"></b><small id="ms2"></small></span></button></nav>
 <div id="orb" hidden><button id="orbB"><svg class="ring" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="34" fill="none" stroke="#33696e" stroke-width="5"/><circle id="orbR" cx="38" cy="38" r="34" pathLength="60" fill="none" stroke="#ffc46b" stroke-width="5" stroke-dasharray="0 60"/></svg><svg class="hg" viewBox="0 0 60 84" aria-hidden="true"><defs><clipPath id="g3"><path d="M10 9H50C50 27 34 33 32 42H28C26 33 10 27 10 9Z"/></clipPath><clipPath id="g4"><path d="M28 42H32C34 51 50 57 50 75H10C10 57 26 51 28 42Z"/></clipPath></defs><path fill="#ffffff26" d="M10 9H50C50 27 34 33 32 42 34 51 50 57 50 75H10C10 57 26 51 28 42 26 33 10 27 10 9Z"/><g fill="#ffc46b"><g clip-path="url(#g3)"><path class="up" d="M0 0h60v42H0z"/></g><g clip-path="url(#g4)"><path class="dn" d="M0 6Q30 -6 60 6V48H0z"/></g><path class="th" d="M29 40h2v35h-2z"/></g><path fill="none" stroke="#f3dfb4" stroke-width="2.5" d="M10 9H50C50 27 34 33 32 42 34 51 50 57 50 75H10C10 57 26 51 28 42 26 33 10 27 10 9Z"/><path fill="#c48b4c" d="M5 3h50v7H5zM5 74h50v7H5z"/></svg><svg id="orbI" viewBox="0 0 30 30" aria-hidden="true"><path id="orbP" fill="#fff" d=""/></svg></button><div id="orbT"><b id="orbC"></b><span id="orbM"></span><small id="orbS"></small></div></div>
 
 <script>
@@ -485,6 +493,7 @@ function showRef(t){
  h.append(row)}
 let ear=null;
 function listen(){
+ if(jot)jotStop();
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(ear){ear.stop();return}
  const off=()=>{ear=null;$('mic').classList.remove('on');$('micl').textContent='再說一次'},hand=m=>{$('heard').replaceChildren();const p=document.createElement('p');p.className='bad';p.textContent=m;$('heard').append(p)};
  try{const r=ear=new SR();let fin=false,bad=false;r.lang='zh-TW';r.interimResults=true;r.maxAlternatives=5;
@@ -494,6 +503,23 @@ function listen(){
   $('said').value='';$('heard').replaceChildren();$('mic').classList.add('on');$('micl').textContent='請說，我在聽';r.start()}
  catch{off();$('mic').hidden=true;hand('這個瀏覽器不能聽寫，請點上面的格子，用鍵盤的麥克風說或打字。')}
 }
+// 今天的感動：打字或用說的，說的字接在已經寫的後面；停頓不會中斷，再按一次才停
+const HINT={感動:'我心裡感覺到…',異夢:'我夢見…',意象:'我看見一個畫面…',想法:'我想到…'};
+const wordOut=()=>{const t=(S.word||'').trim();return t?`【${S.kind||'感動'}】${t}`:''};
+const heartDraw=()=>{const k=S.kind||'感動';for(const b of $('hk').children)b.setAttribute('aria-pressed',b.dataset.h===k);$('word').placeholder=HINT[k]};
+let jot=null;
+function jotStop(){const j=jot;jot=null;$('hm').classList.remove('on');$('hml').textContent='用說的';try{j?.r?.stop()}catch{}}
+function jotTalk(){
+ if(jot){jotStop();return}ear?.stop();const SR=window.SpeechRecognition||window.webkitSpeechRecognition,j=jot={r:null,quiet:0},w=$('word');$('hn').textContent='';$('hm').classList.add('on');$('hml').textContent='我在聽，說完再按一次';
+ const bad=m=>{if(jot===j)jotStop();$('hn').textContent=m},go=()=>{
+  const r=j.r=new SR(),base=w.value;let heard=false;r.lang='zh-TW';r.interimResults=true;
+  r.onresult=e=>{if(jot!==j&&jot)return;heard=true;const t=Array.from(e.results,x=>x[0].transcript).join('');w.value=(base+(base&&!/[\s，。！？、…]$/.test(base)?'，':'')+t).slice(0,900);w.dispatchEvent(new Event('input'));w.scrollTop=w.scrollHeight};
+  r.onerror=e=>{if(e.error==='no-speech'||e.error==='aborted')return;j.dead=true;if(e.error==='not-allowed'||e.error==='service-not-allowed'){$('hm').hidden=true;bad('這裡不能使用麥克風。請點上面的格子，按手機鍵盤上的麥克風來說，也可以打字。')}else bad('現在沒辦法聽寫，請用鍵盤的麥克風說，或打字。')};
+  r.onend=()=>{if(jot!==j||j.dead)return;j.quiet=heard?0:j.quiet+1;if(j.quiet>1||w.value.length>=900){jotStop();return}try{go()}catch{jotStop()}};r.start()};
+ try{go()}catch{$('hm').hidden=true;bad('這個瀏覽器不能聽寫，請用鍵盤的麥克風說，或打字。')}}
+function heartSetup(){
+ $('hm').hidden=!(window.SpeechRecognition||window.webkitSpeechRecognition);$('hm').onclick=jotTalk;
+ $('hk').onclick=e=>{const b=e.target.closest('[data-h]');if(b){S.kind=b.dataset.h;if(S.word)S.sent=false;heartDraw();rest();save()}};heartDraw()}
 // 禱告轉盤：S.g={m:'one'|'all',i,n}，S.gd=今天做過的項目
 const WAY=[
 ['讚美','說出神是怎樣的神，只為祂自己讚美祂。','因你的慈愛比生命更好，我的嘴唇要頌讚你。','詩篇 63:3'],
@@ -611,6 +637,7 @@ function rest(){
  const L=[['姓名',S.who||'選你的名字'],['隊伍',team||'選你的家族'],['日期',+d[1]+' 月 '+ +d[2]+' 日'],['禱告分鐘',S.pray||'留空']];
  L.push(['讀經內容',paste()||'留空'],['通關碼',/^\d{4}$/.test(pin())?'已填':'還沒填']);
  if(document.activeElement!==$('code'))$('code').value=pin();$('pin').hidden=!S.who;
+ if(wordOut())L.push([S.kind||'感動',S.word.trim()]);
  $('list').replaceChildren(...L.flatMap(([k,v])=>{const t=document.createElement('dt'),e=document.createElement('dd');t.textContent=k;e.textContent=v;return[t,e]}));
  $('copy').hidden=!S.sent;$('send').textContent=busy?'送出中…':S.sent?'已送出 ✓':'確認送出';$('send').disabled=busy||S.sent;$('card').hidden=!S.saved;$('done').hidden=S.saved;$('done').disabled=false;
  const now=new Date(S.day+'T12:00'),mon=new Date(now);mon.setDate(now.getDate()-(now.getDay()+6)%7);
@@ -701,7 +728,7 @@ function orbSetup(){
 function bank(s){const t=S.sec+s;if(S.g&&s>=60){const k=gnow();S.gi=k;gmark(S.g.m==='one'?[S.g.i]:WAY.map((_,i)=>i).filter(i=>i<k||left()<=0))}S.on=false;S.g=null;S.pray+=Math.floor(t/60);S.sec=t%60;S.banked=s;if(S.free){S.free=false;S.len=5}S.left=S.len*60;try{lock?.release()}catch{}touch();all();guide()}
 function tick(){
  const t=iso(new Date());
- if(t!==S.day&&!S.on&&S.left===S.len*60){Object.assign(S,{day:t,pray:0,sec:0,banked:0,saved:false,sent:false,word:'',g:null,gi:null,reads:[blank()]});$('word').value='';tell('');chaps();all();care()}
+ if(t!==S.day&&!S.on&&S.left===S.len*60){Object.assign(S,{day:t,pray:0,sec:0,banked:0,saved:false,sent:false,word:'',kind:'',g:null,gi:null,reads:[blank()]});$('word').value='';jotStop();heartDraw();tell('');chaps();all();care()}
  if(S.on){if(left()<=0){bell();bank(S.len*60)}else{draw();if(S.g)guide()}}
 }
 async function awake(){try{lock=await navigator.wakeLock.request('screen')}catch{}}
@@ -734,10 +761,10 @@ function boot(d){
   if(!S.who){tell('請先選你的名字。',1);$('scene').scrollIntoView({behavior:'smooth'});return}
   if(!/^\d{4}$/.test(pin())){tell('請先填上面的通關碼，4 個數字。',1);$('code').focus();return}
   busy=true;tell('');rest();
-  const state=()=>JSON.stringify([S.who,S.day,S.pray,text(),S.word]),sent=state(),day=S.day,end=(ok,m)=>{busy=false;S.sent=ok&&sent===state();if(ok){S.days=[...new Set([...S.days,day])].slice(-40)}rest();us();save();tell(m,!ok);if(ok)$('gift').scrollIntoView({block:'center',behavior:'smooth'})};
+  const state=()=>JSON.stringify([S.who,S.day,S.pray,text(),wordOut()]),sent=state(),day=S.day,end=(ok,m)=>{busy=false;S.sent=ok&&sent===state();if(ok){S.days=[...new Set([...S.days,day])].slice(-40)}rest();us();save();tell(m,!ok);if(ok)$('gift').scrollIntoView({block:'center',behavior:'smooth'})};
   const stop=new AbortController(),clock=setTimeout(()=>stop.abort(),45000);
   // text/plain 不觸發預檢；不帶 cookie，登入幾個 Google 帳號都沒關係
-  fetch(API,{method:'POST',credentials:'omit',signal:stop.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({who:S.who,pin:pin(),day:S.day,pray:S.pray,read:paste()||'',word:S.word||''})})
+  fetch(API,{method:'POST',credentials:'omit',signal:stop.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({who:S.who,pin:pin(),day:S.day,pray:S.pray,read:paste()||'',word:wordOut()})})
    .then(r=>r.json()).then(r=>{end(!!r.ok,String(r.message||'沒有送出成功，請再按一次。'));if(r.ok)pull()})
    .catch(()=>end(false,'連線中斷，不確定有沒有送出。請再按一次，不會重複計分。')).finally(()=>clearTimeout(clock));
  };
@@ -745,7 +772,7 @@ function boot(d){
  $('done').onclick=()=>{hold=false;settle();if(!total()){$('sum').textContent='還沒有';setTimeout(rest,1400);return}S.saved=true;all();$('card').scrollIntoView({block:'center',behavior:'smooth'})};
  $('copy').onclick=async()=>{const t=`🍞 ${S.who||'我'}今天收了 ${total()} 嗎哪\n`+(S.pray?`🙏 禱告 ${S.pray} 分鐘\n`:'')+(text()?`📖 ${text()}`:'');try{await navigator.clipboard.writeText(t.trim());$('note').textContent='複製好了，可以貼到群組。'}catch{$('note').textContent='這裡不能自動複製，請自己打字分享。'}};
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();if(S.on)awake()}});
- $('pz').append(zoomBar());bibleSetup();zoom(0);disc();orbSetup();navSetup();wasOpen=pageOpen;tick();all();guide();pull();sing();globe();care();setInterval(tick,500);
+ $('pz').append(zoomBar());bibleSetup();zoom(0);heartSetup();disc();orbSetup();navSetup();wasOpen=pageOpen;tick();all();guide();pull();sing();globe();care();setInterval(tick,500);
 }
 boot();
 }
