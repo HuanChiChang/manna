@@ -92,7 +92,7 @@ select{min-height:48px;border:2px solid #c9a866;border-radius:14px;background:va
 </style>
 <section id="us"><div class="wrap"><p id="back" hidden>歡迎回來，很高興又見到你。今天就從這裡開始。</p>
 <p id="mate"></p>
-<div id="help"><button id="toCare" data-open="care" hidden></button><button data-open="church">為教會禱告</button><button data-open="guide">不知道怎麼禱告？轉一下</button><button data-open="world" id="toWorld" hidden>為世界禱告，今天 10 則</button></div>
+<div id="help"><button id="toCare" data-open="care" hidden>看他的代禱</button><button data-open="church">為教會</button><button data-open="world" id="toWorld" hidden>為世界</button><button data-open="guide">轉盤</button></div>
 <div id="goal" hidden><p id="gt"></p><div class="track"><i id="gb"></i></div></div></div></section>
 
 
@@ -205,19 +205,18 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 </style>
 <aside id="drawer" aria-label="禱告幫手"><button id="shut" aria-label="關閉">✕</button>
 <div class="pane" data-p="music" inert><section id="music"><div class="wrap"><h2>詩歌</h2><div id="player" hidden></div><div id="songs2" class="songs"></div></div></section></div>
-<div class="pane" data-p="guide" inert><section id="guide"><div class="wrap"><header><h2>禱告轉盤</h2><p>抽一項來禱告，也可以直接按輪盤上想做的那一項。</p></header>
+<div class="pane" data-p="guide" inert><section id="guide"><div class="wrap"><header><h2>禱告轉盤</h2><p>抽一項，或直接按想做的。</p></header>
 <div id="disc"><svg viewBox="-170 -186 340 356" role="group" aria-label="禱告轉盤，十二項"><g id="rim"></g><path d="M-13 -184h26L0 -156z" fill="#b5442e" stroke="#fff6e0" stroke-width="3" stroke-linejoin="round"/></svg><button id="spin">轉一下</button></div>
 <div id="gc" hidden aria-live="polite"><h3 id="gh"></h3><p id="gx"></p><p id="gq"></p><button class="main" id="g5">用 5 分鐘做這一項</button></div>
-<div id="walk"><p>想都做，就照順序走一遍，從讚美開始，也在讚美結束。</p><div><button data-w="1">12 分鐘</button><button data-w="2">24 分鐘</button><button data-w="5">60 分鐘</button></div></div>
-<p id="gs" role="status"></p><p id="src">十二個方向參考《1 小時改變世界》。這不是規定，可以隨自己的需要調整。</p></div></section></div>
-<div class="pane" data-p="care" inert><section id="pray"><div class="wrap"><h2 id="ph">為弟兄姐妹禱告</h2><p id="mate2"></p><p id="chint"></p><div id="care" hidden><label id="key">填通關碼，就能看到代禱事項<input id="code2" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 個數字"></label>
-<div id="theirs" hidden><p id="tt"></p><p id="td"></p></div>
+<div id="walk"><p>或十二項走一遍：</p><div><button data-w="1">12 分鐘</button><button data-w="2">24 分鐘</button><button data-w="5">60 分鐘</button></div></div>
+<p id="gs" role="status"></p><p id="src">參考《1 小時改變世界》，可以自由調整。</p></div></section></div>
+<div class="pane" data-p="care" inert><section id="pray"><div class="wrap"><h2 id="ph">為肢體禱告</h2><p id="mate2"></p><p id="chint"></p><div id="care"><div id="theirs" hidden><p id="tt"></p><p id="td"></p></div>
 <button id="ask2" hidden></button>
 <div id="church" hidden><h2>為教會禱告</h2><p id="ct"></p><p id="cd"></p></div><button id="ask3" hidden></button>
-<div id="mine" hidden><label for="mt" id="ml"></label><textarea id="mt" rows="4"></textarea><small id="mh"></small><div id="mb"><button class="main" id="ms">儲存</button><button id="mx">取消</button></div></div>
+<div id="mine" hidden><label for="mt" id="ml"></label><textarea id="mt" rows="4"></textarea><small id="mh"></small><label id="key">通關碼<input id="code2" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 個數字"></label><div id="mb"><button class="main" id="ms">儲存</button><button id="mx">取消</button></div></div>
 <p id="cn" role="status"></p></div></div></section></div>
-<div class="pane" data-p="world" inert><section id="world" hidden><div class="wrap"><header><h2>為世界禱告</h2><span id="wn"></span></header><div id="wc" aria-live="polite"></div><div id="wb"><button id="wp">上一則</button><button class="main" id="wx">禱告了，下一則</button></div></div></section></div></aside>
-<nav id="nav" aria-label="禱告幫手"><button data-open="music" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span>詩歌</span></button><button data-open="guide" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.500"/><path d="M12 3v6.500M12 14.500V21M3 12h6.500M14.500 12H21"/></svg><span>轉盤</span></button><button data-open="church" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500v6M9.800 4.500h4.400M12 8.500l6 5V21H6v-7.500ZM6 15.500 3 17.500V21h3M18 15.500l3 2V21h-3M10 21v-4a2 2 0 0 1 4 0v4"/></svg><span>教會</span></button><button data-open="care" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.500" cy="8" r="3.300"/><circle cx="16.800" cy="9" r="2.600"/><path d="M2.500 20c0-4 2.500-6.500 6-6.500s6 2.500 6 6.500M16.500 14c3 0 5 2 5 5.500"/></svg><span>弟兄姐妹</span></button><button data-open="world" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.500 6 3.500 9s-.5 6-3.500 9c-3-3-3.500-6-3.500-9S9 6 12 3Z"/></svg><span>世界</span></button></nav>
+<div class="pane" data-p="world" inert><section id="world" hidden><div class="wrap"><header><h2>為世界禱告</h2><span id="wn"></span></header><div id="wc" aria-live="polite"></div><div id="wb"><button id="wp">上一則</button><button class="main" id="wx">下一則</button></div></div></section></div></aside>
+<nav id="nav" aria-label="禱告幫手"><button data-open="music" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span>詩歌</span></button><button data-open="guide" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.500"/><path d="M12 3v6.500M12 14.500V21M3 12h6.500M14.500 12H21"/></svg><span>轉盤</span></button><button data-open="church" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500v6M9.800 4.500h4.400M12 8.500l6 5V21H6v-7.500ZM6 15.500 3 17.500V21h3M18 15.500l3 2V21h-3M10 21v-4a2 2 0 0 1 4 0v4"/></svg><span>教會</span></button><button data-open="care" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.500" cy="8" r="3.300"/><circle cx="16.800" cy="9" r="2.600"/><path d="M2.500 20c0-4 2.500-6.500 6-6.500s6 2.500 6 6.500M16.500 14c3 0 5 2 5 5.500"/></svg><span>肢體</span></button><button data-open="world" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.500 6 3.500 9s-.5 6-3.500 9c-3-3-3.500-6-3.500-9S9 6 12 3Z"/></svg><span>世界</span></button></nav>
 <div id="orb" hidden><button id="orbB"><svg class="ring" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="34" fill="none" stroke="#33696e" stroke-width="5"/><circle id="orbR" cx="38" cy="38" r="34" pathLength="60" fill="none" stroke="#ffc46b" stroke-width="5" stroke-dasharray="0 60"/></svg><svg class="hg" viewBox="0 0 60 84" aria-hidden="true"><defs><clipPath id="g3"><path d="M10 9H50C50 27 34 33 32 42H28C26 33 10 27 10 9Z"/></clipPath><clipPath id="g4"><path d="M28 42H32C34 51 50 57 50 75H10C10 57 26 51 28 42Z"/></clipPath></defs><path fill="#ffffff26" d="M10 9H50C50 27 34 33 32 42 34 51 50 57 50 75H10C10 57 26 51 28 42 26 33 10 27 10 9Z"/><g fill="#ffc46b"><g clip-path="url(#g3)"><path class="up" d="M0 0h60v42H0z"/></g><g clip-path="url(#g4)"><path class="dn" d="M0 6Q30 -6 60 6V48H0z"/></g><path class="th" d="M29 40h2v35h-2z"/></g><path fill="none" stroke="#f3dfb4" stroke-width="2.5" d="M10 9H50C50 27 34 33 32 42 34 51 50 57 50 75H10C10 57 26 51 28 42 26 33 10 27 10 9Z"/><path fill="#c48b4c" d="M5 3h50v7H5zM5 74h50v7H5z"/></svg><svg id="orbI" viewBox="0 0 30 30" aria-hidden="true"><path id="orbP" fill="#fff" d=""/></svg></button><div id="orbT"><b id="orbC"></b><span id="orbM"></span><small id="orbS"></small></div></div>
 
 <script>
@@ -273,29 +272,28 @@ const dayNo=d=>Math.round((Date.parse(d+'T00:00Z')-Date.parse(SEASON+'T00:00Z'))
 function mate(){const all=Object.values(TEAM).flat(),i=all.indexOf(S.who),n=all.length;if(i<0)return'';const k=1+((dayNo(S.day)%(n-1))+(n-1))%(n-1);return all[(i+k)%n]}
 let club=null;
 // 代禱事項只放在記憶體，不存在手機裡；換人、換天或換通關碼就重新拿
-let cared=null,asking='',mode='ask';const ckey=()=>S.who+'|'+pin()+'|'+S.day,cnote=(t,bad)=>{$('cn').textContent=t;$('cn').className=bad?'bad':''};
+let cared=null,asking='',mode='ask';const ckey=()=>S.who+'|'+S.day,cnote=(t,bad)=>{$('cn').textContent=t;$('cn').className=bad?'bad':''};
 const post=o=>{const stop=new AbortController(),t=setTimeout(()=>stop.abort(),45000);return fetch(API,{method:'POST',credentials:'omit',signal:stop.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({who:S.who,pin:pin(),day:S.day,...o})}).then(r=>r.json()).finally(()=>clearTimeout(t))};
 const when=d=>{const a=d.split('-');return`${+a[1]} 月 ${+a[2]} 日寫的`};
 const PASTOR='思恩哥';
-function edit(m){mode=m;const c=m==='church',t=$('mt');$('ml').textContent=c?'教會的代禱事項':'我的代禱事項';t.maxLength=c?500:200;t.placeholder=c?'例如：為週六的聚會、新來的朋友禱告':'例如：下週二要面試，求神給我平安';
- $('mh').textContent=c?'有通關碼的弟兄姐妹都看得到。提到個人的事，請先問過本人。清空再儲存，就會刪除。':'只有當天輪到為你禱告的那一位看得到，主辦人也能從後台看到。請寫自己的事；要寫別人的事，先問過他。清空再儲存，就會刪除。';
+function edit(m){mode=m;const c=m==='church',t=$('mt');$('ml').textContent=c?'教會代禱':'我的代禱';t.maxLength=c?500:200;t.placeholder=c?'例如：為週六的聚會、新來的朋友禱告':'例如：下週二要面試，求神給我平安';
+ $('mh').textContent=c?'這是公開的網頁，任何人都看得到。提到個人的事，先問過他。清空再存就會刪除。':'這是公開的網頁，任何人都看得到，請不要寫隱私。提到別人，先問過他。清空再存就會刪除。';
  t.value=(c?cared?.church:cared?.mine)?.text||'';cnote('');$('mine').hidden=false;us();t.focus()}
 let shown='';
 async function care(text){
- if(!S.who||!/^\d{4}$/.test(pin()))return;const k=ckey(),save=text!=null;if(!save&&asking===k)return;asking=k;cnote(save?'儲存中…':'');$('ms').disabled=save;
- try{const r=await post(save?{op:mode,text}:{op:'care'});if(k!==ckey())return;
-  if(r.ok){cared={k,...r};if(save){$('mine').hidden=true;cnote(mode==='church'?r.church?'儲存好了，大家填了通關碼就會看到。':'已經刪除。':r.mine?'儲存好了，輪到為你禱告的人會看到。':'已經刪除。')}}else cnote(String(r.message||'沒有成功，請再試一次。'),1)}
- catch{if(k===ckey()){cnote(save?'連線中斷，沒有確定存好，請再按一次儲存。':'現在拿不到代禱事項，請重新整理再試一次。',1);if(!save)asking=''}}
+ const k=ckey(),save=text!=null;if(save&&!/^\d{4}$/.test(pin())){cnote('先填通關碼，4 個數字。',1);$('code2').focus();return}if(!save&&asking===k)return;asking=k;cnote(save?'儲存中…':'');$('ms').disabled=save;
+ try{const r=await post(save?{op:mode,text}:{op:'care',pin:''});if(k!==ckey())return;
+  if(r.ok){cared={k,...r};if(save){$('mine').hidden=true;cnote((mode==='church'?r.church:r.mine)?'存好了。':'刪除了。')}}else cnote(String(r.message||'沒有成功，請再試一次。'),1)}
+ catch{if(k===ckey()){cnote(save?'連線中斷，請再按一次儲存。':'現在讀不到，請重新整理。',1);if(!save)asking=''}}
  finally{if(save)$('ms').disabled=false;us()}
 }
 function drawCare(){
- const on=!!S.who,ok=on&&cared&&cared.k===ckey();$('chint').textContent=!on?'先在頁面上選你的名字。':ok&&!cared.church?(S.who===PASTOR?'還沒有寫教會的代禱事項。':PASTOR+'還沒有寫教會的代禱事項。可以先為聚會、同工和新朋友禱告。'):'';$('chint').hidden=!$('chint').textContent;if(shown!==S.who){shown=S.who;$('mine').hidden=true}$('care').hidden=!on;if(!on)return;
- $('key').hidden=ok;if(document.activeElement!==$('code2'))$('code2').value=pin();
- $('theirs').hidden=$('ask2').hidden=!ok;if(!ok){$('church').hidden=$('ask3').hidden=true;$('ct').textContent=$('tt').textContent='';$('mine').hidden=true;return}
- const t=cared.theirs;$('tt').textContent=t?t.text:cared.mate+'還沒有寫代禱事項。可以為他的平安、工作和家人禱告。';$('td').textContent=t?when(t.day):'';
- $('ask2').hidden=!$('mine').hidden;$('ask2').textContent=cared.mine?'看或修改我的代禱事項':'寫下我的代禱事項';
- const h=cared.church;$('church').hidden=!h;$('ct').textContent=h?h.text:'';$('cd').textContent=h?when(h.day):'';$('ask3').hidden=S.who!==PASTOR||!$('mine').hidden;$('ask3').textContent=h?'修改教會的代禱事項':'寫下教會的代禱事項';
-}
+ const ok=cared&&cared.k===ckey(),t=ok&&cared.theirs,c=ok&&cared.church;if(shown!==S.who){shown=S.who;$('mine').hidden=true}const e=!$('mine').hidden;
+ if(document.activeElement!==$('code2'))$('code2').value=pin();
+ $('chint').textContent=ok&&!c?'還沒寫。先為聚會、同工禱告。':'';$('chint').hidden=!ok||!!c;
+ $('theirs').hidden=!ok||!S.who;$('tt').textContent=t?t.text:'還沒寫。先為他的平安、家人禱告。';$('td').textContent=t?when(t.day):'';
+ $('ask2').hidden=!ok||!S.who||e;$('ask2').textContent=ok&&cared.mine?'改我的代禱':'寫我的代禱';
+ $('church').hidden=!c;$('ct').textContent=c?c.text:'';$('cd').textContent=c?when(c.day):'';$('ask3').hidden=!ok||S.who!==PASTOR||e;$('ask3').textContent=c?'改教會代禱':'寫教會代禱'}
 // 把一句口語變成經文範圍，回傳 {reads, err}
 const SIMP='创創记記约約书書师師纪紀历歷诗詩传傳赛賽亚亞结結弥彌鸿鴻该該马馬玛瑪罗羅门門来來启啟啓啟录錄犹猶节節从從读讀后後誌志编篇編篇张張撒撒';
 const ALIAS=(()=>{const a=[],put=(n,...l)=>l.forEach(x=>a.push([x,n]));
@@ -452,7 +450,7 @@ function guide(){
  lit=i??-1;rim();$('spin').disabled=all12;$('spin').textContent=all12?`${i+1}／12`:gdone().length?'再轉一次':'轉一下';
  $('gc').hidden=i==null;if(i!=null){const w=WAY[i];$('gh').textContent=`${i+1}. ${w[0]}`;$('gx').textContent=w[1];$('gq').textContent=w[2]+'（'+w[3]+'）'}
  $('g5').hidden=all12||(b&&S.g?.i===i);$('g5').textContent=b?'現在換做這一項':'用 5 分鐘做這一項';$('walk').hidden=b&&!S.free;
- const n=gdone().length;$('gs').hidden=!n;$('gs').textContent=n===12?'今天十二項都禱告過了。':`今天禱告過 ${n} 項，顏色變淡的就是。`
+ const n=gdone().length;$('gs').hidden=!n;$('gs').textContent=n===12?'今天十二項都禱告過了。':`今天做過 ${n} 項（變淡的）`
 }
 function ping(){try{const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.frequency.value=440;g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.15,n+.03);g.gain.exponentialRampToValueAtTime(.0001,n+1.4);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+1.5)}catch{}}
 // 每日國際新聞在 news.json，每天清晨更新
@@ -462,7 +460,7 @@ async function globe(){try{
  const el=(k,t,c)=>{const e=document.createElement(k);e.textContent=t;if(c)e.className=c;return e},show=()=>{
   const i=S.world.i,x=L[i],m=d.date.split('-');$('wp').hidden=i===0;
   if(!x){$('wn').textContent='';$('wc').replaceChildren(el('h3','今天為世界禱告完了'),el('p','「使人和睦的人有福了！因為他們必稱為神的兒子。」馬太福音 5:9','pray'));$('wx').textContent='從頭再看一次';save();return}
-  $('wn').textContent=`${+m[1]} 月 ${+m[2]} 日，${i+1}／${L.length}`;$('wx').textContent='禱告了，下一則';
+  $('wn').textContent=`${+m[1]} 月 ${+m[2]} 日，${i+1}／${L.length}`;$('wx').textContent='下一則';
   const a=[el('p',x.place,'place'),el('h3',x.title),el('p',x.text),el('p',x.pray,'pray')];if(/^https:\/\//.test(x.url)){const l=el('a','出處：'+x.source);l.href=x.url;l.target='_blank';l.rel='noopener';a.push(l)}
   $('wc').replaceChildren(...a);save()};
  $('wx').onclick=()=>{S.world.i=S.world.i>=L.length?0:S.world.i+1;show()};$('wp').onclick=()=>{S.world.i=Math.max(0,S.world.i-1);show()};show();$('world').hidden=false
@@ -479,7 +477,7 @@ async function pull(){try{const r=await fetch(API+'?stats=1',{credentials:'omit'
 function us(){
  page();
  drawCare();
- const m=mate();$('mate').replaceChildren();if(m){const b=document.createElement('b');b.textContent=m;$('mate').append('今天也為 ',b,' 禱告')}else $('mate').textContent='選好名字，就會看到今天為誰禱告。';$('mate2').replaceChildren(...[...$('mate').childNodes].map(n=>n.cloneNode(true)));$('toCare').hidden=!m;$('toCare').textContent=`看${m}的代禱事項，也寫下自己的`;
+ const m=mate();$('mate').replaceChildren();if(m){const b=document.createElement('b');b.textContent=m;$('mate').append('今天為 ',b,' 禱告')}else $('mate').textContent='選好名字，看今天為誰禱告。';$('mate2').replaceChildren(...[...$('mate').childNodes].map(n=>n.cloneNode(true)));$('toCare').hidden=!m;
  const prev=S.days.filter(x=>x<S.day).sort().at(-1);$('back').hidden=!(prev&&dayNo(S.day)-dayNo(prev)>=4&&!S.days.includes(S.day));
  const w=Math.floor(dayNo(S.day)/7),g=GOALS[w];$('goal').hidden=!club||!g;
  if(club&&g){const ok=club.days>=g[0];$('gt').textContent=ok?`這週大家合計打卡 ${club.days} 天，${g[1]}了！`:`這週大家合計打卡 ${club.days} 天，滿 ${g[0]} 天就${g[1]}`;$('gb').style.width=Math.min(100,club.days/g[0]*100)+'%'}
@@ -541,7 +539,7 @@ function orb(acc,min,sec){
 // 側邊欄是輔助：按了在旁邊打開（手機從底部升起），頁面留在原地。再按一次就收起來
 let pane='',from=null;
 function drawer(k){
- const prev=pane;pane=k||'';const ch=pane==='church';if(ch||pane==='care'){if(pane!==prev){$('mine').hidden=true;cnote('')}$('pray').classList.toggle('church',ch);$('ph').textContent=ch?'為教會禱告':'為弟兄姐妹禱告'}if(pane&&!prev)from=document.activeElement;
+ const prev=pane;pane=k||'';const ch=pane==='church';if(ch||pane==='care'){if(pane!==prev){$('mine').hidden=true;cnote('')}$('pray').classList.toggle('church',ch);$('ph').textContent=ch?'為教會禱告':'為肢體禱告'}if(pane&&!prev)from=document.activeElement;
  $('drawer').classList.toggle('open',!!pane);
  for(const p of document.querySelectorAll('.pane')){const on=p.dataset.p===(ch?'care':pane);if(pane)p.classList.toggle('show',on);p.inert=!on}
  for(const b of document.querySelectorAll('#nav button'))b.setAttribute('aria-expanded',b.dataset.open===pane);
@@ -586,7 +584,7 @@ function boot(d){
  $('run').onclick=()=>{hold=false;toggle()};
  $('end').onclick=()=>bank(spent());
  $('who').onchange=e=>{S.who=e.target.value;S.sent=false;tell('');cnote('');all();care()};
- $('code').oninput=$('code2').oninput=e=>{const v=e.target.value.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt()-65248)).replace(/\D/g,'').slice(0,4);if(!e.isComposing)e.target.value=v;pins[S.who]=v;tell('');try{localStorage.setItem('manna-pin',JSON.stringify(pins))}catch{}rest();cnote('');us();if(v.length===4)care()};
+ $('code').oninput=$('code2').oninput=e=>{const v=e.target.value.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt()-65248)).replace(/\D/g,'').slice(0,4);if(!e.isComposing)e.target.value=v;pins[S.who]=v;tell('');try{localStorage.setItem('manna-pin',JSON.stringify(pins))}catch{}rest();cnote('');us()};
  $('open').onclick=()=>{if(pageOpen){pageOpen=false;page()}else openPage()};$('open2').onclick=()=>{pageOpen=false;page();$('bag').scrollIntoView({behavior:'smooth',block:'center'})};
  $('ask2').onclick=()=>edit('ask');$('ask3').onclick=()=>edit('church');$('mx').onclick=()=>{$('mine').hidden=true;cnote('');us()};$('ms').onclick=()=>care($('mt').value.trim());
  $('rows').onchange=e=>{const {i,k}=e.target.dataset,x=S.reads[i];if(k==='book')Object.assign(x,blank(),{book:e.target.value});else x[k]=+e.target.value;
