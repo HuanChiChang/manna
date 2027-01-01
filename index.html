@@ -341,6 +341,12 @@ html:has(#prog:not([hidden])){scroll-padding-top:74px}body:has(#prog:not([hidden
 <style>
 #say.gold{max-width:19em;min-height:0;font-size:19px;line-height:1.6;font-weight:600;color:#f7f2e8;text-wrap:balance}#say small{display:block;margin-top:5px;font-size:14px;font-weight:600;color:var(--gold);line-height:1.4}@media(max-width:719px) and (max-height:760px){#say.gold{font-size:17px;line-height:1.5}}@media(min-width:900px){#say.gold{font-size:22px;max-width:22em}}
 </style>
+<style>
+.fc{background-size:cover!important;background-position:center!important;background-color:#333!important}#pa{width:84px;height:84px;font-size:34px}.pfr{display:flex;gap:10px;margin-top:-8px}.pfr button{background:#2e2e2e;min-height:46px;padding-inline:20px;font-size:16px}.pfr button[hidden]{display:none}
+.gated:not(.gate) #whoB{display:flex;align-items:center;gap:9px;padding:5px 15px 5px 6px;border-radius:999px}#whoB i{width:34px;height:34px;border-radius:50%;background:#2f7bd0;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:15px}
+#pinfo{display:grid;gap:6px}#pinfo[hidden]{display:none}#pinfo label{color:var(--mu);font-size:16px;margin-top:4px}#pinfo input{min-height:52px;border:1px solid #555;border-radius:12px;background:#161616;color:#f4f1eb;padding:8px 14px;font:inherit;font-size:18px;min-width:0;width:100%;box-sizing:border-box}#psave{min-height:52px;margin-top:10px;font-size:18px}#psave:disabled{opacity:.6}#pinfo>p{margin-top:6px}
+#prof #pt2:not(:empty){position:sticky;top:12px;z-index:3;justify-self:start;max-width:calc(100% - 64px);background:#33291f;border-radius:10px;padding:10px 16px;box-shadow:0 4px 18px #000a}
+</style>
 <aside id="drawer" aria-label="禱告幫手"><button id="shut" aria-label="關閉">✕</button>
 <div class="pane" data-p="music" inert><section id="music"><div class="wrap"><h2>詩歌</h2><div id="player" hidden></div><input id="sq" class="sb" type="search" autocomplete="off" enterkeyhint="search" aria-label="搜尋詩歌" placeholder="搜尋歌名或教會"><div id="sk" role="group" aria-label="詩歌類別"><button data-k="敬拜" aria-pressed="true">敬拜</button><button data-k="讚美" aria-pressed="false">讚美</button></div><p id="sn" role="status"></p><div id="songs2" class="songs"></div></div></section></div>
 <div class="pane" data-p="guide" inert><section id="guide"><div class="wrap"><header><h2>禱告轉盤</h2><p>不知道怎麼禱告？轉一下，或直接點一個主題。</p></header>
@@ -356,7 +362,7 @@ html:has(#prog:not([hidden])){scroll-padding-top:74px}body:has(#prog:not([hidden
 <div id="bb" hidden><div class="seg"><button data-t="0">舊約</button><button data-t="1">新約</button></div><div id="bbl"></div></div>
 <button id="bk" hidden>回到搜尋結果</button><div id="bo" hidden><div id="bt"></div><small>和合本</small><button id="bu" class="main">今天讀這段</button></div></div>
 <footer id="bbar"><div id="brc" hidden><p>最近讀過</p><div></div></div><div id="bnav"><button id="bpl" aria-label="朗讀這一章"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="bpi" d="M8 5v14l11-7z"/></svg></button><div><button id="bp" aria-label="上一章"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 6l-6 6 6 6"/></svg></button><button id="bnm"></button><button id="bx" aria-label="下一章"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 6l6 6-6 6"/></svg></button></div></div></footer></section></div>
-<div class="pane" data-p="me" inert><section id="prof"><div class="wrap"><header><i id="pa" aria-hidden="true"></i><div><h2 id="pn"></h2><p id="pl"></p></div></header><div><h3>你的家族</h3><div id="pf" role="group" aria-label="選家族"></div><p id="ph2"></p></div><p id="pt2" role="status"></p><div id="padm" hidden></div><button id="pout">登出</button></div></section></div>
+<div class="pane" data-p="me" inert><section id="prof"><div class="wrap"><header><i id="pa" aria-hidden="true"></i><div><h2 id="pn"></h2><p id="pl"></p></div></header><div class="pfr"><button id="pfb">換大頭貼</button><button id="pfx" hidden>拿掉</button><input id="pfile" type="file" accept="image/*" hidden></div><p id="pt2" role="status"></p><div><h3>你的家族</h3><div id="pf" role="group" aria-label="選家族"></div><p id="ph2"></p></div><form id="pinfo" novalidate><h3>聯絡方式</h3><label for="pmail">Email</label><input id="pmail" type="email" inputmode="email" autocomplete="email" maxlength="100"><label for="ptel">電話</label><input id="ptel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20"><button class="main" id="psave">儲存</button><p>可以不填。只有你和煥基看得到。</p></form><div id="padm" hidden></div><button id="pout">登出</button></div></section></div>
 <div class="pane" data-p="board" inert><section id="board"><div class="wrap"><header><h2>戰況</h2><p id="wt" role="status">讀取中…</p><button id="wmo" hidden>看上個月的結果</button></header><p id="wwin" hidden></p>
 <svg id="wm" viewBox="0 0 1000 900" role="img" aria-label="進迦南路線圖"><rect width="1000" height="900" fill="#26221e"/><ellipse cx="710" cy="94" rx="80" ry="150" fill="#34402c"/><ellipse cx="101" cy="337" rx="95" ry="82" fill="#34402c"/><g fill="#16384a"><path d="M-78 247Q0 238 39 221Q78 205 140 212Q203 220 242 247Q281 274 335 284Q390 295 452 292Q515 288 550 267Q585 247 604 215Q624 184 638 152Q652 121 665 44Q679 -32 300 -32L-78 -32Z"/><path d="M320 490Q285 562 307 607Q328 652 355 697Q382 742 421 796Q460 850 480 904L770 940Q718 868 688 854Q658 841 668 791Q679 742 690 688Q702 634 700 598Q699 562 690 575Q680 589 661 647Q643 706 627 769Q612 832 594 866Q577 900 562 888Q546 877 511 832Q476 787 442 728Q409 670 378 611Q346 553 333 521Z"/><ellipse cx="780" cy="241" rx="13" ry="58"/></g><g fill="none" stroke="#16384a" stroke-width="6"><path stroke-width="9" d="M78 958Q62 778 86 706Q109 634 111 553L112 472"/><path d="M112 472Q133 364 164 328Q195 292 203 256L211 220M112 472Q55 382 39 346Q23 310 12 272L0 234M780 184Q796 130 789 98Q783 67 789 17L796 -32"/></g><path d="M566 679L590 649L614 679Z" fill="#4a4036"/><path d="M590 649L614 679L594 679Z" fill="#3a322a"/><path d="M496 666L530 624L564 666Z" fill="#4a4036"/><path d="M530 624L564 666L534 666Z" fill="#3a322a"/><path d="M452 454L468 434L484 454Z" fill="#4a4036"/><path d="M468 434L484 454L472 454Z" fill="#3a322a"/><path d="M797 400L819 372L841 400Z" fill="#4a4036"/><path d="M819 372L841 400L823 400Z" fill="#3a322a"/><path d="M850 414L866 394L882 414Z" fill="#4a4036"/><path d="M866 394L882 414L870 414Z" fill="#3a322a"/><path d="M793 544L811 522L829 544Z" fill="#4a4036"/><path d="M811 522L829 544L815 544Z" fill="#3a322a"/><text x="250" y="94" font-size="26" fill="#6fa0b5" letter-spacing="4" text-anchor="middle">地中海</text><text x="78" y="535" font-size="30" fill="#9a8a72" letter-spacing="6" text-anchor="middle">埃及</text><text x="382" y="385" font-size="24" fill="#9a8a72" letter-spacing="6" text-anchor="middle">西奈曠野</text><text x="616" y="889" font-size="20" fill="#6fa0b5" letter-spacing="4" text-anchor="middle">紅海</text><g id="wl2"></g></svg>
 <div><h3>家族</h3><div id="wf"></div></div><div id="wg" hidden><h3>這週一起走</h3><div class="wc"><b id="wgt"></b><div class="wb"><i id="wgb"></i></div><small id="wgs"></small></div></div>
@@ -705,7 +711,7 @@ function prog(){
  $('sum').textContent=n;$('ps').textContent=`／60 嗎哪`;for(const[i,v]of[[1,a],[2,b]]){$('p'+i).style.width=v/.3+'%';$('n'+i).textContent=v>=30?'滿了':Math.round(v)+'／30';$('p'+i).parentNode.classList.toggle('full',v>=30)}$('pr').setAttribute('aria-valuenow',n);$('pr').setAttribute('aria-valuetext',`${n} 嗎哪，禱告 ${a}，讀經 ${Math.round(b)}`);
  if(pgOld>=0&&n>pgOld&&!still())for(const[i,v]of[[1,a],[2,b]])if(v>pgAB[i-1])$('p'+i).animate([{filter:'brightness(1)'},{filter:'brightness(1.9)'},{filter:'brightness(1)'}],{duration:800,easing:'ease-out'});pgOld=n;pgAB=[a,b]}
 function us(){
- $('me').hidden=!S.who;$('av').textContent=S.who?S.who[0]:'';$('mn').textContent=S.who||'';$('ms2').textContent=S.sent?'今天打卡完成':`今天 ${total()} 嗎哪`;
+ $('me').hidden=!S.who;faceOn($('av'),S.who);$('mn').textContent=S.who||'';$('ms2').textContent=S.sent?'今天打卡完成':`今天 ${total()} 嗎哪`;
  page();
  drawCare();
  const m=mate();$('mate2').replaceChildren();if(m){const b=document.createElement('b');b.textContent=m;$('mate2').append('今天為 ',b,' 禱告')}else $('mate2').textContent='選好名字，看今天為誰禱告。';
@@ -843,25 +849,30 @@ function drawer(k){
  for(const b of document.querySelectorAll('#nav [data-open]'))b.setAttribute('aria-expanded',b.dataset.open===pane);
  if(!pane&&prev&&from?.isConnected){from.focus({preventScroll:true});from=null}
  if((ch||pane==='care')&&pane!==prev){us();care()}
- if(pane==='board'){if(prev!=='board'&&warLast){warLast=false;war=null}if(war&&war.month!==S.day.slice(0,7)&&!war.past)war=null;if(war)warDraw();board()}
+ if(pane==='board'){facesGet();if(prev!=='board'&&warLast){warLast=false;war=null}if(war&&war.month!==S.day.slice(0,7)&&!war.past)war=null;if(war)warDraw();board()}
  if(pane==='me'&&prev!=='me'){meDraw();idFresh()}
  if(pane!=='bible')hush();else if(prev!=='bible'&&!found.length&&!bv){const r=recent()[0],s=S.reads.find(x=>x.book);r?chapter(...r):s?look([{...s}]):chapter('創世記',1)}}
 // 戰況：成績從 Notion 算出來，打開時讀一次，送出後再讀
 const STOP=[['蘭塞',0,195,360,161,410,'end'],['過紅海',80,387,540,421,532,'start'],['西奈山',200,541,738,541,800,'middle'],['加低斯',280,608,409,574,417,'end'],['摩押平原',360,855,211,927,273,'middle'],['進迦南',420,721,108,685,94,'end']],CURVE=[[226,499],[484,589],[663,562],[733,454],[842,121]],HUE={'銳奇家族':'#f3c069','複利家族':'#5cc08a','無黨籍':'#9aa7b0'},RANKS=[['瓦器',0],['木器',80],['銀器',200],['金器',360],['貴重的器皿',420]];
 const along=v=>{v=Math.max(0,Math.min(420,v));for(let i=0;i<5;i++){const a=STOP[i],b=STOP[i+1];if(v<=b[1]){const t=(v-a[1])/(b[1]-a[1]);return[0,1].map(k=>(1-t)**2*a[2+k]+2*(1-t)*t*CURVE[i][k]+t*t*b[2+k])}}};
 // 登入 -------------------------------------------------
-const IK='manna-id',esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),idSave=()=>{try{ID?localStorage.setItem(IK,JSON.stringify(ID)):localStorage.removeItem(IK)}catch{}};
+const IK='manna-id',esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),idSave=()=>{try{ID?localStorage.setItem(IK,JSON.stringify({...ID,admin:null,mail:'',tel:'',face:''})):localStorage.removeItem(IK)}catch{}};
+let FACE={},faceAt=0,infoOk=true;const FK='manna-faces';try{FACE=JSON.parse(localStorage.getItem(FK)||'{}')||{}}catch{}
+const pic=n=>/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(FACE[n]||'')?FACE[n]:'',faceOn=(e,n)=>{const p=n?pic(n):'';e.textContent=p||!n?'':n[0];e.style.backgroundImage=p?`url(${p})`:'';e.classList.toggle('fc',!!p)};
+async function facesGet(){if(!ID?.name||!ID.info||Date.now()-faceAt<12e4)return;faceAt=Date.now();try{const r=await post({op:'faces'});if(r.ok&&r.faces){FACE=r.faces;try{localStorage.setItem(FK,JSON.stringify(FACE))}catch{}us();gateDraw();meDraw();if(pane==='board'&&war)warDraw()}}catch{faceAt=0}}
+// 裁成正方形、縮小，存進去只有幾 KB
+async function faceSend(f){if(!f)return;idMsg='照片處理中…';meDraw();let u='';try{u=URL.createObjectURL(f);const m=new Image;m.src=u;await m.decode();const k=Math.min(m.naturalWidth,m.naturalHeight),c=document.createElement('canvas');let out='';for(const[z,q]of[[160,.8],[144,.75],[128,.7],[112,.65],[96,.6],[80,.5]]){c.width=c.height=z;const x=c.getContext('2d');x.fillStyle='#222';x.fillRect(0,0,z,z);x.imageSmoothingQuality='high';x.drawImage(m,(m.naturalWidth-k)/2,(m.naturalHeight-k)/2.6,k,k,0,0,z,z);out=c.toDataURL('image/jpeg',q);if(out.length<8800)break}if(out.length>=8800)throw 0;await idSend({op:'face',img:out})}catch{idMsg='這張照片打不開，請換一張。';meDraw()}finally{if(u)URL.revokeObjectURL(u)}}
 let idMsg='',idBusy=false,idSure='',liffOn=null;
 // 把伺服器給的資料放進畫面。換了人，就不留前一個人今天的紀錄
 function idUse(r){
- const was=ID?.name;ID={token:r.token||ID?.token,name:r.name||'',team:r.team||'',line:r.line||'',wait:r.wait||'',free:r.free||[],locked:!!r.locked,all:r.all||null,admin:r.admin||null};
+ const was=ID?.name;ID={token:r.token||ID?.token,name:r.name||'',team:r.team||'',line:r.line||'',wait:r.wait||'',free:r.free||[],locked:!!r.locked,all:r.all||null,admin:r.admin||null,info:'mail'in r,mail:r.mail||'',tel:r.tel||'',face:r.face||''};if(ID.info&&ID.name&&r.ok){if(ID.face)FACE[ID.name]=ID.face;else delete FACE[ID.name]}
  if(ID.all){ALL=ID.all.map(x=>x[0]);TEAM={'銳奇家族':[],'複利家族':[],'無黨籍':[]};ID.all.forEach(([n,t])=>(TEAM[t]||TEAM['無黨籍']).push(n))}
  const own=S.owner||S.who;if(ID.name&&own&&own!==ID.name)Object.assign(S,{pray:0,sec:0,banked:0,sent:false,saved:false,ask:'',told:false,days:[],reads:[{book:'',a:1,b:1,v:1,w:1}]});
  if(ID.name)S.owner=ID.name;S.who=ID.name;idSave();return was!==ID.name}
 function idLoad(){document.body.classList.add('gated');const own=S.owner||S.who;S.owner=own;S.who='';try{const r=JSON.parse(localStorage.getItem(IK)||'null');if(r?.token)idUse(r)}catch{}}
 function idShow(changed){gateDraw();meDraw();if(changed){jotStop();$('word').value=S.ask||'';chaps();care();if(pane==='board')board();if(ID?.name&&ID.team==='無黨籍')drawer('me')}save();all()}
-function out(m){ID=null;idSave();S.who='';war=null;cared=null;idMsg=m||'';drawer('');idShow()}
-async function idFresh(){const t=ID?.token;if(!t)return;try{const r=await post({op:'me'});if(ID?.token===t&&r.ok)idShow(idUse(r))}catch{}}
+function out(m){for(const i of['pmail','ptel']){$(i).value='';delete $(i).dataset.dirty}FACE={};faceAt=0;try{localStorage.removeItem(FK)}catch{}ID=null;idSave();S.who='';war=null;cared=null;idMsg=m||'';drawer('');idShow()}
+async function idFresh(){setTimeout(facesGet,600);const t=ID?.token;if(!t)return;try{const r=await post({op:'me'});if(ID?.token===t&&r.ok)idShow(idUse(r))}catch{}}
 async function idSend(o){if(idBusy)return;idBusy=true;idMsg='請稍等…';gateDraw();meDraw();try{const r=await post(o);idMsg=r.message||'';if(r.ok){const c=idUse(r);idBusy=false;war=null;idShow(c);if(o.op==='claim'&&ID.name){drawer('me')}return true}}catch{idMsg='連線中斷，請再按一次。'}finally{idBusy=false;idSure='';gateDraw();meDraw()}}
 const liffLoad=()=>liffOn??=new Promise((y,n)=>{const s=document.createElement('script');s.src='https://static.line-scdn.net/liff/edge/2/sdk.js';s.onload=y;s.onerror=n;document.head.append(s)}).then(()=>liff.init({liffId:LIFF})).catch(e=>{liffOn=null;throw e});
 // go：可以離開這一頁去 LINE 登入
@@ -881,7 +892,7 @@ function idRun(){
  // 在 LINE 裡點開：直接帶去登入，只試一次，免得一直繞
  let tried=true;try{tried=sessionStorage.getItem('manna-try');sessionStorage.setItem('manna-try','1')}catch{}if(/ Line\//i.test(ua)&&!tried)lineIn(true)}
 function gateDraw(){
- const no=GATE&&!ID?.name;document.body.classList.toggle('gate',no);$('whoB').textContent=ID?.name||'';if(!no)return;
+ const no=GATE&&!ID?.name;document.body.classList.toggle('gate',no);{const n=ID?.name||'',k=n+(pic(n)?FACE[n].length:'');if($('whoB').dataset.k!==k){$('whoB').dataset.k=k;const i=document.createElement('i'),s=document.createElement('span');i.setAttribute('aria-hidden','true');faceOn(i,n);s.textContent=n;$('whoB').replaceChildren(i,s)}}if(!no)return;
  const box=$('ask'),typed=$('nn')?.value||'';let t;
  if(!ID)t=`<h2>先登入</h2><p>用 LINE 登入一次，這支手機就會記住你。</p><button id="lin"${idBusy?' disabled':''}>用 LINE 登入</button>`;
  else if(ID.wait)t=`<h2>等煥基同意</h2><p>你填的名字是「${esc(ID.wait)}」。煥基同意後，按下面就能開始。</p><button class="main" id="again">好了，進去看看</button>`;
@@ -890,12 +901,12 @@ function gateDraw(){
  t+=`<p id="im" role="status">${esc(idMsg)}</p>`;if(box.dataset.t===t)return;box.dataset.t=t;box.innerHTML=t;if($('nn'))$('nn').value=typed}
 function meDraw(){
  if(!ID?.name)return;const a=ID.admin,lock=false,lab=t=>t==='無黨籍'?'還沒有家族':t;
- $('pa').textContent=ID.name[0];$('pn').textContent=ID.name;$('pl').textContent=ID.line?'LINE：'+ID.line:'';
+ faceOn($('pa'),ID.name);$('pinfo').hidden=$('pfb').hidden=!ID.info;$('pfx').hidden=!ID.info||!pic(ID.name);for(const[i,v]of[['pmail',ID.mail],['ptel',ID.tel]])if(!$(i).dataset.dirty)$(i).value=v;$('psave').disabled=idBusy;$('pn').textContent=ID.name;$('pl').textContent=ID.line?'LINE：'+ID.line:'';
  $('pf').innerHTML=['銳奇家族','複利家族','無黨籍'].map(t=>`<button data-t="${t}" aria-pressed="${t===ID.team}"${lock||idBusy?' disabled':''}>${lab(t)}</button>`).join('');
  $('ph2').textContent='家族是固定的，選錯了可以在這裡改。';$('pt2').textContent=idMsg;
  $('padm').hidden=!a;if(!a||$('padm').contains(document.activeElement)&&document.activeElement.tagName==='SELECT'&&!idBusy&&$('padm').dataset.t)return;
  const t=(a.wait.length?`<h3>等你同意</h3>${a.wait.map(w=>`<div class="ar"><p><b>${esc(w.n)}</b><small>LINE：${esc(w.l||'沒有名稱')}</small></p><button class="main" data-a="yes" data-u="${w.u}">同意</button><button data-a="no" data-u="${w.u}">不同意</button></div>`).join('')}`:'')
- +`<h3>管理名單</h3><p class="sm">只有你看得到。已登入 ${a.all.filter(x=>x.on).length} 位，共 ${a.all.length} 位。</p>${a.all.map(x=>`<div class="ar"><p><b>${esc(x.n)}</b><small>${x.on?'LINE：'+esc(x.l||'沒有名稱'):'還沒登入'}</small></p><select data-m="${esc(x.n)}" aria-label="${esc(x.n)}的家族">${['銳奇家族','複利家族','無黨籍'].map(k=>`<option value="${k}"${k===x.t?' selected':''}>${lab(k)}</option>`).join('')}</select>${x.on&&x.n!==ID.name?`<button data-a="free" data-n="${esc(x.n)}">解除</button>`:'<i></i>'}</div>`).join('')}`;
+ +`<h3>管理名單</h3><p class="sm">只有你看得到。已登入 ${a.all.filter(x=>x.on).length} 位，共 ${a.all.length} 位。</p>${a.all.map(x=>`<div class="ar"><p><b>${esc(x.n)}</b><small>${x.on?'LINE：'+esc(x.l||'沒有名稱'):'還沒登入'}</small>${x.e?`<small>${esc(x.e)}</small>`:''}${x.h?`<small>${esc(x.h)}</small>`:''}</p><select data-m="${esc(x.n)}" aria-label="${esc(x.n)}的家族">${['銳奇家族','複利家族','無黨籍'].map(k=>`<option value="${k}"${k===x.t?' selected':''}>${lab(k)}</option>`).join('')}</select>${x.on&&x.n!==ID.name?`<button data-a="free" data-n="${esc(x.n)}">解除</button>`:'<i></i>'}</div>`).join('')}`;
  if($('padm').dataset.t!==t){$('padm').dataset.t=t;$('padm').innerHTML=t}}
 document.addEventListener('click',e=>{
  if(!GATE)return;const b=e.target.closest('button');if(!b)return;
@@ -903,10 +914,12 @@ document.addEventListener('click',e=>{
  else if(b.id==='yes')idSend({op:'claim',name:idSure});else if(b.id==='nope'){idSure='';gateDraw()}
  else if(b.dataset.n&&b.closest('#ask')){idSure=b.dataset.n;idMsg='';gateDraw();$('yes').focus({preventScroll:true})}
  else if(b.dataset.t&&b.closest('#pf')){if(b.dataset.t!==ID.team)idSend({op:'team',team:b.dataset.t})}
+ else if(b.id==='pfb')$('pfile').click();else if(b.id==='pfx')idSend({op:'face',img:''});
  else if(b.id==='pout'){out('已經登出。');if(LIFF)liffLoad().then(()=>{if(!liff.isInClient()&&liff.isLoggedIn())liff.logout()}).catch(()=>{})}
  else if(b.dataset.a&&b.closest('#padm')){if(b.dataset.a==='yes'||b.dataset.sure)idSend({op:'admin',act:b.dataset.a,u:b.dataset.u,name:b.dataset.n});else{b.dataset.sure='1';b.textContent='確定？'}}});
-document.addEventListener('submit',e=>{if(e.target.id!=='nf')return;e.preventDefault();const n=$('nn').value.trim();if(!n)return;if(ID.free.includes(n)){idSure=n;gateDraw();return}idSend({op:'claim',name:n})});
-document.addEventListener('change',e=>{if(e.target.dataset.m&&GATE)idSend({op:'admin',act:'move',name:e.target.dataset.m,team:e.target.value})});
+document.addEventListener('submit',e=>{if(e.target.id==='pinfo'){e.preventDefault();idSend({op:'info',mail:$('pmail').value.trim(),tel:$('ptel').value.trim()}).then(ok=>{if(ok){for(const i of['pmail','ptel'])delete $(i).dataset.dirty;meDraw()}});return}if(e.target.id!=='nf')return;e.preventDefault();const n=$('nn').value.trim();if(!n)return;if(ID.free.includes(n)){idSure=n;gateDraw();return}idSend({op:'claim',name:n})});
+document.addEventListener('input',e=>{if(e.target.id==='pmail'||e.target.id==='ptel')e.target.dataset.dirty='1'});
+document.addEventListener('change',e=>{if(e.target.id==='pfile'){const f=e.target.files[0];e.target.value='';faceSend(f);return}if(e.target.dataset.m&&GATE)idSend({op:'admin',act:'move',name:e.target.dataset.m,team:e.target.value})});
 let war=null,warAt=0,warN=0,warLast=false;document.addEventListener('click',e=>{if(e.target.id==='wmo'){warLast=!warLast;$('wt').textContent='讀取中…';board(true)}});
 async function board(force){
  if(GATE&&!ID?.name||!force&&war&&Date.now()-warAt<12e4)return;const n=++warN;if(!war)$('wt').textContent='讀取中…';
@@ -923,7 +936,7 @@ function warDraw(){
  $('wf').innerHTML=fam.map(([t,v])=>{const n=STOP.find(s=>s[1]>v);return`<div class="wc"><p><b>${t}</b><span>每人平均 <strong>${Math.round(v*10)/10}</strong></span></p><div class="wb"><i style="width:${Math.min(100,v/4.2)}%;background:${hue(t)}"></i></div><small>${n?`再 ${Math.ceil(n[1]-v)} 嗎哪到${n[0].replace(/^[過進]/,'')}`:'已經進迦南'}</small></div>`}).join('');
  const g=GOALS[w];$('wg').hidden=!g||d.past;if(g&&!d.past){$('wgt').textContent=g[1];$('wgb').style.width=Math.min(100,d.week/g[0]*100)+'%';$('wgs').textContent=d.week>=g[0]?`大家合計打卡 ${d.week} 天，達成了！`:`大家合計打卡 ${d.week} 天，還差 ${g[0]-d.week} 天`}
  const all=[...d.people].filter(x=>x.m>0||x.d>0).sort((a,b)=>b.m-a.m||b.d-a.d);all.forEach((x,i)=>{x.r=i&&all[i-1].m===x.m?all[i-1].r:i+1});
- const row=x=>`<li${x.n===S.who?' class="me"':''}><em>${x.r}</em><i style="background:${hue(x.t)}">${esc(x.n[0])}</i><div><p><b>${esc(x.n)}</b><span>${[...RANKS].reverse().find(k=>x.m>=k[1])[0]}，${x.d} 天</span></p><div class="wb"><i style="width:${Math.min(100,x.m/4.2)}%;background:${hue(x.t)}"></i></div>${x.b.length?`<small>${x.b.map(esc).join('、')}</small>`:''}</div><strong>${x.m}</strong></li>`;
+ const row=x=>`<li${x.n===S.who?' class="me"':''}><em>${x.r}</em>${pic(x.n)?`<i class="fc" style="background-image:url(${pic(x.n)})"></i>`:`<i style="background:${hue(x.t)}">${esc(x.n[0])}</i>`}<div><p><b>${esc(x.n)}</b><span>${[...RANKS].reverse().find(k=>x.m>=k[1])[0]}，${x.d} 天</span></p><div class="wb"><i style="width:${Math.min(100,x.m/4.2)}%;background:${hue(x.t)}"></i></div>${x.b.length?`<small>${x.b.map(esc).join('、')}</small>`:''}</div><strong>${x.m}</strong></li>`;
  const top=all.slice(0,10),me=all.find(x=>x.n===S.who);$('wrk').innerHTML=top.map(row).join('')+(me&&!top.includes(me)?'<li class="gap" aria-hidden="true">⋯</li>'+row(me):'');
  $('wup').hidden=!d.up;if(d.up)$('wup').textContent=`這週進步最多：${d.up.n.join('、')}，比上週多 ${d.up.by} 嗎哪`;
  $('wno').hidden=!!me&&all.length>0;$('wno').textContent=d.past?(me?'':'你那個月沒有紀錄。'):S.day<d.from?'大家打完卡，成績就會出現在這裡。現在的測試紀錄不會算進來。':!all.length?'還沒有人打卡，第一個就是你。':S.who&&!me?'你還沒有成績，送出今天的紀錄就會上榜。':'';if(!$('wno').textContent)$('wno').hidden=true}
