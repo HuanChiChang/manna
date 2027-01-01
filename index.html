@@ -90,6 +90,20 @@ select{min-height:48px;border:2px solid #c9a866;border-radius:14px;background:va
 <p id="cn" role="status"></p></div><div id="goal" hidden><p id="gt"></p><div class="track"><i id="gb"></i></div></div></div></section>
 
 <style>
+#guide{background:#a9b98a}#guide .wrap{display:grid;gap:18px;justify-items:center}#guide header{justify-self:stretch;display:grid;gap:4px}#guide header p{font-size:18px;line-height:1.45}
+#disc{position:relative;width:min(100%,360px)}#disc svg{display:block;width:100%;height:auto;overflow:visible}
+#rim .w{cursor:pointer}#rim path{stroke:#fff6e0;stroke-width:3}#rim text{font-size:21px;text-anchor:middle;pointer-events:none}#rim .n{font-size:13px}#rim .done path{opacity:.38}#rim #hot{fill:none;stroke:#33200f;stroke-width:6;stroke-linejoin:round;pointer-events:none}
+#spin{position:absolute;inset:52.25% auto auto 50%;transform:translate(-50%,-50%);width:29%;aspect-ratio:1;border-radius:50%;padding:0;font-size:20px;background:var(--cream);box-shadow:0 0 0 5px var(--ink)}#spin:active{transform:translate(-50%,-50%) scale(.95);box-shadow:0 0 0 5px var(--ink)}#spin:disabled{cursor:default}
+#gc{width:100%;background:var(--cream);border-radius:20px;padding:18px;display:grid;gap:10px;justify-items:start}#gc h3{margin:0;font-weight:400;font-size:28px}#gx{font-size:20px;line-height:1.45}#gq{font-size:18px;line-height:1.5;border-left:0;color:#6b2a1a}
+#walk{width:100%;display:grid;gap:10px}#walk>div{display:flex;flex-wrap:wrap;gap:10px}#gs,#src{font-size:16px;line-height:1.45}#gs{justify-self:start}#src{justify-self:start}
+</style>
+<section id="guide"><div class="wrap"><header><h2>不知道怎麼禱告？轉一下</h2><p>抽一項來禱告，也可以直接按輪盤上想做的那一項。</p></header>
+<div id="disc"><svg viewBox="-170 -186 340 356" role="group" aria-label="禱告轉盤，十二項"><g id="rim"></g><path d="M-13 -184h26L0 -156z" fill="#b5442e" stroke="#fff6e0" stroke-width="3" stroke-linejoin="round"/></svg><button id="spin">轉一下</button></div>
+<div id="gc" hidden aria-live="polite"><h3 id="gh"></h3><p id="gx"></p><p id="gq"></p><button class="main" id="g5">用 5 分鐘做這一項</button></div>
+<div id="walk"><p>想都做，就照順序走一遍，從讚美開始，也在讚美結束。</p><div><button data-w="1">12 分鐘</button><button data-w="2">24 分鐘</button><button data-w="5">60 分鐘</button></div></div>
+<p id="gs" role="status"></p><p id="src">十二個方向參考《1 小時改變世界》。這不是規定，可以隨自己的需要調整。</p></div></section>
+
+<style>
 #world{background:var(--night);color:#fff}#world .wrap{display:grid;gap:14px}#world header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}#wn{font-size:17px;color:#ffd98a;white-space:nowrap}
 #wc{display:grid;gap:10px}#wc h3{margin:0;font-weight:400;font-size:25px;line-height:1.35}#wc .place{color:#ffd98a;font-size:19px}#wc .pray{border-top:2px dashed #3f7a80;padding-top:12px;font-size:20px;line-height:1.5}#wc a{color:#cfe6e8;font-size:15px;justify-self:start;padding:6px 0}
 #wb{display:flex;gap:10px}#wb button{color:var(--ink);box-shadow:0 4px 0 #06191c}#wb .main{color:#fff;flex:1;box-shadow:0 4px 0 #06191c}
@@ -313,6 +327,58 @@ function listen(){
   $('said').value='';$('heard').replaceChildren();$('mic').classList.add('on');$('mt').textContent='請說，我在聽';r.start()}
  catch{off();$('mic').hidden=true;hand('這個瀏覽器不能聽寫，請點上面的格子，用鍵盤的麥克風說或打字。')}
 }
+// 禱告轉盤：S.g={m:'one'|'all',i,n}，S.gd=今天做過的項目
+const WAY=[
+['讚美','說出神是怎樣的神，只為祂自己讚美祂。','因你的慈愛比生命更好，我的嘴唇要頌讚你。','詩篇 63:3'],
+['等候','先不說話，安靜在神面前，把心放下來。','你們要休息，要知道我是神！','詩篇 46:10'],
+['認罪','求神光照，把想起來的事誠實告訴祂。','神啊，求你鑒察我，知道我的心思，試煉我，知道我的意念。','詩篇 139:23'],
+['經文禱告','挑一節經文，把它變成自己的禱告。','耶和華說：「我的話豈不像火，又像能打碎磐石的大錘嗎？」','耶利米書 23:29'],
+['儆醒','留意今天的試探和難處，求神保守。','你們要恆切禱告，在此警醒感恩。','歌羅西書 4:2'],
+['代禱','為今天輪到的那一位、教會和世界禱告。','我勸你，第一要為萬人懇求、禱告、代求、祝謝。','提摩太前書 2:1'],
+['懇求','把自己的需要一件一件告訴神。','你們祈求，就給你們；尋找，就尋見；叩門，就給你們開門。','馬太福音 7:7'],
+['感謝','數算今天的恩典，越具體越好。','凡事謝恩；因為這是神在基督耶穌裡向你們所定的旨意。','帖撒羅尼迦前書 5:18'],
+['歌頌','唱一首詩歌給神聽，也可以用下面的詩歌。','你們當樂意事奉耶和華，當來向他歌唱！','詩篇 100:2'],
+['默想','想一想今天讀的經文，神在說什麼？','這律法書不可離開你的口，總要晝夜思想。','約書亞記 1:8'],
+['傾聽','停下來聽，把神放在你心裡的感動記下來。','神在天上，你在地下，所以你的言語要寡少。','傳道書 5:2'],
+['讚美','再一次讚美祂，把今天交在祂手裡。','我要稱謝你，直到永遠，因為你行了這事。','詩篇 52:9']];
+let deg=0,spinning=false,lit=-1;
+const gdone=()=>S.gd&&S.gd.d===S.day?S.gd.l:[],gmark=l=>{S.gd={d:S.day,l:[...new Set([...gdone(),...l])]}};
+const gnow=()=>!S.g?-1:S.g.m==='all'?Math.min(11,Math.floor((1-left()/(S.len*60))*12+1e-6)):S.g.i;
+const turnTo=(i,ms)=>{const from=deg,to=-(i*30+15);let d=((to-from)%360+360)%360;if(ms>1500)d+=1440;else if(d>180)d-=360;deg=from+d;const r=$('rim');r.style.transform=`rotate(${deg}deg)`;if(ms&&!still())return r.animate([{transform:`rotate(${from}deg)`},{transform:`rotate(${deg}deg)`}],{duration:ms,easing:'cubic-bezier(.12,.7,.12,1)'}).finished.catch(()=>{});return Promise.resolve()};
+const still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+function disc(){
+ const P=(r,a)=>[r*Math.sin(a*Math.PI/180),-r*Math.cos(a*Math.PI/180)].map(x=>x.toFixed(1)).join(' '),C=['#fff6e0','#e6bd83','#8fc1cf'];
+ $('rim').innerHTML=WAY.map(([t],i)=>{const a=i*30,x=t.length>2?`<tspan x="0" y="-110">${t.slice(0,2)}</tspan><tspan x="0" y="-88">${t.slice(2)}</tspan>`:`<tspan x="0" y="-104">${t}</tspan>`;return`<g class="w" data-i="${i}" role="button" tabindex="0" aria-label="${i+1}，${t}"><path d="M${P(52,a)}L${P(152,a)}A152 152 0 0 1 ${P(152,a+30)}L${P(52,a+30)}A52 52 0 0 0 ${P(52,a)}Z" fill="${C[i%3]}"/><g transform="rotate(${a+15})"><text class="n" y="-136">${i+1}</text><text>${x}</text></g></g>`}).join('')+'<path id="hot" d=""/>';
+ const pick=e=>{const g=e.target.closest('.w');if(g&&!spinning&&!(S.g?.m==='all'&&busyG()))choose(+g.dataset.i,500)};
+ $('rim').onclick=pick;$('rim').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}};
+ $('spin').onclick=draw12;$('g5').onclick=()=>begin({m:'one',i:S.gi},5);$('walk').onclick=e=>{const n=+e.target.dataset.w;if(n)begin({m:'all'},12*n)};
+ if(S.gi!=null)turnTo(S.gi,0);
+}
+const busyG=()=>S.on||S.left<S.len*60;
+function choose(i,ms){S.gi=i;lit=i;if(S.g?.m==='one')S.g=busyG()?{m:'one',i}:null;const p=turnTo(i,ms);guide();draw();save();return p}
+async function draw12(){
+ if(spinning)return;let l=WAY.map((_,i)=>i).filter(i=>!gdone().includes(i)&&i!==S.gi);if(!l.length)l=WAY.map((_,i)=>i).filter(i=>i!==S.gi);
+ const i=l[Math.floor(Math.random()*l.length)];spinning=true;$('gc').hidden=true;$('spin').disabled=true;
+ if(still()){turnTo(i,0);for(let k=0,w=70;k<14;k++,w*=1.1){lit=(i+k+11)%12;rim();await new Promise(r=>setTimeout(r,w))}}
+ else{lit=-1;rim();await turnTo(i,3200)}
+ spinning=false;$('spin').disabled=false;choose(i,0);$('gc').scrollIntoView({block:'nearest',behavior:'smooth'})
+}
+function begin(g,min){
+ if(!S.who){$('scene').scrollIntoView({behavior:'smooth'});return}
+ if(busyG()){if(g.m==='one'){S.g=g;all()}}
+ else{S.g=g;S.len=min;S.left=min*60;S.banked=0;all();$('run').click()}
+ $('scene').scrollIntoView({behavior:'smooth'})
+}
+function rim(){if(lit<0)$('hot').setAttribute('d','');document.querySelectorAll('#rim .w').forEach((e,i)=>{if(i===lit)$('hot').setAttribute('d',e.firstChild.getAttribute('d'));e.classList.toggle('done',i!==lit&&gdone().includes(i))})}
+function guide(){
+ const b=busyG(),all12=S.g?.m==='all'&&b,i=all12?gnow():S.gi;if(spinning)return;
+ if(all12&&i!==lit){if(lit>=0&&S.on&&i>0)ping();turnTo(i,600)}
+ lit=i??-1;rim();$('spin').disabled=all12;$('spin').textContent=all12?`${i+1}／12`:gdone().length?'再轉一次':'轉一下';
+ $('gc').hidden=i==null;if(i!=null){const w=WAY[i];$('gh').textContent=`${i+1}. ${w[0]}`;$('gx').textContent=w[1];$('gq').textContent=w[2]+'（'+w[3]+'）'}
+ $('g5').hidden=all12||(b&&S.g?.i===i);$('g5').textContent=b?'現在換做這一項':'用 5 分鐘做這一項';$('walk').hidden=b;
+ const n=gdone().length;$('gs').hidden=!n;$('gs').textContent=n===12?'今天十二項都禱告過了。':`今天禱告過 ${n} 項，顏色變淡的就是。`
+}
+function ping(){try{const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.frequency.value=440;g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.15,n+.03);g.gain.exponentialRampToValueAtTime(.0001,n+1.4);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+1.5)}catch{}}
 // 每日國際新聞在 news.json，每天清晨更新
 async function globe(){try{
  const d=await(await fetch('news.json?d='+S.day+new Date().getHours())).json(),L=d.items||[],age=dayNo(S.day)-dayNo(d.date);if(!L.length||!(age<=2))return;
@@ -348,7 +414,7 @@ function draw(){
  const l=left(),c=Math.ceil(l-1e-6),p=1-l/(S.len*60),started=S.on||l<S.len*60,min=S.pray+(started?gone():0);
  $('clock').textContent=pad(c/60|0)+':'+pad(c%60);
  $('scene').style.setProperty('--p',started?p.toFixed(3):S.banked?1:0);
- const q=SAY[Math.min(3,p*4|0)];
+ const gi=started?gnow():-1,q=gi>=0?[(S.g.m==='all'?(gi+1)+'／12 ':'')+WAY[gi][0],WAY[gi][1]]:SAY[Math.min(3,p*4|0)];
  $('say').textContent=started?q[0]+'：'+q[1]:S.banked?'天亮了！剛剛禱告了 '+S.banked+' 分鐘。要再來一輪嗎？':S.len<=5?'從 5 分鐘開始就很好，天會慢慢亮起來。':'找個安靜的地方，天會慢慢亮起來。';
  $('run').textContent=S.on?'暫停':started?'繼續':S.banked?'再來一輪':'開始禱告';
  $('end').hidden=!started;$('lens').hidden=started||no;
@@ -374,11 +440,11 @@ function rest(){
 const all=()=>{draw();rest();us();save()};
 const touch=()=>{S.saved=S.sent=false;tell('')};
 let busy=false;const tell=(t,bad)=>{$('note').textContent=t;$('note').className=bad?'bad':''};
-function bank(m){S.on=false;S.pray+=m;S.banked=m;S.left=S.len*60;try{lock?.release()}catch{}touch();all()}
+function bank(m){if(S.g&&m>0){const k=gnow();S.gi=k;gmark(S.g.m==='one'?[S.g.i]:WAY.map((_,i)=>i).filter(i=>i<k||left()<=0))}S.on=false;S.g=null;S.pray+=m;S.banked=m;S.left=S.len*60;try{lock?.release()}catch{}touch();all();guide()}
 function tick(){
  const t=iso(new Date());
- if(t!==S.day&&!S.on&&S.left===S.len*60){Object.assign(S,{day:t,pray:0,banked:0,saved:false,sent:false,word:'',reads:[blank()]});$('word').value='';tell('');fill();chaps();all();care()}
- if(S.on){if(left()<=0){bell();bank(S.len)}else draw()}
+ if(t!==S.day&&!S.on&&S.left===S.len*60){Object.assign(S,{day:t,pray:0,banked:0,saved:false,sent:false,word:'',g:null,gi:null,reads:[blank()]});$('word').value='';tell('');fill();chaps();all();care()}
+ if(S.on){if(left()<=0){bell();bank(S.len)}else{draw();if(S.g)guide()}}
 }
 async function awake(){try{lock=await navigator.wakeLock.request('screen')}catch{}}
 function boot(d){
@@ -395,9 +461,9 @@ function boot(d){
  $('ways').innerHTML=Object.entries(ROUTE).map(([k,r])=>`<button data-r="${k}">${r.t}</button>`).join('');
  $('ways').onclick=e=>{const k=e.target.dataset.r;if(!k)return;S.route=k;touch();if(k==='free')S.reads=[blank()];else fill();chaps();all()};
  $('lens').innerHTML=[5,10,15,30].map(n=>`<button id="len${n}" data-n="${n}">${n} 分</button>`).join('');
- $('lens').onclick=e=>{const n=+e.target.dataset.n;if(n){S.len=n;S.left=n*60;S.banked=0;all()}};
+ $('lens').onclick=e=>{const n=+e.target.dataset.n;if(n){S.g=null;S.len=n;S.left=n*60;S.banked=0;all();guide()}};
  $('run').onclick=()=>{try{ac??=new(window.AudioContext||webkitAudioContext)();ac.resume()}catch{}
-  if(S.on){S.left=left();S.on=false}else{S.endAt=Date.now()+S.left*1000;S.on=true;S.banked=0;awake()}all()};
+  if(S.on){S.left=left();S.on=false}else{S.endAt=Date.now()+S.left*1000;S.on=true;S.banked=0;awake()}all();guide()};
  $('end').onclick=()=>{const m=gone();bank(m)};
  $('who').onchange=e=>{S.who=e.target.value;S.sent=false;tell('');cnote('');all();care()};
  $('code').oninput=$('code2').oninput=e=>{const v=e.target.value.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt()-65248)).replace(/\D/g,'').slice(0,4);if(!e.isComposing)e.target.value=v;pins[S.who]=v;tell('');try{localStorage.setItem('manna-pin',JSON.stringify(pins))}catch{}rest();cnote('');us();if(v.length===4)care()};
@@ -423,7 +489,7 @@ function boot(d){
  $('done').onclick=()=>{if(!total()){$('sum').textContent='還沒有';setTimeout(rest,1400);return}S.saved=true;all();$('card').scrollIntoView({block:'center',behavior:'smooth'})};
  $('copy').onclick=async()=>{const t=`🍞 ${S.who||'我'}今天收了 ${total()} 嗎哪\n`+(S.pray?`🙏 禱告 ${S.pray} 分鐘\n`:'')+(text()?`📖 ${text()}`:'');try{await navigator.clipboard.writeText(t.trim());$('note').textContent='複製好了，可以貼到群組。'}catch{$('note').textContent='這裡不能自動複製，請自己打字分享。'}};
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();if(S.on)awake()}});
- tick();all();pull();sing();globe();care();setInterval(tick,500);
+ disc();tick();all();guide();pull();sing();globe();care();setInterval(tick,500);
 }
 boot();
 }
