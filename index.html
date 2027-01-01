@@ -76,9 +76,18 @@ select{min-height:48px;border:2px solid #c9a866;border-radius:14px;background:va
 #us{background:#e6bd83}#us .wrap{display:grid;gap:22px;padding-block:24px}#back{font-size:20px}
 #mate{font-size:22px;line-height:1.4}#mate b{font-weight:400;color:#8f2f1d}
 #goal{display:grid;gap:8px}#goal .track{background:#b98d52}#goal .track i{background:var(--teal)}
+#care{display:grid;gap:14px;justify-items:start}#care>*{max-width:100%}
+#theirs,#church{width:100%;background:#fff8e6;border-radius:18px;padding:14px 16px;display:grid;gap:6px}#church h2{font-size:23px}#tt,#ct{font-size:20px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}#td,#cd,#care small{font-size:16px;line-height:1.45}
+#key{display:grid;gap:6px}#care input,#care textarea{font:inherit;font-size:20px;line-height:1.5;padding:10px 14px;border:2px solid #b98d52;border-radius:14px;background:#fff;color:var(--ink);box-sizing:border-box}#key input{width:9em}#mine{width:100%;display:grid;gap:10px;justify-items:start}#mine textarea{width:100%}#mb{display:flex;gap:10px;flex-wrap:wrap}#cn{min-height:0}#cn:empty{display:none}#cn.bad{color:#8f2f1d}
 </style>
 <section id="us"><div class="wrap"><p id="back" hidden>歡迎回來，很高興又見到你。今天就從這裡開始。</p>
-<p id="mate"></p><div id="goal" hidden><p id="gt"></p><div class="track"><i id="gb"></i></div></div></div></section>
+<p id="mate"></p>
+<div id="care" hidden><label id="key">填通關碼，就能看到代禱事項<input id="code2" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 個數字"></label>
+<div id="theirs" hidden><p id="tt"></p><p id="td"></p></div>
+<button id="ask2" hidden></button>
+<div id="church" hidden><h2>為教會禱告</h2><p id="ct"></p><p id="cd"></p></div><button id="ask3" hidden></button>
+<div id="mine" hidden><label for="mt" id="ml"></label><textarea id="mt" rows="4"></textarea><small id="mh"></small><div id="mb"><button class="main" id="ms">儲存</button><button id="mx">取消</button></div></div>
+<p id="cn" role="status"></p></div><div id="goal" hidden><p id="gt"></p><div class="track"><i id="gb"></i></div></div></div></section>
 
 <style>
 #world{background:var(--night);color:#fff}#world .wrap{display:grid;gap:14px}#world header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}#wn{font-size:17px;color:#ffd98a;white-space:nowrap}
@@ -108,7 +117,6 @@ select{min-height:48px;border:2px solid #c9a866;border-radius:14px;background:va
 @keyframes roll{0%{transform:none;animation-timing-function:ease-out}10%{transform:translate(0,3px) scale(1.12,.84);animation-timing-function:ease-out}28%{transform:translate(28cqw,-10px) rotate(230deg);animation-timing-function:ease-in}44%{transform:translate(54cqw,4px) rotate(430deg) scale(1.08,.9);animation-timing-function:ease-out}56%{transform:translate(calc(100cqw - 104px),-16px) rotate(600deg);animation-timing-function:ease-in-out}72%{transform:translate(48cqw,4px) rotate(470deg) scale(1.05,.94);animation-timing-function:ease-out}84%{transform:translate(20cqw,-8px) rotate(390deg);animation-timing-function:ease-in}94%{transform:translate(0,2px) rotate(360deg) scale(1.1,.88)}100%{transform:rotate(360deg)}}
 #luckt.open{animation:flip .55s cubic-bezier(.2,.8,.3,1)}@keyframes flip{from{clip-path:inset(0 0 100% 0);transform:translateY(-14px)}to{clip-path:inset(0);transform:none}}
 #luckt{display:grid;gap:8px}#luckt:empty{display:none}#luckt h3{margin:0;font-weight:400;font-size:28px;line-height:1.25}#luckt .ref{color:#ffd98a;font-size:20px}#luckt div{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}#luckt button{color:var(--ink)}#luckt button,#luckt .main{box-shadow:0 4px 0 #123f46}#luckt .main{color:#fff}
-#first{display:grid;gap:10px;justify-items:start;background:var(--cream);border-radius:20px;padding:18px}
 #ways{display:flex;flex-wrap:wrap;gap:10px}#ways button[aria-pressed=true]{background:var(--teal);color:#fff;box-shadow:0 4px 0 #123f46}
 #words{font-size:22px}
 .track{height:22px;border-radius:11px;background:#5f9aa9;overflow:hidden}.track i{display:block;height:100%;width:0;background:var(--cream);transition:width .5s}
@@ -119,7 +127,6 @@ select{min-height:48px;border:2px solid #c9a866;border-radius:14px;background:va
 <label for="said" id="sl">說或打一句，例如：羅馬書第三章第五節到第二十節</label><input id="said" autocomplete="off" enterkeyhint="done">
 <div id="heard" aria-live="polite"></div></div>
 <div id="luck"><button id="roll"><svg id="die" viewBox="0 0 60 60" aria-hidden="true"><rect x="3" y="3" width="54" height="54" rx="13" fill="#fffdf5" stroke="#c9a866" stroke-width="3"/><g id="pips" fill="#b5442e"></g></svg><span id="rl">不知道讀什麼？擲骰子</span></button><div id="luckt" aria-live="polite"></div></div>
-<div id="first" hidden><p>第一次來？先讀一篇短的就好。</p><button class="main" id="easy">禱告 5 分鐘，讀詩篇 23 篇</button></div>
 <div id="ways" role="group" aria-label="選一條讀經路線"></div><p id="way" aria-live="polite"></p>
 <div id="rows"></div><button id="add">＋ 再加一段</button>
 <p id="words" aria-live="polite"></p><div class="track"><i id="rt"></i></div></div></section>
@@ -203,6 +210,30 @@ function mate(){const all=Object.values(TEAM).flat(),i=all.indexOf(S.who),n=all.
 function plan(){const r=ROUTE[S.route],n=(S.step||{})[S.route]||0;return r&&r.p.length?r.p[n%r.p.length]:null}
 function fill(){const p=plan();if(p)S.reads=p.map(([b,c])=>({book:b,a:c,b:c,v:1,w:last(b,c)}))}
 let club=null;
+// 代禱事項只放在記憶體，不存在手機裡；換人、換天或換通關碼就重新拿
+let cared=null,asking='',mode='ask';const ckey=()=>S.who+'|'+pin()+'|'+S.day,cnote=(t,bad)=>{$('cn').textContent=t;$('cn').className=bad?'bad':''};
+const post=o=>{const stop=new AbortController(),t=setTimeout(()=>stop.abort(),45000);return fetch(API,{method:'POST',credentials:'omit',signal:stop.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({who:S.who,pin:pin(),day:S.day,...o})}).then(r=>r.json()).finally(()=>clearTimeout(t))};
+const when=d=>{const a=d.split('-');return`${+a[1]} 月 ${+a[2]} 日寫的`};
+const PASTOR='思恩哥';
+function edit(m){mode=m;const c=m==='church',t=$('mt');$('ml').textContent=c?'教會的代禱事項':'我的代禱事項';t.maxLength=c?500:200;t.placeholder=c?'例如：為週六的聚會、新來的朋友禱告':'例如：下週二要面試，求神給我平安';
+ $('mh').textContent=c?'有通關碼的弟兄姐妹都看得到。提到個人的事，請先問過本人。清空再儲存，就會刪除。':'只有當天輪到為你禱告的那一位看得到，主辦人也能從後台看到。請寫自己的事；要寫別人的事，先問過他。清空再儲存，就會刪除。';
+ t.value=(c?cared?.church:cared?.mine)?.text||'';cnote('');$('mine').hidden=false;us();t.focus()}
+let shown='';
+async function care(text){
+ if(!S.who||!/^\d{4}$/.test(pin()))return;const k=ckey(),save=text!=null;if(!save&&asking===k)return;asking=k;cnote(save?'儲存中…':'');$('ms').disabled=save;
+ try{const r=await post(save?{op:mode,text}:{op:'care'});if(k!==ckey())return;
+  if(r.ok){cared={k,...r};if(save){$('mine').hidden=true;cnote(mode==='church'?r.church?'儲存好了，大家填了通關碼就會看到。':'已經刪除。':r.mine?'儲存好了，輪到為你禱告的人會看到。':'已經刪除。')}}else cnote(String(r.message||'沒有成功，請再試一次。'),1)}
+ catch{if(k===ckey()){cnote(save?'連線中斷，沒有確定存好，請再按一次儲存。':'現在拿不到代禱事項，請重新整理再試一次。',1);if(!save)asking=''}}
+ finally{if(save)$('ms').disabled=false;us()}
+}
+function drawCare(){
+ const on=!!S.who,ok=on&&cared&&cared.k===ckey();if(shown!==S.who){shown=S.who;$('mine').hidden=true}$('care').hidden=!on;if(!on)return;
+ $('key').hidden=ok;if(document.activeElement!==$('code2'))$('code2').value=pin();
+ $('theirs').hidden=$('ask2').hidden=!ok;if(!ok){$('church').hidden=$('ask3').hidden=true;$('ct').textContent=$('tt').textContent='';$('mine').hidden=true;return}
+ const t=cared.theirs;$('tt').textContent=t?t.text:cared.mate+'還沒有寫代禱事項。可以為他的平安、工作和家人禱告。';$('td').textContent=t?when(t.day):'';
+ $('ask2').hidden=!$('mine').hidden;$('ask2').textContent=cared.mine?'看或修改我的代禱事項':'寫下我的代禱事項';
+ const h=cared.church;$('church').hidden=!h;$('ct').textContent=h?h.text:'';$('cd').textContent=h?when(h.day):'';$('ask3').hidden=S.who!==PASTOR||!$('mine').hidden;$('ask3').textContent=h?'修改教會的代禱事項':'寫下教會的代禱事項';
+}
 // 把一句口語變成經文範圍，回傳 {reads, err}
 const SIMP='创創记記约約书書师師纪紀历歷诗詩传傳赛賽亚亞结結弥彌鸿鴻该該马馬玛瑪罗羅门門来來启啟啓啟录錄犹猶节節从從读讀后後誌志编篇編篇张張撒撒';
 const ALIAS=(()=>{const a=[],put=(n,...l)=>l.forEach(x=>a.push([x,n]));
@@ -303,11 +334,11 @@ async function sing(){try{
 }catch{}}
 async function pull(){try{const r=await fetch(API+'?stats=1',{credentials:'omit'}),d=await r.json();if(Number.isFinite(d.days)){club=d;us()}}catch{}}
 function us(){
+ drawCare();
  const m=mate();$('mate').replaceChildren();if(m){const b=document.createElement('b');b.textContent=m;$('mate').append('今天也為 ',b,' 禱告')}else $('mate').textContent='選好名字，就會看到今天為誰禱告。';
  const prev=S.days.filter(x=>x<S.day).sort().at(-1);$('back').hidden=!(prev&&dayNo(S.day)-dayNo(prev)>=4&&!S.days.includes(S.day));
  const w=Math.floor(dayNo(S.day)/7),g=GOALS[w];$('goal').hidden=!club||!g;
  if(club&&g){const ok=club.days>=g[0];$('gt').textContent=ok?`這週大家合計打卡 ${club.days} 天，${g[1]}了！`:`這週大家合計打卡 ${club.days} 天，滿 ${g[0]} 天就${g[1]}`;$('gb').style.width=Math.min(100,club.days/g[0]*100)+'%'}
- $('first').hidden=S.days.length>0||S.saved||S.pray>0||!!text();
  const r=ROUTE[S.route];document.querySelectorAll('#ways button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===S.route));$('way').textContent=r?r.d:'選一條路線，會幫你排好今天的經文，隨時可以換。';
  const c=hash(S.who+S.day)%CARDS.length,q=CARDS[c];$('gift').hidden=!S.days.includes(S.day);$('gv').textContent=VERSE[c];$('gr').textContent=q[0]+' '+q[1]+':'+q[2];
 }
@@ -346,7 +377,7 @@ let busy=false;const tell=(t,bad)=>{$('note').textContent=t;$('note').className=
 function bank(m){S.on=false;S.pray+=m;S.banked=m;S.left=S.len*60;try{lock?.release()}catch{}touch();all()}
 function tick(){
  const t=iso(new Date());
- if(t!==S.day&&!S.on&&S.left===S.len*60){Object.assign(S,{day:t,pray:0,banked:0,saved:false,sent:false,word:'',reads:[blank()]});$('word').value='';tell('');fill();chaps();all()}
+ if(t!==S.day&&!S.on&&S.left===S.len*60){Object.assign(S,{day:t,pray:0,banked:0,saved:false,sent:false,word:'',reads:[blank()]});$('word').value='';tell('');fill();chaps();all();care()}
  if(S.on){if(left()<=0){bell();bank(S.len)}else draw()}
 }
 async function awake(){try{lock=await navigator.wakeLock.request('screen')}catch{}}
@@ -358,19 +389,19 @@ function boot(d){
  opt($('who'),[['','換人'],...Object.entries(TEAM).flatMap(([,p])=>p.map(n=>[n,n]))],S.who);
  chaps();
  $('names').innerHTML=Object.entries(TEAM).map(([t,p])=>`<div><span>${t==='無黨籍'?'還沒選家族':t}</span>${p.map(n=>`<button data-who="${n}">${n}</button>`).join('')}</div>`).join('');
- $('names').onclick=e=>{const n=e.target.dataset.who;if(!n)return;S.who=$('who').value=n;S.sent=false;tell('');all();$('run').focus({preventScroll:true})};
+ $('names').onclick=e=>{const n=e.target.dataset.who;if(!n)return;S.who=$('who').value=n;S.sent=false;tell('');cnote('');all();care();$('run').focus({preventScroll:true})};
  $('mic').hidden=!(window.SpeechRecognition||window.webkitSpeechRecognition);$('mic').onclick=listen;face(5);$('roll').onclick=rollDie;
  let wait;$('said').oninput=e=>{if(ear)return;clearTimeout(wait);const v=e.target.value;wait=setTimeout(()=>showRef(v),500)};$('said').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){clearTimeout(wait);showRef(e.target.value);e.target.blur()}};
  $('ways').innerHTML=Object.entries(ROUTE).map(([k,r])=>`<button data-r="${k}">${r.t}</button>`).join('');
  $('ways').onclick=e=>{const k=e.target.dataset.r;if(!k)return;S.route=k;touch();if(k==='free')S.reads=[blank()];else fill();chaps();all()};
- $('easy').onclick=()=>{S.reads=[{book:'詩篇',a:23,b:23,v:1,w:6}];S.len=5;S.left=300;touch();chaps();all();$('scene').scrollIntoView({behavior:'smooth'});if(S.who&&!S.on)$('run').click()};
  $('lens').innerHTML=[5,10,15,30].map(n=>`<button id="len${n}" data-n="${n}">${n} 分</button>`).join('');
  $('lens').onclick=e=>{const n=+e.target.dataset.n;if(n){S.len=n;S.left=n*60;S.banked=0;all()}};
  $('run').onclick=()=>{try{ac??=new(window.AudioContext||webkitAudioContext)();ac.resume()}catch{}
   if(S.on){S.left=left();S.on=false}else{S.endAt=Date.now()+S.left*1000;S.on=true;S.banked=0;awake()}all()};
  $('end').onclick=()=>{const m=gone();bank(m)};
- $('who').onchange=e=>{S.who=e.target.value;S.sent=false;tell('');all()};
- $('code').oninput=e=>{const v=e.target.value.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt()-65248)).replace(/\D/g,'').slice(0,4);if(!e.isComposing)e.target.value=v;pins[S.who]=v;tell('');try{localStorage.setItem('manna-pin',JSON.stringify(pins))}catch{}rest()};
+ $('who').onchange=e=>{S.who=e.target.value;S.sent=false;tell('');cnote('');all();care()};
+ $('code').oninput=$('code2').oninput=e=>{const v=e.target.value.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt()-65248)).replace(/\D/g,'').slice(0,4);if(!e.isComposing)e.target.value=v;pins[S.who]=v;tell('');try{localStorage.setItem('manna-pin',JSON.stringify(pins))}catch{}rest();cnote('');us();if(v.length===4)care()};
+ $('ask2').onclick=()=>edit('ask');$('ask3').onclick=()=>edit('church');$('mx').onclick=()=>{$('mine').hidden=true;cnote('');us()};$('ms').onclick=()=>care($('mt').value.trim());
  $('rows').onchange=e=>{const {i,k}=e.target.dataset,x=S.reads[i];if(k==='book')Object.assign(x,blank(),{book:e.target.value});else x[k]=+e.target.value;
   if(k==='a'){x.v=1;x.b=x.a}if(x.book&&'book a b'.includes(k))x.w=last(x.book,x.b);if(x.a===x.b)x.w=Math.max(x.v,x.w);touch();chaps();document.querySelector(`[data-i="${i}"][data-k=${k}]`).focus();all()};
  $('rows').onclick=e=>{const i=e.target.dataset.del;if(i!=null){S.reads.splice(i,1);touch();chaps();$('rows').querySelector('select').focus();all()}};
@@ -392,7 +423,7 @@ function boot(d){
  $('done').onclick=()=>{if(!total()){$('sum').textContent='還沒有';setTimeout(rest,1400);return}S.saved=true;all();$('card').scrollIntoView({block:'center',behavior:'smooth'})};
  $('copy').onclick=async()=>{const t=`🍞 ${S.who||'我'}今天收了 ${total()} 嗎哪\n`+(S.pray?`🙏 禱告 ${S.pray} 分鐘\n`:'')+(text()?`📖 ${text()}`:'');try{await navigator.clipboard.writeText(t.trim());$('note').textContent='複製好了，可以貼到群組。'}catch{$('note').textContent='這裡不能自動複製，請自己打字分享。'}};
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();if(S.on)awake()}});
- tick();all();pull();sing();globe();setInterval(tick,500);
+ tick();all();pull();sing();globe();care();setInterval(tick,500);
 }
 boot();
 }
