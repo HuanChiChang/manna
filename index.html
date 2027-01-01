@@ -23,12 +23,10 @@ select{min-height:48px;border:2px solid #c9a866;border-radius:14px;background:va
 </style></head><body>
 
 <style>
-#song{background:var(--teal);color:#fff}#song .wrap{display:grid;gap:12px;padding-block:18px}#song h2{font-size:24px}#songs{display:flex;gap:10px;overflow-x:auto;margin-inline:-18px;padding:2px 18px 8px;scroll-snap-type:x proximity}
-#songs button{flex:0 0 min(270px,74vw)}.songs button{flex:0 0 min(270px,74vw);scroll-snap-align:center;display:grid;grid-template-columns:34px 1fr;gap:4px 12px;align-items:center;text-align:left;color:var(--ink);padding:12px 16px;box-shadow:0 4px 0 #123f46;line-height:1.35}
+.songs button{flex:0 0 min(270px,74vw);scroll-snap-align:center;display:grid;grid-template-columns:34px 1fr;gap:4px 12px;align-items:center;text-align:left;color:var(--ink);padding:12px 16px;box-shadow:0 4px 0 #123f46;line-height:1.35}
 .songs svg{width:34px;grid-row:span 2}.songs small{font-size:15px;color:#6b4d2a}.songs button[aria-pressed=true]{background:#ffd98a}
 #player{max-width:520px}#player iframe{display:block;width:100%;border:0;border-radius:14px}#player .yt{aspect-ratio:16/9}#player .sp{height:152px}#player a{display:inline-block;color:#fff;margin-top:8px;padding:8px 0}
 </style>
-<section id="song" hidden><div class="wrap"><h2>選一首詩歌，陪你禱告</h2><div id="songs" class="songs"></div></div></section>
 
 <style>
 #scene{position:relative;height:clamp(560px,86vh,720px);overflow:hidden;background:var(--night);color:#fff}
@@ -413,7 +411,7 @@ const WAY=[
 ['代禱','為今天輪到的那一位、教會和世界禱告。','我勸你，第一要為萬人懇求、禱告、代求、祝謝。','提摩太前書 2:1'],
 ['懇求','把自己的需要一件一件告訴神。','你們祈求，就給你們；尋找，就尋見；叩門，就給你們開門。','馬太福音 7:7'],
 ['感謝','數算今天的恩典，越具體越好。','凡事謝恩；因為這是神在基督耶穌裡向你們所定的旨意。','帖撒羅尼迦前書 5:18'],
-['歌頌','唱一首詩歌給神聽，也可以用最上面的詩歌。','你們當樂意事奉耶和華，當來向他歌唱！','詩篇 100:2'],
+['歌頌','唱一首詩歌給神聽，也可以打開「詩歌」。','你們當樂意事奉耶和華，當來向他歌唱！','詩篇 100:2'],
 ['默想','想一想今天讀的經文，神在說什麼？','這律法書不可離開你的口，總要晝夜思想。','約書亞記 1:8'],
 ['傾聽','停下來聽，把神放在你心裡的感動記下來。','神在天上，你在地下，所以你的言語要寡少。','傳道書 5:2'],
 ['讚美','再一次讚美祂，把今天交在祂手裡。','我要稱謝你，直到永遠，因為你行了這事。','詩篇 52:9']];
@@ -472,10 +470,10 @@ async function globe(){try{
 // 詩歌清單在 songs.json，最新的放最前面
 const embed=u=>{let m=/^https:\/\/(?:www\.youtube\.com\/watch\?(?:.*&)?v=|youtu\.be\/)([\w-]{11})/.exec(u);if(m)return['yt','https://www.youtube-nocookie.com/embed/'+m[1]+'?playsinline=1&rel=0'];m=/^https:\/\/open\.spotify\.com\/(?:intl-[\w-]+\/)?(track|album|playlist)\/(\w{22})/.exec(u);return m?['sp','https://open.spotify.com/embed/'+m[1]+'/'+m[2]]:null};
 async function sing(){try{
- const l=(await(await fetch('songs.json?d='+S.day+new Date().getHours())).json()).filter(x=>embed(x.url));$('song').hidden=!l.length;document.querySelector('#nav [data-open=music]').hidden=!l.length;
+ const l=(await(await fetch('songs.json?d='+S.day+new Date().getHours())).json()).filter(x=>embed(x.url));document.querySelector('#nav [data-open=music]').hidden=!l.length;
  const play=i=>{const x=l[i],[k,src]=embed(x.url),f=document.createElement('iframe'),a=document.createElement('a');f.className=k;f.src=src;f.title='播放：'+x.title;f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.referrerPolicy='strict-origin-when-cross-origin';a.href=x.url;a.target='_blank';a.rel='noopener';a.textContent=k==='yt'?'到 YouTube 聽':'到 Spotify 聽完整版';$('player').replaceChildren(f,a);$('player').hidden=false;
-  for(const q of['songs','songs2'])[...$(q).children].forEach((o,n)=>o.setAttribute('aria-pressed',n===i));drawer('music');document.querySelector('[data-p=music]').scrollTop=0};
- for(const q of['songs','songs2'])$(q).replaceChildren(...l.map((x,i)=>{const b=document.createElement('button'),t=document.createElement('span'),y=document.createElement('small');b.innerHTML='<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#b5442e"/><path fill="#fff" d="M13 9.5v15l12-7.5z"/></svg>';t.textContent=x.title;y.textContent=x.by;b.append(t,y);b.onclick=()=>play(i);return b}))
+  [...$('songs2').children].forEach((o,n)=>o.setAttribute('aria-pressed',n===i));drawer('music');document.querySelector('[data-p=music]').scrollTop=0};
+ $('songs2').replaceChildren(...l.map((x,i)=>{const b=document.createElement('button'),t=document.createElement('span'),y=document.createElement('small');b.innerHTML='<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#b5442e"/><path fill="#fff" d="M13 9.5v15l12-7.5z"/></svg>';t.textContent=x.title;y.textContent=x.by;b.append(t,y);b.onclick=()=>play(i);return b}))
 }catch{}}
 async function pull(){try{const r=await fetch(API+'?stats=1',{credentials:'omit'}),d=await r.json();if(Number.isFinite(d.days)){club=d;us()}}catch{}}
 function us(){
