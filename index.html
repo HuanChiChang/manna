@@ -82,6 +82,20 @@ select{min-height:48px;border:2px solid #c9a866;border-radius:14px;background:va
 </section>
 
 <style>
+#guide{background:#a9b98a}#guide .wrap{display:grid;gap:18px;justify-items:center}#guide header{justify-self:stretch;display:grid;gap:4px}#guide header p{font-size:18px;line-height:1.45}
+#disc{position:relative;width:min(100%,360px)}#disc svg{display:block;width:100%;height:auto;overflow:visible}
+#rim .w{cursor:pointer}#rim path{stroke:#fff6e0;stroke-width:3}#rim text{font-size:21px;text-anchor:middle;pointer-events:none}#rim .n{font-size:13px}#rim .done path{opacity:.38}#rim #hot{fill:none;stroke:#33200f;stroke-width:6;stroke-linejoin:round;pointer-events:none}
+#spin{position:absolute;inset:52.25% auto auto 50%;transform:translate(-50%,-50%);width:29%;aspect-ratio:1;border-radius:50%;padding:0;font-size:20px;background:var(--cream);box-shadow:0 0 0 5px var(--ink)}#spin:active{transform:translate(-50%,-50%) scale(.95);box-shadow:0 0 0 5px var(--ink)}#spin:disabled{cursor:default}
+#gc{width:100%;background:var(--cream);border-radius:20px;padding:18px;display:grid;gap:10px;justify-items:start}#gc h3{margin:0;font-weight:400;font-size:28px}#gx{font-size:20px;line-height:1.45}#gq{font-size:18px;line-height:1.5;border-left:0;color:#6b2a1a}
+#walk{width:100%;display:grid;gap:10px}#walk>div{display:flex;flex-wrap:wrap;gap:10px}#gs,#src{font-size:16px;line-height:1.45}#gs{justify-self:start}#src{justify-self:start}
+</style>
+<section id="guide"><div class="wrap"><header><h2>不知道怎麼禱告？轉一下</h2><p>抽一項來禱告，也可以直接按輪盤上想做的那一項。</p></header>
+<div id="disc"><svg viewBox="-170 -186 340 356" role="group" aria-label="禱告轉盤，十二項"><g id="rim"></g><path d="M-13 -184h26L0 -156z" fill="#b5442e" stroke="#fff6e0" stroke-width="3" stroke-linejoin="round"/></svg><button id="spin">轉一下</button></div>
+<div id="gc" hidden aria-live="polite"><h3 id="gh"></h3><p id="gx"></p><p id="gq"></p><button class="main" id="g5">用 5 分鐘做這一項</button></div>
+<div id="walk"><p>想都做，就照順序走一遍，從讚美開始，也在讚美結束。</p><div><button data-w="1">12 分鐘</button><button data-w="2">24 分鐘</button><button data-w="5">60 分鐘</button></div></div>
+<p id="gs" role="status"></p><p id="src">十二個方向參考《1 小時改變世界》。這不是規定，可以隨自己的需要調整。</p></div></section>
+
+<style>
 #us{background:#e6bd83}#us .wrap{display:grid;gap:22px;padding-block:24px}#back{font-size:20px}
 #mate{font-size:22px;line-height:1.4}#mate b{font-weight:400;color:#8f2f1d}
 #goal{display:grid;gap:8px}#goal .track{background:#b98d52}#goal .track i{background:var(--teal)}
@@ -98,19 +112,6 @@ select{min-height:48px;border:2px solid #c9a866;border-radius:14px;background:va
 <div id="mine" hidden><label for="mt" id="ml"></label><textarea id="mt" rows="4"></textarea><small id="mh"></small><div id="mb"><button class="main" id="ms">儲存</button><button id="mx">取消</button></div></div>
 <p id="cn" role="status"></p></div><div id="goal" hidden><p id="gt"></p><div class="track"><i id="gb"></i></div></div></div></section>
 
-<style>
-#guide{background:#a9b98a}#guide .wrap{display:grid;gap:18px;justify-items:center}#guide header{justify-self:stretch;display:grid;gap:4px}#guide header p{font-size:18px;line-height:1.45}
-#disc{position:relative;width:min(100%,360px)}#disc svg{display:block;width:100%;height:auto;overflow:visible}
-#rim .w{cursor:pointer}#rim path{stroke:#fff6e0;stroke-width:3}#rim text{font-size:21px;text-anchor:middle;pointer-events:none}#rim .n{font-size:13px}#rim .done path{opacity:.38}#rim #hot{fill:none;stroke:#33200f;stroke-width:6;stroke-linejoin:round;pointer-events:none}
-#spin{position:absolute;inset:52.25% auto auto 50%;transform:translate(-50%,-50%);width:29%;aspect-ratio:1;border-radius:50%;padding:0;font-size:20px;background:var(--cream);box-shadow:0 0 0 5px var(--ink)}#spin:active{transform:translate(-50%,-50%) scale(.95);box-shadow:0 0 0 5px var(--ink)}#spin:disabled{cursor:default}
-#gc{width:100%;background:var(--cream);border-radius:20px;padding:18px;display:grid;gap:10px;justify-items:start}#gc h3{margin:0;font-weight:400;font-size:28px}#gx{font-size:20px;line-height:1.45}#gq{font-size:18px;line-height:1.5;border-left:0;color:#6b2a1a}
-#walk{width:100%;display:grid;gap:10px}#walk>div{display:flex;flex-wrap:wrap;gap:10px}#gs,#src{font-size:16px;line-height:1.45}#gs{justify-self:start}#src{justify-self:start}
-</style>
-<section id="guide"><div class="wrap"><header><h2>不知道怎麼禱告？轉一下</h2><p>抽一項來禱告，也可以直接按輪盤上想做的那一項。</p></header>
-<div id="disc"><svg viewBox="-170 -186 340 356" role="group" aria-label="禱告轉盤，十二項"><g id="rim"></g><path d="M-13 -184h26L0 -156z" fill="#b5442e" stroke="#fff6e0" stroke-width="3" stroke-linejoin="round"/></svg><button id="spin">轉一下</button></div>
-<div id="gc" hidden aria-live="polite"><h3 id="gh"></h3><p id="gx"></p><p id="gq"></p><button class="main" id="g5">用 5 分鐘做這一項</button></div>
-<div id="walk"><p>想都做，就照順序走一遍，從讚美開始，也在讚美結束。</p><div><button data-w="1">12 分鐘</button><button data-w="2">24 分鐘</button><button data-w="5">60 分鐘</button></div></div>
-<p id="gs" role="status"></p><p id="src">十二個方向參考《1 小時改變世界》。這不是規定，可以隨自己的需要調整。</p></div></section>
 
 <style>
 #world{background:var(--night);color:#fff}#world .wrap{display:grid;gap:14px}#world header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}#wn{font-size:17px;color:#ffd98a;white-space:nowrap}
@@ -187,8 +188,8 @@ select{min-height:48px;border:2px solid #c9a866;border-radius:14px;background:va
 </style>
 <style>
 #nav{position:fixed;z-index:19;inset:auto 0 0;display:flex;justify-content:space-around;gap:2px;padding:5px 6px calc(5px + env(safe-area-inset-bottom));background:var(--cream);border-top:2px solid #e0c891}
-#nav a{flex:1 1 0;min-width:0;display:grid;justify-items:center;gap:1px;padding:5px 0 4px;border-radius:12px;color:#6b4d2a;text-decoration:none;font-size:13px;line-height:1.25}#nav a[hidden]{display:none}
-#nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}#nav a[aria-current]{background:var(--night);color:#fff}#nav a:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+#nav a{flex:1 1 0;min-width:0;display:grid;justify-items:center;gap:1px;padding:5px 0 4px;border-radius:12px;color:#6b4d2a;text-decoration:none;font-size:14px;line-height:1.25}#nav a[hidden]{display:none}
+#nav svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}#nav a[aria-current]{background:var(--night);color:#fff}#nav a:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
 body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 @media(hover:hover){#nav a:not([aria-current]):hover{background:#f3dfb4}}
 @media(max-width:719px){body:has(input:focus,textarea:focus) #nav{display:none}#orb.q #orbT,body[data-at=bag] #orbT{display:none}}
@@ -196,7 +197,7 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 @media(min-width:720px) and (max-height:620px){#nav{gap:2px;padding-block:6px}#nav a{padding:5px 0}#nav .end{margin-top:10px}#nav .end::before{transform:translateY(-11px)}}
 @media print{#nav{display:none}}
 </style>
-<nav id="nav" aria-label="頁面區塊"><a href="#song" data-s="song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span>詩歌</span></a><a href="#scene" data-s="scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 3.5 6 4.5 9C10.500 15 7 16 7 21M17 3c0 5-3.500 6-4.500 9 1 3 4.500 4 4.500 9"/></svg><span>禱告</span></a><a href="#us" data-s="us"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9.300A4.200 4.200 0 0 1 12 7.500 4.200 4.200 0 0 1 20 9.300C20 15 12 20 12 20Z"/></svg><span>代禱</span></a><a href="#guide" data-s="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.500"/><path d="M12 3v6.500M12 14.500V21M3 12h6.500M14.500 12H21"/></svg><span>轉盤</span></a><a href="#world" data-s="world"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.500 6 3.500 9s-.5 6-3.500 9c-3-3-3.500-6-3.500-9S9 6 12 3Z"/></svg><span>世界</span></a><a href="#read" data-s="read"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3 4.500V18c4 0 7 .5 9 2 2-1.500 5-2 9-2V4.500c-4 0-7 .5-9 2ZM12 6.500V20"/></svg><span>讀經</span></a><a href="#bag" data-s="bag" class=end><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18l-2 9.500H5ZM7 10l4-6M17 10l-4-6M9 13.500v3M12 13.500v3M15 13.500v3"/></svg><span>打卡</span></a></nav>
+<nav id="nav" aria-label="頁面區塊"><a href="#song" data-s="song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span>詩歌</span></a><a href="#scene" data-s="scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 3.5 6 4.5 9C10.500 15 7 16 7 21M17 3c0 5-3.500 6-4.500 9 1 3 4.500 4 4.500 9"/></svg><span>禱告</span></a><a href="#us" data-s="us"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9.300A4.200 4.200 0 0 1 12 7.500 4.200 4.200 0 0 1 20 9.300C20 15 12 20 12 20Z"/></svg><span>代禱</span></a><a href="#read" data-s="read"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3 4.500V18c4 0 7 .5 9 2 2-1.500 5-2 9-2V4.500c-4 0-7 .5-9 2ZM12 6.500V20"/></svg><span>讀經</span></a><a href="#bag" data-s="bag" class=end><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18l-2 9.500H5ZM7 10l4-6M17 10l-4-6M9 13.500v3M12 13.500v3M15 13.500v3"/></svg><span>打卡</span></a></nav>
 <div id="orb" hidden><button id="orbB"><svg class="ring" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="34" fill="none" stroke="#33696e" stroke-width="5"/><circle id="orbR" cx="38" cy="38" r="34" pathLength="60" fill="none" stroke="#ffc46b" stroke-width="5" stroke-dasharray="0 60"/></svg><svg class="hg" viewBox="0 0 60 84" aria-hidden="true"><defs><clipPath id="g3"><path d="M10 9H50C50 27 34 33 32 42H28C26 33 10 27 10 9Z"/></clipPath><clipPath id="g4"><path d="M28 42H32C34 51 50 57 50 75H10C10 57 26 51 28 42Z"/></clipPath></defs><path fill="#ffffff26" d="M10 9H50C50 27 34 33 32 42 34 51 50 57 50 75H10C10 57 26 51 28 42 26 33 10 27 10 9Z"/><g fill="#ffc46b"><g clip-path="url(#g3)"><path class="up" d="M0 0h60v42H0z"/></g><g clip-path="url(#g4)"><path class="dn" d="M0 6Q30 -6 60 6V48H0z"/></g><path class="th" d="M29 40h2v35h-2z"/></g><path fill="none" stroke="#f3dfb4" stroke-width="2.5" d="M10 9H50C50 27 34 33 32 42 34 51 50 57 50 75H10C10 57 26 51 28 42 26 33 10 27 10 9Z"/><path fill="#c48b4c" d="M5 3h50v7H5zM5 74h50v7H5z"/></svg><svg id="orbI" viewBox="0 0 30 30" aria-hidden="true"><path id="orbP" fill="#fff" d=""/></svg></button><div id="orbT"><b id="orbC"></b><span id="orbM"></span><small id="orbS"></small></div></div>
 
 <script>
@@ -514,7 +515,7 @@ function orb(acc,min,sec){
 function navSetup(){
  const A=[...document.querySelectorAll('#nav a')],on=id=>A.forEach(a=>a.dataset.s===id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')),sync=()=>A.forEach(a=>{a.hidden=$(a.dataset.s).hidden});
  $('nav').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();$(a.dataset.s).scrollIntoView({behavior:still()?'auto':'smooth',block:'start'})};
- const mark=()=>{const y=120,end=innerHeight+scrollY>=document.documentElement.scrollHeight-4;let id='';for(const a of A)if(!a.hidden&&$(a.dataset.s).getBoundingClientRect().top<=y)id=a.dataset.s;if(scrollY<8&&!$('song').hidden)id='song';id=end?'bag':id||'scene';document.body.dataset.at=id;on(id)};
+ const mark=()=>{const y=120,end=innerHeight+scrollY>=document.documentElement.scrollHeight-4;let id='';for(const a of A)if(!a.hidden&&$(a.dataset.s).getBoundingClientRect().top<=y)id=a.dataset.s; /* 轉盤算在禱告、世界算在代禱 */if(scrollY<8&&!$('song').hidden)id='song';id=end?'bag':id||'scene';document.body.dataset.at=id;on(id)};
  let w=0;addEventListener('scroll',()=>{if(!w)w=requestAnimationFrame(()=>{w=0;mark()})},{passive:true});addEventListener('resize',mark);
  const o=new MutationObserver(()=>{sync();mark()});for(const a of A)o.observe($(a.dataset.s),{attributes:true,attributeFilter:['hidden']});sync();mark()}
 function orbSetup(){
