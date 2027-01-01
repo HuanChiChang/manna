@@ -334,6 +334,9 @@ html:has(#prog:not([hidden])){scroll-padding-top:74px}body:has(#prog:not([hidden
 .ln b,.ln span{position:relative;z-index:1;font-weight:700;white-space:nowrap}.ln span{font-variant-numeric:tabular-nums}.ln.full{box-shadow:inset 0 0 0 1.5px #f3c069,0 0 12px #f3c06966}.ln.full span{color:#ffe2a6}
 @media(min-width:720px){#pr,#prog #pr{height:30px;gap:8px}.ln{font-size:15px;padding:0 12px;border-radius:8px}#pr .ln i{border-radius:6px}}
 </style>
+<style>
+#scene:not(.asking){height:auto!important;min-height:min(540px,calc(92vh - 62px))}#scene:not(.asking) #top{padding-bottom:64px}@media(min-width:720px) and (max-width:999px){#scene:not(.asking),#scene:not(.asking) #cover{--ch:clamp(150px,calc(100vh - 470px),400px)}}@media(min-width:1000px){#scene:not(.asking){min-height:clamp(540px,calc(92vh - 62px),780px)}}
+</style>
 <aside id="drawer" aria-label="禱告幫手"><button id="shut" aria-label="關閉">✕</button>
 <div class="pane" data-p="music" inert><section id="music"><div class="wrap"><h2>詩歌</h2><div id="player" hidden></div><input id="sq" class="sb" type="search" autocomplete="off" enterkeyhint="search" aria-label="搜尋詩歌" placeholder="搜尋歌名或教會"><div id="sk" role="group" aria-label="詩歌類別"><button data-k="敬拜" aria-pressed="true">敬拜</button><button data-k="讚美" aria-pressed="false">讚美</button></div><p id="sn" role="status"></p><div id="songs2" class="songs"></div></div></section></div>
 <div class="pane" data-p="guide" inert><section id="guide"><div class="wrap"><header><h2>禱告轉盤</h2><p>不知道怎麼禱告？轉一下，或直接點一個主題。</p></header>
