@@ -131,7 +131,7 @@ select{min-height:48px;border:2px solid #454545;border-radius:14px;background:va
 <textarea id="word" rows="4" maxlength="900" aria-labelledby="hh" placeholder="例如：下週二要面試，請為我禱告…"></textarea>
 <div id="hb"><button id="hm" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2" width="7" height="12" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg><span id="hml">用說的</span></button><small>任何打開網頁的人都看得到，請不要寫隱私。</small></div><p id="hn" role="status"></p></div></section>
 <section id="bag"><div class="wrap"><div id="week" aria-label="這週在這支手機收過的日子"></div></div></section>
-<div id="prog" hidden><div id="pw"><p><span id="sum"></span><span id="ps"></span></p><div id="pr" role="progressbar" aria-label="今天收的嗎哪" aria-valuemin="0" aria-valuemax="60"><i id="p1"></i><i id="p2"></i><em id="p3"></em></div></div><button class="main" id="done">送出</button></div>
+<div id="prog" hidden><div id="pw"><p><span id="sum"></span><span id="ps"></span></p><div id="pr" role="progressbar" aria-label="今天收的嗎哪" aria-valuemin="0" aria-valuemax="60"><div class="ln"><i id="p1"></i><b>禱告</b><span id="n1"></span></div><div class="ln"><i id="p2"></i><b>讀經</b><span id="n2"></span></div></div></div><button class="main" id="done">送出</button></div>
 <dialog id="dlg" aria-labelledby="dh"><button id="dx" aria-label="關閉">✕</button><div id="card"><h2 id="dh">確認今天的紀錄</h2><dl id="list"></dl>
 <div class="fix"><span>禱告時間</span><button id="less" aria-label="禱告減 1 分鐘">−</button><span id="pm"></span><button id="more" aria-label="禱告加 1 分鐘">＋</button></div>
 <button class="main" id="send">確認送出</button><button id="copy" hidden>複製，貼到 LINE 群組</button><p id="note" role="status"></p></div>
@@ -325,6 +325,14 @@ html:has(#prog:not([hidden])){scroll-padding-top:74px}body:has(#prog:not([hidden
 #prof .wrap{display:grid;gap:22px;align-content:start}#prof header{display:flex;align-items:center;gap:14px;padding-right:54px}#prof header h2{padding:0}#prof p{margin:0;color:var(--mu);font-size:16px}#pa{flex:none;width:58px;height:58px;border-radius:50%;background:#2f7bd0;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:25px}#prof h3{margin:0 0 10px;font-size:20px;font-weight:800}#prof #ph2{margin-top:10px}#pt2{color:var(--gold)!important}#pt2:empty{display:none}
 #pf{display:grid;gap:8px}#pf button{background:#242424;min-height:54px;text-align:left;padding-inline:18px;font-size:18px}#pf button[aria-pressed=true]{background:#33291f;box-shadow:inset 0 0 0 2px var(--gold);color:#fff}#pf button:disabled:not([aria-pressed=true]){opacity:.45}#pout{justify-self:start;background:#2e2e2e;min-height:48px;padding-inline:22px}
 #padm{display:grid;gap:8px;border-top:1px solid #333;padding-top:22px}#padm h3{margin:0}#padm h3:not(:first-child){margin-top:16px}.ar{display:flex;align-items:center;gap:8px;background:#242424;border-radius:12px;padding:9px 12px}.ar p{flex:1;min-width:0;display:grid}.ar b{color:#f4f1eb;font-size:17px}.ar small{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ar button,.ar select{min-height:44px;font-size:16px;padding:4px 12px}.ar button:not(.main){background:#383838}.ar select{background:#161616;color:#f4f1eb;border:1px solid #444;border-radius:10px;font-family:inherit}.ar i{width:0}
+</style>
+<style>
+#pr,#prog #pr{display:grid;grid-template-columns:1fr 1fr;gap:5px;height:24px;background:none;border-radius:0;cursor:default}
+.ln{position:relative;overflow:hidden;min-width:0;border-radius:6px;background:#0c0c0c;box-shadow:inset 0 0 0 1.5px #4a4a4a;display:flex;align-items:center;justify-content:space-between;padding:0 8px;font-size:13px;line-height:1;color:#fff;text-shadow:0 1px 2px #000c,0 0 3px #0009;user-select:none}
+#pr .ln i{position:absolute;inset:2px auto 2px 2px;height:auto;max-width:calc(100% - 4px);border-radius:4px;background:linear-gradient(#ffffff4d,#fff0 45%,#0003),#d9541f}#pr .ln #p2{background:linear-gradient(#ffffff4d,#fff0 45%,#0003),#238a7c}
+.ln::after{content:"";position:absolute;inset:2px;background:repeating-linear-gradient(90deg,#0000 0 calc(100%/6 - 2px),#0c0c0cb8 calc(100%/6 - 2px) calc(100%/6))}
+.ln b,.ln span{position:relative;z-index:1;font-weight:700;white-space:nowrap}.ln span{font-variant-numeric:tabular-nums}.ln.full{box-shadow:inset 0 0 0 1.5px #f3c069,0 0 12px #f3c06966}.ln.full span{color:#ffe2a6}
+@media(min-width:720px){#pr,#prog #pr{height:30px;gap:8px}.ln{font-size:15px;padding:0 12px;border-radius:8px}#pr .ln i{border-radius:6px}}
 </style>
 <aside id="drawer" aria-label="禱告幫手"><button id="shut" aria-label="關閉">✕</button>
 <div class="pane" data-p="music" inert><section id="music"><div class="wrap"><h2>詩歌</h2><div id="player" hidden></div><input id="sq" class="sb" type="search" autocomplete="off" enterkeyhint="search" aria-label="搜尋詩歌" placeholder="搜尋歌名或教會"><div id="sk" role="group" aria-label="詩歌類別"><button data-k="敬拜" aria-pressed="true">敬拜</button><button data-k="讚美" aria-pressed="false">讚美</button></div><p id="sn" role="status"></p><div id="songs2" class="songs"></div></div></section></div>
@@ -681,11 +689,11 @@ async function sing(){try{
 }catch{}}
 async function pull(){try{const r=await fetch(API+'?stats=1',{credentials:'omit'}),d=await r.json();if(Number.isFinite(d.days)){club=d;us()}}catch{}}
 // 置頂進度條：橘色是禱告、金色是讀經，滿格 60 嗎哪
-let pgOld=-1;
+let pgOld=-1,pgAB=[0,0];
 function prog(){
  const p=S.pray+Math.floor((S.sec+(S.on||S.left<S.len*60?spent():0))/60);$('prog').hidden=!S.who;const a=Math.min(30,p),b=Math.min(30,words()/100),n=Math.floor(a+b+.5);
- $('sum').textContent=n;$('ps').textContent=`／60 嗎哪`;$('p1').style.width=a/.6+'%';$('p2').style.width=b/.6+'%';$('p3').style.left=(a+b)/.6+'%';$('pr').setAttribute('aria-valuenow',n);$('pr').setAttribute('aria-valuetext',`${n} 嗎哪，禱告 ${a}，讀經 ${Math.round(b)}`);
- if(pgOld>=0&&n>pgOld&&!still())$('p3').animate([{scale:1},{scale:1.9,boxShadow:'0 0 22px #ffd98a'},{scale:1}],{duration:700,easing:'ease-out'});pgOld=n}
+ $('sum').textContent=n;$('ps').textContent=`／60 嗎哪`;for(const[i,v]of[[1,a],[2,b]]){$('p'+i).style.width=v/.3+'%';$('n'+i).textContent=v>=30?'滿了':Math.round(v)+'／30';$('p'+i).parentNode.classList.toggle('full',v>=30)}$('pr').setAttribute('aria-valuenow',n);$('pr').setAttribute('aria-valuetext',`${n} 嗎哪，禱告 ${a}，讀經 ${Math.round(b)}`);
+ if(pgOld>=0&&n>pgOld&&!still())for(const[i,v]of[[1,a],[2,b]])if(v>pgAB[i-1])$('p'+i).animate([{filter:'brightness(1)'},{filter:'brightness(1.9)'},{filter:'brightness(1)'}],{duration:800,easing:'ease-out'});pgOld=n;pgAB=[a,b]}
 function us(){
  $('me').hidden=!S.who;$('av').textContent=S.who?S.who[0]:'';$('mn').textContent=S.who||'';$('ms2').textContent=S.sent?'今天打卡完成':`今天 ${total()} 嗎哪`;
  page();
