@@ -663,10 +663,10 @@ function seek(raw){
  if(r.reads)return look(r.reads);
  if(!book&&(r.err.startsWith('沒有聽到')||!/[\d一二三四五六七八九十]/.test(t)))return hunt(t);
  lookN++;$('be').textContent=r.err;$('bo').hidden=true}
-let INDEX=null;
+let INDEX=null,WHOLE=null;const whole=()=>WHOLE??=fetch('bible/all.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>WHOLE=null);
 async function hunt(t){
- const n=++lookN,q=fold(t).split(' ').filter(Boolean);$('bo').hidden=true;if(!q.length){$('be').textContent='請打想找的字。';return}$('be').textContent='正在找…';
- if(!INDEX){const all=await Promise.all(books.map(loadB));if(all.some(x=>!x)){if(n===lookN)$('be').textContent='經文現在載入不了，請再試一次。';return}INDEX=[];all.forEach((d,b)=>d.forEach((C,c)=>C.forEach((x,v)=>{if(x&&x!=='a')INDEX.push([b,c+1,v+1,x,fold(x).replace(/ /g,'')])})))}
+ const n=++lookN,q=fold(t).split(' ').filter(Boolean);$('bo').hidden=true;if(!q.length){$('be').textContent='請打想找的字。';return}$('be').textContent=INDEX?'正在找…':'正在找，第一次要等幾秒…';
+ if(!INDEX){const all=await whole();if(!all){if(n===lookN)$('be').textContent='經文現在載入不了，請再試一次。';return}INDEX=[];all.forEach((d,b)=>d.forEach((C,c)=>C.forEach((x,v)=>{if(x&&x!=='a')INDEX.push([b,c+1,v+1,x,fold(x).replace(/ /g,'')])})))}
  if(n!==lookN)return;
  const hit=INDEX.filter(x=>q.every(w=>x[4].includes(w)));let shown=0;const box=$('bl');box.replaceChildren();
  const mark=(x,p)=>{const low=[...x].map(c=>FOLD.get(c)||c).join(''),on=new Uint8Array(x.length);if(low.length===x.length)for(const w of q)for(let i=low.indexOf(w);i>=0;i=low.indexOf(w,i+1))on.fill(1,i,i+w.length);for(let i=0;i<x.length;){let j=i;while(j<x.length&&on[j]===on[i])j++;if(on[i]){const m=document.createElement('mark');m.textContent=x.slice(i,j);p.append(m)}else p.append(x.slice(i,j));i=j}};
@@ -676,7 +676,7 @@ async function hunt(t){
 const chapter=(book,c)=>look([{book,a:c,b:c,v:1,w:last(book,c)}]);
 function bibleSetup(){
  $('bz').append(zoomBar());
- $('bf').onsubmit=e=>{e.preventDefault();seek($('bq').value)};$('bk').onclick=()=>{$('bk').hidden=true;$('bo').hidden=true;$('bl').hidden=false;$('be').textContent=$('bl').dataset.n};
+ $('bq').onfocus=$('sfq').onfocus=()=>{whole()};$('bf').onsubmit=e=>{e.preventDefault();seek($('bq').value)};$('bk').onclick=()=>{$('bk').hidden=true;$('bo').hidden=true;$('bl').hidden=false;$('be').textContent=$('bl').dataset.n};
  $('sf').onsubmit=e=>{e.preventDefault();const t=$('sfq').value;if(!t.trim())return;$('sfq').blur();$('bq').value=t;if(pane!=='bible')drawer('bible');seek(t)};
  $('bp').onclick=()=>chapter(found[0].book,found[0].a-1);$('bx').onclick=()=>chapter(found[0].book,found[0].b+1);
  $('bu').onclick=()=>{S.reads=found.map(x=>({...x}));touch();chaps();all();$('bu').textContent='已放進今天的讀經';$('bu').disabled=true}}
