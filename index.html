@@ -39,6 +39,11 @@ select{min-height:48px;border:2px solid #c9a866;border-radius:14px;background:va
 #lens button{background:#0f3a40b8;color:#fff;box-shadow:none;border:2px solid #ffffff55;min-width:70px;padding-inline:10px}
 #lens button[aria-pressed=true]{background:#fff;color:var(--night)}
 #end{color:var(--ink)}#ctl .main{min-width:150px;font-size:20px}
+#ask{max-width:500px;margin:8px auto 0;background:#0f3a40f2;border-radius:24px;padding:14px 14px 20px}#ask h2{font-size:34px}#ask>p{font-size:17px;margin:4px 0 6px}
+#names{display:grid;gap:8px;max-width:460px;margin:auto}#names>div{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#names span{grid-column:1/-1;line-height:1.3;font-size:17px;text-align:left}
+#names button{padding:6px 4px;font-size:20px;color:var(--ink);box-shadow:0 4px 0 #0006}
+.asking .flame,.asking #fire ellipse{opacity:.25}
+@media(min-width:900px){#fire{transform:translate(135px,34px)}}
 #got{position:absolute;inset:auto 0 0;text-align:center;padding:0 18px 16px;color:var(--ink);font-size:18px}
 </style>
 <section id="scene" aria-label="禱告計時">
@@ -51,14 +56,15 @@ select{min-height:48px;border:2px solid #c9a866;border-radius:14px;background:va
 <path fill="#3b6f6c" d="M0 440L90 380 150 410 260 330 330 385 400 360 500 420 590 370 690 410 800 350V640H0z"/>
 <path fill="#2f5c5b" d="M260 330L330 385 300 410 285 372zM590 370L690 410 640 430 612 398z"/>
 <path fill="#c98d5b" d="M0 470Q180 410 390 462T800 440V640H0z"/>
-<g transform="translate(505 474) scale(.72 .42) translate(-601 -472)"><path class="flame" fill="url(#fi)" d="M556 470Q540 330 572 240 590 170 606 100 624 190 634 250 660 350 646 470z"/><path class="flame b" fill="#ffe3a3" d="M580 470Q574 380 594 300 602 260 606 230 616 300 622 340 632 410 622 470z"/><ellipse cx="601" cy="472" rx="74" ry="12" fill="#ffce86" opacity=".7"/></g>
+<g id="fire"><g transform="translate(505 474) scale(.72 .42) translate(-601 -472)"><path class="flame" fill="url(#fi)" d="M556 470Q540 330 572 240 590 170 606 100 624 190 634 250 660 350 646 470z"/><path class="flame b" fill="#ffe3a3" d="M580 470Q574 380 594 300 602 260 606 230 616 300 622 340 632 410 622 470z"/><ellipse cx="601" cy="472" rx="74" ry="12" fill="#ffce86" opacity=".7"/></g></g>
 <g><path fill="#7c3a28" d="M78 500L150 408 222 500z"/><path fill="#a8523a" d="M78 500L150 408 160 500z"/><path fill="#3a1c14" d="M136 500L150 450 164 500z"/>
 <path fill="#5f6b45" d="M216 508L270 440 324 508z"/><path fill="#7f8d5b" d="M216 508L270 440 277 508z"/><path fill="#2e331f" d="M260 508L270 474 281 508z"/>
 <path fill="#7c3a28" d="M696 496L744 436 792 496z"/><path fill="#a8523a" d="M696 496L744 436 750 496z"/></g>
 <path fill="#e6bd83" d="M0 520Q220 472 440 512Q640 548 800 500V640H0z"/><path fill="#f3dfb4" d="M0 566Q260 528 520 560Q680 580 800 552V640H0z"/>
 <g id="manna"></g></svg>
 <div id="top">
-<div id="bar"><h1>今天的嗎哪</h1><select id="who" aria-label="你是誰"></select></div>
+<div id="bar"><h1>今天的嗎哪</h1><select id="who" aria-label="你的名字，可以在這裡更換"></select></div>
+<div id="ask" hidden><h2>你是誰？</h2><p>先按你的名字，這支手機會記住。</p><div id="names"></div></div>
 <div id="clock" role="timer">05:00</div><p id="say"></p>
 <div id="lens" role="group" aria-label="禱告多久"></div>
 <div id="ctl"><button class="main" id="run">開始禱告</button><button id="end" hidden>先到這裡</button></div>
@@ -171,7 +177,7 @@ function fill(){const p=plan();if(p)S.reads=p.map(([b,c])=>({book:b,a:c,b:c,v:1,
 let club=null;
 async function pull(){try{const r=await fetch(API+'?stats=1',{credentials:'omit'}),d=await r.json();if(Number.isFinite(d.days)){club=d;us()}}catch{}}
 function us(){
- const m=mate();$('mate').replaceChildren();if(m){const b=document.createElement('b');b.textContent=m;$('mate').append('今天也為 ',b,' 禱告')}else $('mate').textContent='選好名字，看看今天為誰禱告。';
+ const m=mate();$('mate').replaceChildren();if(m){const b=document.createElement('b');b.textContent=m;$('mate').append('今天也為 ',b,' 禱告')}else $('mate').textContent='選好名字，就會看到今天為誰禱告。';
  const prev=S.days.filter(x=>x<S.day).sort().at(-1);$('back').hidden=!(prev&&dayNo(S.day)-dayNo(prev)>=4&&!S.days.includes(S.day));
  const w=Math.floor(dayNo(S.day)/7),g=GOALS[w];$('goal').hidden=!club||!g;
  if(club&&g){const ok=club.days>=g[0];$('gt').textContent=ok?`這週大家合計打卡 ${club.days} 天，${g[1]}了！`:`這週大家合計打卡 ${club.days} 天，滿 ${g[0]} 天就${g[1]}`;$('gb').style.width=Math.min(100,club.days/g[0]*100)+'%'}
@@ -181,13 +187,14 @@ function us(){
 }
 function bell(){try{for(const[f,t]of[[523,0],[659,.35],[784,.7]]){const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.frequency.value=f;g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.25,n+.03);g.gain.exponentialRampToValueAtTime(.0001,n+2.2);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+2.3)}}catch{}}
 function draw(){
+ const no=!S.who;$('ask').hidden=!no;$('scene').classList.toggle('asking',no);for(const i of['who','clock','say','ctl','got'])$(i).hidden=no;
  const l=left(),c=Math.ceil(l-1e-6),p=1-l/(S.len*60),started=S.on||l<S.len*60,min=S.pray+(started?gone():0);
  $('clock').textContent=pad(c/60|0)+':'+pad(c%60);
  $('scene').style.setProperty('--p',started?p.toFixed(3):S.banked?1:0);
  const q=SAY[Math.min(3,p*4|0)];
  $('say').textContent=started?q[0]+'：'+q[1]:S.banked?'天亮了！剛剛禱告了 '+S.banked+' 分鐘。要再來一輪嗎？':S.len<=5?'從 5 分鐘開始就很好，天會慢慢亮起來。':'找個安靜的地方，天會慢慢亮起來。';
  $('run').textContent=S.on?'暫停':started?'繼續':S.banked?'再來一輪':'開始禱告';
- $('end').hidden=!started;$('lens').hidden=started;
+ $('end').hidden=!started;$('lens').hidden=started||no;
  document.querySelectorAll('#manna .m').forEach((e,i)=>e.classList.toggle('on',i<min));
  $('got').textContent=min?'地上有 '+Math.min(30,min)+' 個嗎哪'+(min>=30?'，今天禱告的份收滿了':''):'每禱告 1 分鐘，地上就多 1 個嗎哪';
 }
@@ -222,11 +229,13 @@ function boot(d){
  if(d?.day)Object.assign(S,d);
  if(S.book)S.reads=[{book:S.book,a:S.a,b:S.b}];delete S.book;delete S.a;delete S.b;
  S.reads=S.reads.map(x=>x.book?{...x,v:x.v||1,w:x.w||last(x.book,x.b)}:blank());
- opt($('who'),[['','你是誰？'],...Object.entries(TEAM).flatMap(([,p])=>p.map(n=>[n,n]))],S.who);
+ opt($('who'),[['','換人'],...Object.entries(TEAM).flatMap(([,p])=>p.map(n=>[n,n]))],S.who);
  chaps();
+ $('names').innerHTML=Object.entries(TEAM).map(([t,p])=>`<div><span>${t==='無黨籍'?'還沒選家族':t}</span>${p.map(n=>`<button data-who="${n}">${n}</button>`).join('')}</div>`).join('');
+ $('names').onclick=e=>{const n=e.target.dataset.who;if(!n)return;S.who=$('who').value=n;S.sent=false;tell('');all();$('run').focus({preventScroll:true})};
  $('ways').innerHTML=Object.entries(ROUTE).map(([k,r])=>`<button data-r="${k}">${r.t}</button>`).join('');
  $('ways').onclick=e=>{const k=e.target.dataset.r;if(!k)return;S.route=k;touch();if(k==='free')S.reads=[blank()];else fill();chaps();all()};
- $('easy').onclick=()=>{S.reads=[{book:'詩篇',a:23,b:23,v:1,w:6}];S.len=5;S.left=300;touch();chaps();all();$('scene').scrollIntoView({behavior:'smooth'});if(!S.on)$('run').click()};
+ $('easy').onclick=()=>{S.reads=[{book:'詩篇',a:23,b:23,v:1,w:6}];S.len=5;S.left=300;touch();chaps();all();$('scene').scrollIntoView({behavior:'smooth'});if(S.who&&!S.on)$('run').click()};
  $('lens').innerHTML=[5,10,15,30].map(n=>`<button id="len${n}" data-n="${n}">${n} 分</button>`).join('');
  $('lens').onclick=e=>{const n=+e.target.dataset.n;if(n){S.len=n;S.left=n*60;S.banked=0;all()}};
  $('run').onclick=()=>{try{ac??=new(window.AudioContext||webkitAudioContext)();ac.resume()}catch{}
@@ -241,7 +250,7 @@ function boot(d){
  $('word').value=S.word||'';$('word').oninput=e=>{S.word=e.target.value;S.sent=false;rest();save()};
  $('send').onclick=()=>{
   if(busy)return;
-  if(!S.who)return tell('請先在最上面選你的名字。',1);
+  if(!S.who){tell('請先選你的名字。',1);$('scene').scrollIntoView({behavior:'smooth'});return}
   if(!/^\d{4}$/.test(pin())){tell('請先填上面的通關碼，4 個數字。',1);$('code').focus();return}
   busy=true;tell('');rest();
   const state=()=>JSON.stringify([S.who,S.day,S.pray,text(),S.word]),sent=state(),day=S.day,end=(ok,m)=>{busy=false;S.sent=ok&&sent===state();if(ok){const p=plan();if(p&&!S.days.includes(day)&&p.every(([b,c])=>S.reads.some(x=>x.book===b&&x.a<=c&&x.b>=c))){S.step={...S.step,[S.route]:((S.step||{})[S.route]||0)+1}}S.days=[...new Set([...S.days,day])].slice(-40)}rest();us();save();tell(m,!ok);if(ok)$('gift').scrollIntoView({block:'center',behavior:'smooth'})};
