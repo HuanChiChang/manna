@@ -81,6 +81,13 @@ select{min-height:48px;border:2px solid #c9a866;border-radius:14px;background:va
 <p id="mate"></p><div id="goal" hidden><p id="gt"></p><div class="track"><i id="gb"></i></div></div></div></section>
 
 <style>
+#world{background:var(--night);color:#fff}#world .wrap{display:grid;gap:14px}#world header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}#wn{font-size:17px;color:#ffd98a;white-space:nowrap}
+#wc{display:grid;gap:10px}#wc h3{margin:0;font-weight:400;font-size:25px;line-height:1.35}#wc .place{color:#ffd98a;font-size:19px}#wc .pray{border-top:2px dashed #3f7a80;padding-top:12px;font-size:20px;line-height:1.5}#wc a{color:#cfe6e8;font-size:15px;justify-self:start;padding:6px 0}
+#wb{display:flex;gap:10px}#wb button{color:var(--ink);box-shadow:0 4px 0 #06191c}#wb .main{color:#fff;flex:1;box-shadow:0 4px 0 #06191c}
+</style>
+<section id="world" hidden><div class="wrap"><header><h2>為世界禱告</h2><span id="wn"></span></header><div id="wc" aria-live="polite"></div><div id="wb"><button id="wp">上一則</button><button class="main" id="wx">禱告了，下一則</button></div></div></section>
+
+<style>
 #song{background:var(--teal);color:#fff}#song .wrap{display:grid;gap:16px}#songs{display:grid;gap:10px}
 #songs button{display:grid;grid-template-columns:34px 1fr;gap:4px 12px;align-items:center;text-align:left;color:var(--ink);padding:12px 16px;box-shadow:0 4px 0 #123f46;line-height:1.35}
 #songs svg{width:34px;grid-row:span 2}#songs small{font-size:15px;color:#6b4d2a}#songs button[aria-pressed=true]{background:#ffd98a}
@@ -246,7 +253,7 @@ function rollDie(){
  // 60 段都出現過才會重複
  let left=LUCK.map((_,i)=>i).filter(i=>!(S.seen||[]).includes(i));if(!left.length){const l=(S.seen||[]).at(-1);S.seen=[];left=LUCK.map((_,i)=>i).filter(i=>i!==l)}
  const i=left[Math.floor(Math.random()*left.length)];S.seen=[...(S.seen||[]),i];save();
- box.replaceChildren();$('rl').textContent='骰子滾動中…';box.classList.remove('open');void $('die').getBoundingClientRect();if(!calm){$('die').classList.add('spin');$('luck').classList.add('rolling')}
+ box.replaceChildren();$('rl').textContent='骰子滾動中…';box.classList.remove('open');void $('die').getBoundingClientRect();if(!calm){$('die').classList.add('spin');$('luck').classList.add('rolling')}else $('die').animate([{transform:'none'},{transform:'translateY(-5px) rotate(-14deg)'},{transform:'rotate(12deg)'},{transform:'translateY(-3px) rotate(-8deg)'},{transform:'none'}],{duration:700,easing:'ease-in-out'});
  let was=0,stop=false;const turn=w=>{if(stop)return;let n;do n=1+Math.floor(Math.random()*6);while(n===was);face(was=n);setTimeout(()=>turn(w*1.16),w)};turn(80);
  setTimeout(()=>{stop=true;face(1+i%6);$('die').classList.remove('spin');$('luck').classList.remove('rolling');try{navigator.vibrate?.(25)}catch{}rolling=false;$('rl').textContent='再擲一次';
   const[book,a,b,v,w,title,why]=LUCK[i],x={book,a,b,v,w},n=count(x),el=(k,t,c)=>{const e=document.createElement(k);e.textContent=t;if(c)e.className=c;return e},row=document.createElement('div'),old=S.reads.filter(r=>r.book);
@@ -275,6 +282,18 @@ function listen(){
   $('said').value='';$('heard').replaceChildren();$('mic').classList.add('on');$('mt').textContent='請說，我在聽';r.start()}
  catch{off();$('mic').hidden=true;hand('這個瀏覽器不能聽寫，請點上面的格子，用鍵盤的麥克風說或打字。')}
 }
+// 每日國際新聞在 news.json，每天清晨更新
+async function globe(){try{
+ const d=await(await fetch('news.json?d='+S.day+new Date().getHours())).json(),L=d.items||[],age=dayNo(S.day)-dayNo(d.date);if(!L.length||!(age<=2))return;
+ if((S.world||{}).d!==d.date)S.world={d:d.date,i:0};
+ const el=(k,t,c)=>{const e=document.createElement(k);e.textContent=t;if(c)e.className=c;return e},show=()=>{
+  const i=S.world.i,x=L[i],m=d.date.split('-');$('wp').hidden=i===0;
+  if(!x){$('wn').textContent='';$('wc').replaceChildren(el('h3','今天為世界禱告完了'),el('p','「使人和睦的人有福了！因為他們必稱為神的兒子。」馬太福音 5:9','pray'));$('wx').textContent='從頭再看一次';save();return}
+  $('wn').textContent=`${+m[1]} 月 ${+m[2]} 日，${i+1}／${L.length}`;$('wx').textContent='禱告了，下一則';
+  const a=[el('p',x.place,'place'),el('h3',x.title),el('p',x.text),el('p',x.pray,'pray')];if(/^https:\/\//.test(x.url)){const l=el('a','出處：'+x.source);l.href=x.url;l.target='_blank';l.rel='noopener';a.push(l)}
+  $('wc').replaceChildren(...a);save()};
+ $('wx').onclick=()=>{S.world.i=S.world.i>=L.length?0:S.world.i+1;show()};$('wp').onclick=()=>{S.world.i=Math.max(0,S.world.i-1);show()};show();$('world').hidden=false
+}catch{}}
 // 詩歌清單在 songs.json，最新的放最前面
 const embed=u=>{let m=/^https:\/\/(?:www\.youtube\.com\/watch\?(?:.*&)?v=|youtu\.be\/)([\w-]{11})/.exec(u);if(m)return['yt','https://www.youtube-nocookie.com/embed/'+m[1]+'?playsinline=1&rel=0'];m=/^https:\/\/open\.spotify\.com\/(?:intl-[\w-]+\/)?(track|album|playlist)\/(\w{22})/.exec(u);return m?['sp','https://open.spotify.com/embed/'+m[1]+'/'+m[2]]:null};
 async function sing(){try{
@@ -373,7 +392,7 @@ function boot(d){
  $('done').onclick=()=>{if(!total()){$('sum').textContent='還沒有';setTimeout(rest,1400);return}S.saved=true;all();$('card').scrollIntoView({block:'center',behavior:'smooth'})};
  $('copy').onclick=async()=>{const t=`🍞 ${S.who||'我'}今天收了 ${total()} 嗎哪\n`+(S.pray?`🙏 禱告 ${S.pray} 分鐘\n`:'')+(text()?`📖 ${text()}`:'');try{await navigator.clipboard.writeText(t.trim());$('note').textContent='複製好了，可以貼到群組。'}catch{$('note').textContent='這裡不能自動複製，請自己打字分享。'}};
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();if(S.on)awake()}});
- tick();all();pull();sing();setInterval(tick,500);
+ tick();all();pull();sing();globe();setInterval(tick,500);
 }
 boot();
 }
