@@ -268,13 +268,14 @@ body:not(.slim) #bar h1{visibility:hidden}
 #word{width:100%;min-height:128px;padding:14px 16px;font:inherit;font-size:18px;line-height:1.7;color:#f4f1eb;background:#1f1f1f;border:1px solid #454545!important;border-radius:14px!important;resize:vertical;field-sizing:content;max-height:420px}
 #hb{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}#hm{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;background:#383838}#hm[hidden]{display:none}#hm svg{width:22px;height:22px;fill:currentColor}#hm.on{background:#1c6b63!important}#hb small{color:var(--mu);font-size:15px}#hn:empty{display:none}#heart #hn{color:#ffb38a}#list dd{white-space:pre-wrap;overflow-wrap:anywhere}
 </style>
+<style>#walk{border-top:1px solid #323232;padding-top:18px;gap:8px}#walk h3{margin:0;font-size:20px;font-weight:800}#walk p{margin:0 0 4px;font-size:16px;color:var(--mu)}#walk>div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#walk button{display:grid;gap:1px;justify-items:center;padding:12px 4px;min-height:66px}#walk b{font-size:16px;font-weight:700;white-space:nowrap}#walk small{font-size:14px;font-weight:400;color:#c9c5bd}#g5{width:100%}</style>
 <aside id="drawer" aria-label="禱告幫手"><button id="shut" aria-label="關閉">✕</button>
 <div class="pane" data-p="music" inert><section id="music"><div class="wrap"><h2>詩歌</h2><div id="player" hidden></div><input id="sq" class="sb" type="search" autocomplete="off" enterkeyhint="search" aria-label="搜尋詩歌" placeholder="搜尋歌名或教會"><div id="sk" role="group" aria-label="詩歌類別"><button data-k="敬拜" aria-pressed="true">敬拜</button><button data-k="讚美" aria-pressed="false">讚美</button></div><p id="sn" role="status"></p><div id="songs2" class="songs"></div></div></section></div>
-<div class="pane" data-p="guide" inert><section id="guide"><div class="wrap"><header><h2>禱告轉盤</h2><p>抽一項，或直接按想做的。</p></header>
+<div class="pane" data-p="guide" inert><section id="guide"><div class="wrap"><header><h2>禱告轉盤</h2><p>不知道怎麼禱告？轉一下，或直接點一個主題。</p></header>
 <div id="disc"><svg viewBox="-170 -186 340 356" role="group" aria-label="禱告轉盤，十二項"><g id="rim"></g><path d="M-13 -184h26L0 -156z" fill="#b5442e" stroke="#121212" stroke-width="3" stroke-linejoin="round"/></svg><button id="spin">轉一下</button></div>
-<div id="gc" hidden aria-live="polite"><h3 id="gh"></h3><p id="gx"></p><p id="gq"></p><button class="main" id="g5">用 5 分鐘做這一項</button></div>
-<div id="walk"><p>或十二項走一遍：</p><div><button data-w="1">12 分鐘</button><button data-w="2">24 分鐘</button><button data-w="5">60 分鐘</button></div></div>
-<p id="gs" role="status"></p><p id="src">參考《1 小時改變世界》，可以自由調整。</p></div></section></div>
+<div id="gc" hidden aria-live="polite"><h3 id="gh"></h3><p id="gx"></p><p id="gq"></p><button class="main" id="g5">用 5 分鐘為這一項禱告</button></div>
+<div id="walk"><h3>12 項全部禱告一遍</h3><p>選每一項要禱告多久，時間到會自動換下一項。</p><div><button data-w="1"><b>每項 1 分鐘</b><small>共 12 分鐘</small></button><button data-w="2"><b>每項 2 分鐘</b><small>共 24 分鐘</small></button><button data-w="5"><b>每項 5 分鐘</b><small>共 60 分鐘</small></button></div></div>
+<p id="gs" role="status"></p><p id="src">這 12 項參考《1 小時改變世界》。</p></div></section></div>
 <div class="pane" data-p="bible" inert><section id="bible"><div class="wrap"><h2>查聖經</h2>
 <form id="bf"><label for="bq">打章節，例如創世記 1:1-5；或打幾個字，例如平安</label><div><input id="bq" autocomplete="off" enterkeyhint="search"><button class="main">查</button></div></form>
 <p id="be" role="status"></p><button id="bk" hidden>回到搜尋結果</button><div id="bl" hidden></div><div id="bo" hidden><div id="bz"></div><div id="bt"></div><small>和合本</small><div id="bn"><button id="bp">上一章</button><button id="bx">下一章</button><button id="bu" class="main">今天讀這段</button></div></div></div></section></div>
@@ -544,7 +545,7 @@ function disc(){
  $('rim').innerHTML=WAY.map(([t],i)=>{const a=i*30,x=t.length>2?`<tspan x="0" y="-110">${t.slice(0,2)}</tspan><tspan x="0" y="-88">${t.slice(2)}</tspan>`:`<tspan x="0" y="-104">${t}</tspan>`;return`<g class="w" data-i="${i}" role="button" tabindex="0" aria-label="${i+1}，${t}"><path d="M${P(52,a)}L${P(152,a)}A152 152 0 0 1 ${P(152,a+30)}L${P(52,a+30)}A52 52 0 0 0 ${P(52,a)}Z" fill="${C[i%3]}"/><g transform="rotate(${a+15})"><text class="n" y="-136">${i+1}</text><text>${x}</text></g></g>`}).join('')+'<path id="hot" d=""/>';
  const pick=e=>{const g=e.target.closest('.w');if(g&&!spinning&&!(S.g?.m==='all'&&busyG()))choose(+g.dataset.i,500)};
  $('rim').onclick=pick;$('rim').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}};
- $('spin').onclick=draw12;$('g5').onclick=()=>begin({m:'one',i:S.gi},5);$('walk').onclick=e=>{const n=+e.target.dataset.w;if(n)begin({m:'all'},12*n)};
+ $('spin').onclick=draw12;$('g5').onclick=()=>begin({m:'one',i:S.gi},5);$('walk').onclick=e=>{const n=+(e.target.closest('[data-w]')?.dataset.w||0);if(n)begin({m:'all'},12*n)};
  if(S.gi!=null)turnTo(S.gi,0);
 }
 const busyG=()=>S.on||S.left<S.len*60;
@@ -570,8 +571,8 @@ function guide(){
  if(all12&&i!==lit){if(lit>=0&&S.on&&i>0)ping();turnTo(i,600)}
  lit=i??-1;rim();$('spin').disabled=all12;$('spin').textContent=all12?`${i+1}／12`:gdone().length?'再轉一次':'轉一下';
  $('gc').hidden=i==null;if(i!=null){const w=WAY[i];$('gh').textContent=`${i+1}. ${w[0]}`;$('gx').textContent=w[1];$('gq').textContent=w[2]+'（'+w[3]+'）'}
- $('g5').hidden=all12||(b&&S.g?.i===i);$('g5').textContent=b?'現在換做這一項':'用 5 分鐘做這一項';$('walk').hidden=b&&!S.free;
- const n=gdone().length;$('gs').hidden=!n;$('gs').textContent=n===12?'今天十二項都禱告過了。':`今天做過 ${n} 項（變淡的）`
+ $('g5').hidden=all12||(b&&S.g?.i===i);$('g5').textContent=b?'現在改為這一項禱告':'用 5 分鐘為這一項禱告';$('walk').hidden=b&&!S.free;
+ const n=gdone().length;$('gs').hidden=!n;$('gs').textContent=n===12?'今天十二項都禱告過了。':`今天已經為 ${n} 項禱告過，轉盤上顏色較淡的就是。`
 }
 function ping(){try{const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.frequency.value=440;g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.15,n+.03);g.gain.exponentialRampToValueAtTime(.0001,n+1.4);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+1.5)}catch{}}
 // 每日國際新聞在 news.json，每天清晨更新
