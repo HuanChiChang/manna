@@ -23,8 +23,16 @@ select{min-height:48px;border:2px solid #c9a866;border-radius:14px;background:va
 </style></head><body>
 
 <style>
+#song{background:var(--teal);color:#fff}#song .wrap{display:grid;gap:12px;padding-block:18px}#song h2{font-size:24px}#songs{display:flex;gap:10px;overflow-x:auto;margin-inline:-18px;padding:2px 18px 8px;scroll-snap-type:x proximity}
+#songs button{flex:0 0 min(270px,74vw);scroll-snap-align:center;display:grid;grid-template-columns:34px 1fr;gap:4px 12px;align-items:center;text-align:left;color:var(--ink);padding:12px 16px;box-shadow:0 4px 0 #123f46;line-height:1.35}
+#songs svg{width:34px;grid-row:span 2}#songs small{font-size:15px;color:#6b4d2a}#songs button[aria-pressed=true]{background:#ffd98a}
+#player{max-width:520px}#player iframe{display:block;width:100%;border:0;border-radius:14px}#player .yt{aspect-ratio:16/9}#player .sp{height:152px}#player a{display:inline-block;color:#fff;margin-top:8px;padding:8px 0}
+</style>
+<section id="song" hidden><div class="wrap"><h2>選一首詩歌，陪你禱告</h2><div id="songs"></div><div id="player" hidden></div></div></section>
+
+<style>
 #scene{position:relative;height:clamp(560px,86vh,720px);overflow:hidden;background:var(--night);color:#fff}
-#scene svg{position:absolute;inset:0;width:100%;height:100%}
+#scene>svg{position:absolute;inset:0;width:100%;height:100%}
 #dawn{opacity:var(--p,0);transition:opacity 1s linear}#stars{opacity:calc(1 - var(--p,0)*1.3)}
 #sun{transform:translateY(calc((1 - var(--p,0))*150px));transition:transform 1s linear}
 .flame{transform-origin:600px 380px;animation:f 2.6s ease-in-out infinite alternate}.flame.b{animation-duration:1.7s}
@@ -33,7 +41,7 @@ select{min-height:48px;border:2px solid #c9a866;border-radius:14px;background:va
 #top{position:relative;max-width:760px;margin:auto;padding:16px 18px 0;text-align:center}
 #bar{display:flex;justify-content:space-between;align-items:center;gap:12px}
 #bar h1{font-size:24px}#bar select{background:#ffffff1f;border-color:#ffffff66;color:#fff}#bar option{color:var(--ink)}
-#clock{font-size:clamp(84px,23vw,132px);line-height:1;margin-top:20px;font-variant-numeric:tabular-nums}
+#clock{font-size:clamp(84px,23vw,132px);line-height:1;font-variant-numeric:tabular-nums}
 #say{min-height:54px;max-width:22em;margin:4px auto 14px;font-size:19px;line-height:1.4}
 #lens,#ctl{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
 #lens button{background:#0f3a40b8;color:#fff;box-shadow:none;border:2px solid #ffffff55;min-width:70px;padding-inline:10px}
@@ -45,7 +53,7 @@ select{min-height:48px;border:2px solid #c9a866;border-radius:14px;background:va
 #names button{padding:6px 4px;font-size:20px;color:var(--ink);box-shadow:0 4px 0 #0006}
 .asking .flame,.asking #fire ellipse{opacity:.25}
 @media(min-width:900px){#fire{transform:translate(135px,34px)}}
-#got{position:absolute;inset:auto 0 0;text-align:center;padding:0 18px 16px;color:var(--ink);font-size:18px}
+#got{position:absolute;inset:auto 0 0;display:flex;justify-content:center;align-items:center;gap:12px;padding:0 18px 12px;color:var(--ink);font-size:18px;line-height:1.4}#crow{display:flex;justify-content:center;align-items:center;gap:clamp(12px,4vw,26px);margin-top:20px}#glass{width:clamp(52px,14vw,78px);flex:none}#gotT{text-align:center}
 </style>
 <section id="scene" aria-label="禱告計時">
 <svg viewBox="0 0 800 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -66,11 +74,11 @@ select{min-height:48px;border:2px solid #c9a866;border-radius:14px;background:va
 <div id="top">
 <div id="bar"><h1>今天的嗎哪</h1><select id="who" aria-label="你的名字，可以在這裡更換"></select></div>
 <div id="ask" hidden><h2>你是誰？</h2><p>先按你的名字，這支手機會記住。</p><div id="names"></div></div>
-<div id="clock" role="timer">05:00</div><p id="say"></p>
+<div id="crow"><svg id="glass" viewBox="0 0 60 84" aria-hidden="true"><defs><clipPath id="g1"><path d="M10 9H50C50 27 34 33 32 42H28C26 33 10 27 10 9Z"/></clipPath><clipPath id="g2"><path d="M28 42H32C34 51 50 57 50 75H10C10 57 26 51 28 42Z"/></clipPath></defs><path fill="#ffffff26" d="M10 9H50C50 27 34 33 32 42 34 51 50 57 50 75H10C10 57 26 51 28 42 26 33 10 27 10 9Z"/><g fill="#ffc46b"><g clip-path="url(#g1)"><path id="up" d="M0 0h60v42H0z"/></g><g clip-path="url(#g2)"><path id="dn" d="M0 6Q30 -6 60 6V48H0z"/></g><path id="thread" d="M29 40h2v35h-2z"/></g><path fill="none" stroke="#f3dfb4" stroke-width="2.5" d="M10 9H50C50 27 34 33 32 42 34 51 50 57 50 75H10C10 57 26 51 28 42 26 33 10 27 10 9Z"/><path fill="#c48b4c" d="M5 3h50v7H5zM5 74h50v7H5z"/></svg><div id="clock" role="timer">05:00</div></div><p id="say"></p>
 <div id="lens" role="group" aria-label="禱告多久"></div>
 <div id="ctl"><button class="main" id="run">開始禱告</button><button id="end" hidden>先到這裡</button></div>
 </div>
-<p id="got" aria-live="polite"></p>
+<div id="got"><p id="gotT"></p></div>
 </section>
 
 <style>
@@ -112,12 +120,6 @@ select{min-height:48px;border:2px solid #c9a866;border-radius:14px;background:va
 <section id="world" hidden><div class="wrap"><header><h2>為世界禱告</h2><span id="wn"></span></header><div id="wc" aria-live="polite"></div><div id="wb"><button id="wp">上一則</button><button class="main" id="wx">禱告了，下一則</button></div></div></section>
 
 <style>
-#song{background:var(--teal);color:#fff}#song .wrap{display:grid;gap:16px}#songs{display:grid;gap:10px}
-#songs button{display:grid;grid-template-columns:34px 1fr;gap:4px 12px;align-items:center;text-align:left;color:var(--ink);padding:12px 16px;box-shadow:0 4px 0 #123f46;line-height:1.35}
-#songs svg{width:34px;grid-row:span 2}#songs small{font-size:15px;color:#6b4d2a}#songs button[aria-pressed=true]{background:#ffd98a}
-#player iframe{display:block;width:100%;border:0;border-radius:14px}#player .yt{aspect-ratio:16/9}#player .sp{height:152px}#player a{display:inline-block;color:#fff;margin-top:8px;padding:8px 0}
-</style>
-<style>
 #read{background:#8fc1cf}#read .wrap{display:grid;gap:18px}
 #rows{display:grid;gap:18px}.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}.pick>:first-child{grid-column:1/-1;display:flex;gap:12px}.pick select{width:100%}.pick button{flex:none;width:48px;padding:0;font-size:22px}
 .span{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:center}.pick+.pick{border-top:2px dashed #5f9aa9;padding-top:18px}#add{justify-self:start}
@@ -139,7 +141,6 @@ select{min-height:48px;border:2px solid #c9a866;border-radius:14px;background:va
 #words{font-size:22px}
 .track{height:22px;border-radius:11px;background:#5f9aa9;overflow:hidden}.track i{display:block;height:100%;width:0;background:var(--cream);transition:width .5s}
 </style>
-<section id="song" hidden><div class="wrap"><h2>先唱一首詩歌</h2><div id="player" hidden></div><div id="songs"></div></div></section>
 <section id="read"><div class="wrap"><h2>今天讀哪裡？</h2>
 <div id="tell"><button class="main" id="mic" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2" width="7" height="12" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg><span id="micl">用說的</span></button>
 <label for="said" id="sl">說或打一句，例如：羅馬書第三章第五節到第二十節</label><input id="said" autocomplete="off" enterkeyhint="done">
@@ -190,7 +191,7 @@ const SAY=[['讚美','先安靜下來，說出神是怎樣的神。'],['認罪',
 const $=i=>document.getElementById(i),KEY='manna-day';
 const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const books=Object.keys(CH);
-let S={who:'',day:iso(new Date()),pray:0,reads:[{book:'',a:1,b:1,v:1,w:1}],len:5,left:300,endAt:0,on:false,banked:0,saved:false,days:[]},ac,lock,pins={};
+let S={who:'',day:iso(new Date()),pray:0,reads:[{book:'',a:1,b:1,v:1,w:1}],len:5,left:300,endAt:0,on:false,banked:0,sec:0,saved:false,days:[]},ac,lock,pins={};
 const pin=()=>pins[S.who]||'';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const MAX=5,blank=()=>({book:'',a:1,b:1,v:1,w:1});
@@ -202,7 +203,9 @@ const text=()=>S.reads.filter(x=>x.book).map(one).join('、');
 const paste=()=>text()&&`${text()}（${words()}字）`;
 const total=()=>Math.floor(Math.min(30,S.pray)+Math.min(30,words()/100)+.5);
 const left=()=>S.on?Math.max(0,(S.endAt-Date.now())/1000):S.left;
-const gone=()=>Math.floor((S.len*60-left())/60+1e-6);
+// 秒數會累加：S.sec 是還沒滿一分鐘的零頭，滿 60 秒就進到 S.pray
+const spent=()=>Math.floor(S.len*60-left()+1e-6);
+const span=s=>[s>=60?Math.floor(s/60)+' 分':'',s%60?s%60+' 秒':''].filter(Boolean).join(' ').replace(/分$/,'分鐘')||'0 秒';
 // fixed art
 let r=7;const rnd=()=>(r=r*16807%2147483647)/2147483647;
 $('stars').innerHTML=Array.from({length:110},()=>[rnd()*800|0,rnd()*350|0,(rnd()*1.6+.6).toFixed(1)]).filter(([x,y])=>y<14||x<225||x>575||y>322).map(([x,y,q])=>`<circle cx="${x}" cy="${y}" r="${q}"/>`).join('');
@@ -359,7 +362,7 @@ const WAY=[
 ['代禱','為今天輪到的那一位、教會和世界禱告。','我勸你，第一要為萬人懇求、禱告、代求、祝謝。','提摩太前書 2:1'],
 ['懇求','把自己的需要一件一件告訴神。','你們祈求，就給你們；尋找，就尋見；叩門，就給你們開門。','馬太福音 7:7'],
 ['感謝','數算今天的恩典，越具體越好。','凡事謝恩；因為這是神在基督耶穌裡向你們所定的旨意。','帖撒羅尼迦前書 5:18'],
-['歌頌','唱一首詩歌給神聽，也可以用下面的詩歌。','你們當樂意事奉耶和華，當來向他歌唱！','詩篇 100:2'],
+['歌頌','唱一首詩歌給神聽，也可以用最上面的詩歌。','你們當樂意事奉耶和華，當來向他歌唱！','詩篇 100:2'],
 ['默想','想一想今天讀的經文，神在說什麼？','這律法書不可離開你的口，總要晝夜思想。','約書亞記 1:8'],
 ['傾聽','停下來聽，把神放在你心裡的感動記下來。','神在天上，你在地下，所以你的言語要寡少。','傳道書 5:2'],
 ['讚美','再一次讚美祂，把今天交在祂手裡。','我要稱謝你，直到永遠，因為你行了這事。','詩篇 52:9']];
@@ -432,23 +435,23 @@ function us(){
 }
 function bell(){try{for(const[f,t]of[[523,0],[659,.35],[784,.7]]){const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.frequency.value=f;g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.25,n+.03);g.gain.exponentialRampToValueAtTime(.0001,n+2.2);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+2.3)}}catch{}}
 function draw(){
- const no=!S.who;$('ask').hidden=!no;$('scene').classList.toggle('asking',no);for(const i of['who','clock','say','ctl','got'])$(i).hidden=no;
- const l=left(),c=Math.ceil(l-1e-6),p=1-l/(S.len*60),started=S.on||l<S.len*60,min=S.pray+(started?gone():0);
+ const no=!S.who;$('ask').hidden=!no;$('scene').classList.toggle('asking',no);for(const i of['who','crow','say','ctl','got'])$(i).hidden=no;
+ const l=left(),c=Math.ceil(l-1e-6),p=1-l/(S.len*60),started=S.on||l<S.len*60,acc=S.sec+(started?spent():0),min=S.pray+Math.floor(acc/60),rest60=acc%60;
  $('clock').textContent=pad(c/60|0)+':'+pad(c%60);
  $('scene').style.setProperty('--p',started?p.toFixed(3):S.banked?1:0);
  const gi=started?gnow():-1,q=gi>=0?[(S.g.m==='all'?(gi+1)+'／12 ':'')+WAY[gi][0],WAY[gi][1]]:SAY[Math.min(3,p*4|0)];
- $('say').textContent=started?q[0]+'：'+q[1]:S.banked?'天亮了！剛剛禱告了 '+S.banked+' 分鐘。要再來一輪嗎？':S.len<=5?'從 5 分鐘開始就很好，天會慢慢亮起來。':'找個安靜的地方，天會慢慢亮起來。';
+ $('say').textContent=started?q[0]+'：'+q[1]:S.banked?(S.banked>=S.len*60?'天亮了！':'')+'剛剛禱告了 '+span(S.banked)+'，'+(S.sec?'零頭 '+S.sec+' 秒也幫你留著。':'都收好了。')+'要再來一輪嗎？':S.len<=5?'從 5 分鐘開始就很好，天會慢慢亮起來。':'找個安靜的地方，天會慢慢亮起來。';
  $('run').textContent=S.on?'暫停':started?'繼續':S.banked?'再來一輪':'開始禱告';
  $('end').hidden=!started;$('lens').hidden=started||no;
  document.querySelectorAll('#manna .m').forEach((e,i)=>e.classList.toggle('on',i<min));
- $('got').textContent=min?'地上有 '+Math.min(30,min)+' 個嗎哪'+(min>=30?'，今天禱告的份收滿了':''):'每禱告 1 分鐘，地上就多 1 個嗎哪';
+ sand(rest60,min);$('gotT').textContent=min>=30?'地上有 30 個嗎哪，今天禱告的份收滿了':(min?'地上有 '+min+' 個嗎哪':'')+(acc>0?(min?'，':'')+'再 '+(60-rest60)+' 秒就多 1 個':min?'':'每禱告 1 分鐘，地上就多 1 個嗎哪，零碎的秒數也會累加');
 }
 function rest(){
  document.querySelectorAll('#lens button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===S.len));
  const w=words(),m=Math.min(30,w/100);
  $('words').textContent=w?w.toLocaleString()+' 字，換 '+(Math.round(m*10)/10)+' 嗎哪'+(m===30?'（已滿）':''):'選好書卷，就會算出字數和嗎哪。';
  $('rt').style.width=m/.3+'%';
- $('sum').innerHTML=total()+' <small>／60 嗎哪</small>';$('pm').textContent='禱告 '+S.pray+' 分鐘';
+ $('sum').innerHTML=total()+' <small>／60 嗎哪</small>';$('pm').textContent='禱告 '+(S.pray||!S.sec?S.pray+(S.sec?' 分 ':' 分鐘'):'')+(S.sec?S.sec+' 秒':'');
  document.querySelectorAll('#pile .m').forEach((e,i)=>e.classList.toggle('on',i<total()/3));
  const team=Object.keys(TEAM).find(t=>TEAM[t].includes(S.who)),d=S.day.split('-');
  const L=[['姓名',S.who||'選你的名字'],['隊伍',team||'選你的家族'],['日期',+d[1]+' 月 '+ +d[2]+' 日'],['禱告分鐘',S.pray||'留空']];
@@ -462,11 +465,17 @@ function rest(){
 const all=()=>{draw();rest();us();save()};
 const touch=()=>{S.saved=S.sent=false;tell('')};
 let busy=false;const tell=(t,bad)=>{$('note').textContent=t;$('note').className=bad?'bad':''};
-function bank(m){if(S.g&&m>0){const k=gnow();S.gi=k;gmark(S.g.m==='one'?[S.g.i]:WAY.map((_,i)=>i).filter(i=>i<k||left()<=0))}S.on=false;S.g=null;S.pray+=m;S.banked=m;S.left=S.len*60;try{lock?.release()}catch{}touch();all();guide()}
+// 沙漏：沙是還沒滿一分鐘的秒數。滿了就翻過來，地上多一個嗎哪
+let sandMin=null,flipping=false;
+function sand(s,min){
+ const put=f=>{$('up').setAttribute('transform',`translate(0 ${(9+f*33).toFixed(1)})`);$('dn').setAttribute('transform',`translate(0 ${(76-f*31).toFixed(1)})`);$('thread').style.display=S.on&&f<1?'':'none'};
+ if(sandMin!==null&&min===sandMin+1&&S.on&&!flipping){flipping=true;put(1);const a=still()?$('glass').animate([{opacity:1},{opacity:.35},{opacity:1}],{duration:700}):$('glass').animate([{transform:'rotate(0)'},{transform:'rotate(180deg)'}],{duration:800,easing:'ease-in-out'});a.finished.catch(()=>{}).then(()=>{flipping=false;draw()})}
+ sandMin=min;if(!flipping)put(s/60)}
+function bank(s){const t=S.sec+s;if(S.g&&s>=60){const k=gnow();S.gi=k;gmark(S.g.m==='one'?[S.g.i]:WAY.map((_,i)=>i).filter(i=>i<k||left()<=0))}S.on=false;S.g=null;S.pray+=Math.floor(t/60);S.sec=t%60;S.banked=s;S.left=S.len*60;try{lock?.release()}catch{}touch();all();guide()}
 function tick(){
  const t=iso(new Date());
- if(t!==S.day&&!S.on&&S.left===S.len*60){Object.assign(S,{day:t,pray:0,banked:0,saved:false,sent:false,word:'',g:null,gi:null,reads:[blank()]});$('word').value='';tell('');chaps();all();care()}
- if(S.on){if(left()<=0){bell();bank(S.len)}else{draw();if(S.g)guide()}}
+ if(t!==S.day&&!S.on&&S.left===S.len*60){Object.assign(S,{day:t,pray:0,sec:0,banked:0,saved:false,sent:false,word:'',g:null,gi:null,reads:[blank()]});$('word').value='';tell('');chaps();all();care()}
+ if(S.on){if(left()<=0){bell();bank(S.len*60)}else{draw();if(S.g)guide()}}
 }
 async function awake(){try{lock=await navigator.wakeLock.request('screen')}catch{}}
 function boot(d){
@@ -484,7 +493,7 @@ function boot(d){
  $('lens').onclick=e=>{const n=+e.target.dataset.n;if(n){S.g=null;S.len=n;S.left=n*60;S.banked=0;all();guide()}};
  $('run').onclick=()=>{try{ac??=new(window.AudioContext||webkitAudioContext)();ac.resume()}catch{}
   if(S.on){S.left=left();S.on=false}else{S.endAt=Date.now()+S.left*1000;S.on=true;S.banked=0;awake()}all();guide()};
- $('end').onclick=()=>{const m=gone();bank(m)};
+ $('end').onclick=()=>bank(spent());
  $('who').onchange=e=>{S.who=e.target.value;S.sent=false;tell('');cnote('');all();care()};
  $('code').oninput=$('code2').oninput=e=>{const v=e.target.value.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt()-65248)).replace(/\D/g,'').slice(0,4);if(!e.isComposing)e.target.value=v;pins[S.who]=v;tell('');try{localStorage.setItem('manna-pin',JSON.stringify(pins))}catch{}rest();cnote('');us();if(v.length===4)care()};
  $('open').onclick=()=>{if(pageOpen){pageOpen=false;page()}else openPage()};$('open2').onclick=()=>{pageOpen=false;page();$('bag').scrollIntoView({behavior:'smooth',block:'center'})};
