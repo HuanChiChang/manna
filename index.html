@@ -1333,7 +1333,7 @@ function boot(d){
   if(busy)return;
   hold=false;if(S.on||S.left<S.len*60){settle();S.saved=true}
   if(!S.who){$('dlg').close();$('scene').scrollIntoView({behavior:'smooth'});return}
-  if(!total()){tell('還沒有禱告、讀經或聽道。按＋加上禱告時間，或先選今天讀的經文。',1);return}
+  if(!total()&&!(S.hdel||[]).length){tell('還沒有禱告、讀經或聽道。按＋加上禱告時間，或先選今天讀的經文。',1);return}
   busy=true;tell('');rest();
   const state=()=>JSON.stringify([S.who,S.day,S.pray,text(),askOut(),S.hear]),sent=state(),day=S.day,told=!!askOut(),end=(ok,m)=>{busy=false;if(ok){S.told=told;S.hdel=[];for(const x of S.hear||[])HO.got[x.k]=1;hoSave()}S.sent=ok&&sent===state();if(ok){S.days=[...new Set([...S.days,day])].slice(-40)}rest();us();save();tell(m,!ok);if(ok){warAt=0;setTimeout(()=>board(true),1500)}if(ok)$('gift').scrollIntoView({block:'center',behavior:'smooth'})};
   const stop=new AbortController(),clock=setTimeout(()=>stop.abort(),45000);
