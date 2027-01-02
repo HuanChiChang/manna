@@ -1,1 +1,0 @@
-[["d: days.length, b: b, k: past", "d: days.length, b: b, s: past ? 0 : streak(my, today), k: past"], ["m: x.m, d: x.d, b: x.b }))", "m: x.m, d: x.d, b: x.b, s: x.s }))"], ["const plus = (d, n) =>", "// 到今天（或昨天）為止連續打卡幾天\nfunction streak(my, today) { let n = 0, x = my[today] ? today : plus(today, -1); while (my[x]) { n++; x = plus(x, -1); } return n; }\nconst plus = (d, n) =>"]]
