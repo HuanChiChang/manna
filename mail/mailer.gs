@@ -33,8 +33,12 @@ function letter(k, name) {
 function send(to, k, name) { const x = letter(k, name); MailApp.sendEmail({ to: to, subject: x.subject, body: x.body, htmlBody: x.htmlBody, name: FROM }); }
 // 每天早上執行
 function run() {
-  let n = 0;
-  Manna.mailDue().forEach(x => { try { send(x.to, x.k, x.n); Manna.mailDone(x.n, x.id); n++; } catch (e) { console.error(x.n + ' 沒寄成功：' + e); } });
+  const P = PropertiesService.getScriptProperties(), now = Date.now(); let n = 0;
+  Manna.mailDue().forEach(x => {
+    // 像多鄰國一樣不嘮叨：一天沒來的信，七天內最多一封
+    if (x.k === 1 && now - Number(P.getProperty('last-' + x.n) || 0) < 6.5 * 864e5) return;
+    try { send(x.to, x.k, x.n); P.setProperty('last-' + x.n, String(now)); Manna.mailDone(x.n, x.id); n++; } catch (e) { console.error(x.n + ' 沒寄成功：' + e); }
+  });
   console.log('今天寄出 ' + n + ' 封');
 }
 // 試寄：三封都只寄給煥基
