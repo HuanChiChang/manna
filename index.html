@@ -150,7 +150,7 @@ select{min-height:48px;border:2px solid #1616162e;border-radius:0;background:var
 <div id="prog" hidden><button id="mbtn" aria-label="打開選單" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500h16M4 12h16M4 17.500h9"/></svg></button><div id="pw"><p><span id="sum"></span><span id="ps"></span></p><div id="pr" role="progressbar" aria-label="今天收的嗎哪" aria-valuemin="0" aria-valuemax="320"><div class="ln"><i id="p1"></i><b>禱告</b><span id="n1"></span></div><div class="ln"><i id="p2"></i><b>讀經</b><span id="n2"></span></div><div class="ln l2"><i id="p4"></i><b>聽道</b><span id="n4"></span></div></div></div><button class="main" id="done">送出</button></div>
 <dialog id="dlg" aria-labelledby="dh"><button id="dx" aria-label="關閉">✕</button><div id="card"><h2 id="dh">確認今天的紀錄</h2><dl id="list"></dl>
 <div class="fix"><span>禱告時間</span><button id="less" aria-label="禱告減 1 分鐘">−</button><span id="pm"></span><button id="more" aria-label="禱告加 1 分鐘">＋</button></div>
-<button class="main" id="send">確認送出</button><p id="note" role="status"></p></div>
+<p id="once"></p><button class="main" id="send">確認送出</button><p id="note" role="status"></p></div>
 <div id="gift" hidden><svg id="gsh" viewBox="0 0 120 120" aria-hidden="true"></svg><p>天父小卡</p><p id="gto"></p><blockquote id="gv"></blockquote><div><p id="gvs"></p><p id="gr"></p></div></div><section id="shr" aria-labelledby="shh" hidden><h3 id="shh">完成了，分享給大家</h3><img id="shi" alt=""><div id="shp"><button id="shc">換成我的照片</button><button id="shx" hidden>用回原本的</button></div><input id="shq" type="file" accept="image/*" hidden><button id="shz" class="main" hidden>分享圖卡</button><div id="shb"><a id="shl" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8l-5 4v-4H4z"/><path d="M8 9h8M8 12.3h5"/></svg></i><span>LINE</span></a><button id="shg"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.500h13.500V17"/><path d="M3.500 7H17v13.500H3.500z"/><path d="M3.500 17.500l4-4 3 3 2.500-2.500 4 4"/><circle cx="8" cy="10.800" r="1"/></svg></i><span>Instagram</span></button><a id="sht" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.500" cy="5.500" r="2"/><path d="M6.500 7.500v9M12 5.500h8M12 12h8M12 18.500h8"/><circle cx="6.500" cy="18.500" r="2"/></svg></i><span>Threads</span></a><a id="shf" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.3"/><path d="M3 19.5a6 6 0 0 1 12 0M15.5 5.6a3.3 3.3 0 0 1 0 5.8M17.5 14.4a6 6 0 0 1 3.5 5.1"/></svg></i><span>Facebook</span></a><button id="shu"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.700 0l3.300-3.300a4 4 0 0 0-5.700-5.700L12 6.300M14 10a4 4 0 0 0-5.700 0L5 13.300a4 4 0 0 0 5.700 5.700L12 17.700"/></svg></i><span>連結</span></button><button id="shs"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 10.700 12 15.200l4.500-4.500M4.500 19.500h15"/></svg></i><span>存圖片</span></button><button id="copy"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 8.500h11v11h-11z"/><path d="M15.500 8.500v-4h-11v11h4"/></svg></i><span>複製文字</span></button></div><p id="shn" role="status"></p><small>圖片和文字都不會放你的代禱事項。照片只在你的手機上合成，不會上傳。</small></section></dialog>
 
 <style>
@@ -497,6 +497,7 @@ body{font-family:Jost,-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans 
 <style>#prm{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;background:#ece7da;font-size:17px;font-weight:600;cursor:pointer}#prm[hidden]{display:none}#prm input{flex:none;width:24px;height:24px;margin:1px 0 0;accent-color:#cf2a1c}#prm small{display:block;margin-top:2px;font-size:14px;font-weight:400;color:#5a554b}</style>
 <style>#shr{display:grid;gap:14px;margin-top:22px;padding-top:20px;border-top:1.5px solid #161616}#shr[hidden]{display:none}#shr h3{margin:0;font-size:22px;font-weight:700}#shi{display:block;width:min(260px,70%);aspect-ratio:4/5;margin:0 auto;background:#ece7da;-webkit-touch-callout:default}#shb{display:grid;grid-template-columns:1fr 1fr;gap:8px}#shb>*{display:grid;place-items:center;min-height:54px;padding:6px 10px;font:inherit;font-size:17px;font-weight:600;text-decoration:none;color:#161616!important;background:#ece7da!important;border-radius:0;border:0}#shb>*:hover{box-shadow:inset 0 0 0 1.5px #161616}#shz{min-height:60px;font-size:20px}#shz[hidden]{display:none}#shp{display:flex;justify-content:center;gap:8px}#shp button{min-height:46px;padding:4px 16px;font-size:16px;background:none;color:#1b4c9a;text-decoration:underline;text-underline-offset:4px}#shp [hidden]{display:none}#shn{margin:0;font-size:16px;color:#1b4c9a}#shn:empty{display:none}#shr small{font-size:14px;color:#5a554b}</style>
 <style>#shb{display:flex!important;gap:14px!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;margin:0 -24px;padding:4px 24px 12px;scroll-padding:24px;border-top:1px solid #1616161f;padding-top:18px;scrollbar-width:none}#shb::-webkit-scrollbar{display:none}@media(hover:hover) and (pointer:fine){#shb{flex-wrap:wrap}}#shb>*{flex:none;width:72px;background:none!important;box-shadow:none!important;min-height:0!important;padding:0!important;gap:8px;align-content:start;justify-items:center;scroll-snap-align:start;font-size:15px!important;font-weight:500!important;white-space:nowrap}#shb i{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:#ece7da;color:var(--c,#161616);transition:transform .15s}#shb svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}#shl{--c:#078a41}#shf{--c:#1f62d0}#sht{--c:#161616}#shg{--c:#c2317a}@media(hover:hover){#shb>*:hover i{transform:translateY(-3px)}#shp button:hover{background:none!important}}#shb>*:active i{transform:scale(.93)}@media(prefers-reduced-motion:reduce){#shb i{transition:none}}</style>
+<style>#dlg #once{margin:0;padding:11px 14px;background:#ece7da;font-size:16px;line-height:1.55;color:#161616}#dlg .fix[hidden]{display:none!important}</style>
 <aside id="drawer" aria-label="禱告幫手"><button id="shut" aria-label="關閉">✕</button>
 <div class="pane" data-p="music" inert><section id="music"><div class="wrap"><h2>詩歌</h2><div id="player" hidden></div><input id="sq" class="sb" type="search" autocomplete="off" enterkeyhint="search" aria-label="搜尋詩歌" placeholder="搜尋歌名或教會"><div id="sk" role="group" aria-label="詩歌類別"><button data-k="敬拜" aria-pressed="true">敬拜</button><button data-k="讚美" aria-pressed="false">讚美</button></div><p id="sn" role="status"></p><div id="songs2" class="songs"></div></div></section></div>
 <div class="pane" data-p="guide" inert><section id="guide"><div class="wrap"><header><h2>禱告轉盤</h2><p>轉一下，或直接點一個主題。</p></header>
@@ -552,11 +553,12 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const MAX=12,blank=()=>({book:'',a:1,b:1,v:1,w:1});
 const last=(k,c)=>CH[k][c-1].length,add=l=>l.reduce((p,q)=>p+q,0);
 const count=x=>{if(!x.book)return 0;let n=0;for(let c=x.a;c<=x.b;c++)n+=add(CH[x.book][c-1].slice(c===x.a?x.v-1:0,c===x.b?x.w:undefined));return n};
-const words=()=>add(S.reads.map(count));
+const LK=()=>S.lk&&S.lk.d===S.day?S.lk:null,lkR=()=>/^(.*)（(\d+)字）$/.exec(LK()?.r||''),lkSet=z=>{S.lk=z&&typeof z==='object'&&typeof z.d==='string'?{d:z.d,p:+z.p||0,r:String(z.r||''),n:+z.n||0,h:String(z.h||'')}:null;if(LK()){S.sent=true;S.days=[...new Set([...S.days,S.day])].slice(-40)}},hearT=()=>LK()?LK().h:(S.hear||[]).map(x=>x.t).join('、'),prayM=()=>LK()?LK().p:S.pray+S.sec/60;
+const words=()=>LK()?+(lkR()?.[2]||0):add(S.reads.map(count));
 const one=x=>{const L=last(x.book,x.b),k=x.book+' ';if(x.v===1&&x.w===L)return k+x.a+(x.b>x.a?'-'+x.b:'');if(x.a<x.b)return`${k}${x.a}:${x.v}-${x.b}:${x.w}`;return`${k}${x.a}:${x.v}`+(x.w>x.v?'-'+x.w:'')};
-const text=()=>S.reads.filter(x=>x.book).map(one).join('、');
+const text=()=>LK()?lkR()?.[1]||'':S.reads.filter(x=>x.book).map(one).join('、');
 const paste=()=>text()&&`${text()}（${words()}字）`;
-const hearN=()=>Math.min(2,(S.hear||[]).length),qn=s=>S.pray*4+Math.floor((S.sec+s)/15),total=()=>Math.floor(Math.min(120,qn(0))+Math.min(120,words()/25)+40*hearN()+.5);
+const hearN=()=>LK()?Math.min(2,LK().n):Math.min(2,(S.hear||[]).length),qn=s=>LK()?Math.floor(LK().p*4):S.pray*4+Math.floor((S.sec+s)/15),total=()=>Math.floor(Math.min(120,qn(0))+Math.min(120,words()/25)+40*hearN()+.5);
 const left=()=>S.on?Math.max(0,(S.endAt-Date.now())/1000):S.left;
 // 秒數會累加：S.sec 是還沒滿一分鐘的零頭，滿 60 秒就進到 S.pray
 const spent=()=>Math.floor(S.len*60-left()+1e-6);
@@ -936,7 +938,7 @@ function us(){
  $('us').hidden=$('back').hidden&&$('goal').hidden;shr();
 }
 const SH={};
-function shText(){const q=DAD[dadNo()],m=Math.floor(S.pray||0),o=[`我今天收了 ${total()} 個嗎哪。`];const d=[m?`禱告 ${m} 分鐘`:'',text()?`讀經 ${text()}`:'',hearN()?`聽道 ${S.hear.length} 篇`:''].filter(Boolean);if(d.length)o.push(d.join('，')+'。');const r=shRun();if(r>1)o.push(`已經連續 ${r} 天。`);o.push('',`「${q[2].replace(/^[「『]|[」』]$/g,'')}」${q[1]}`);return o.join('\n')}
+function shText(){const q=DAD[dadNo()],m=Math.floor(prayM()),o=[`我今天收了 ${total()} 個嗎哪。`];const d=[m?`禱告 ${m} 分鐘`:'',text()?`讀經 ${text()}`:'',hearN()?`聽道 ${hearN()} 篇`:''].filter(Boolean);if(d.length)o.push(d.join('，')+'。');const r=shRun();if(r>1)o.push(`已經連續 ${r} 天。`);o.push('',`「${q[2].replace(/^[「『]|[」』]$/g,'')}」${q[1]}`);return o.join('\n')}
 function shr(){const on=S.days.includes(S.day)&&total()>0&&!!S.who;$('shr').hidden=!on;if(!on)return;const t=shText(),k=S.who+S.day+t+shMark()+shRun()+(SH.v||0);if(SH.k===k)return;SH.k=k;const u=encodeURIComponent('https://woc.tw/'),e=encodeURIComponent(t);$('shl').href=/Mobi|Android|iPhone|iPad| Line\//.test(navigator.userAgent)?'https://line.me/R/share?text='+encodeURIComponent(t+'\nhttps://woc.tw/'):`https://social-plugins.line.me/lineit/share?url=${u}&text=${e}`;$('shf').href='https://www.facebook.com/sharer/sharer.php?u='+u;$('sht').href=`https://www.threads.com/intent/post?text=${e}&url=${u}`;shDraw(k)}
 async function shDraw(k){try{await Promise.all([document.fonts.load('700 100px Jost','67'),document.fonts.load('500 40px Jost','woc.tw')])}catch{}if(SH.k!==k)return;
 const q=DAD[dadNo()],c=document.createElement('canvas'),x=c.getContext('2d'),W=c.width=1080,H=c.height=1350,P=84,I=W-P*2,F='Jost,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif',ph=SH.ph;let[bg,fg,sh]=[['#1b4c9a','#fff','#f5b915'],['#b92619','#fff','#f5b915'],['#f5b915','#161616','#cf2a1c']][dadNo()%3];
@@ -954,11 +956,11 @@ const b=await new Promise(r=>c.toBlob(r,'image/png'));if(SH.k!==k||!b)return;SH.
 const shCan=()=>!!SH.f&&matchMedia('(pointer:coarse)').matches&&!!navigator.canShare?.({files:[SH.f]});
 const shRun=()=>{let n=0,t=Date.parse(S.day+'T00:00Z');while(S.days.includes(new Date(t).toISOString().slice(0,10))){n++;t-=864e5}const w=!war?.past&&war?.people?.find(p=>p.n===S.who)?.s||0;return Math.max(n,w)},
 shMark=()=>{const r=shRun(),c={3:'連續三天',7:'連續一週',14:'連續兩週',21:'連續二十一天',30:'連續三十天',40:'連續四十天'}[r];return c?c+'！':total()>=320?'今天全收滿了！':qn(0)>=120?'禱告滿三十分鐘！':r>1?`連續第 ${r} 天`:''},
-shStat=()=>{const m=Math.floor(S.pray||0),w=/(\d[\d,]*)\s*字/.exec(text()||''),o=[];if(m)o.push(['禱告',m+' 分']);else if(S.pray)o.push(['禱告',Math.round(S.pray*60)+' 秒']);if(text())o.push(['讀經',w?(+w[1].replace(/,/g,'')).toLocaleString()+' 字':'完成']);if(hearN())o.push(['聽道',S.hear.length+' 篇']);if(shRun()>1)o.push(['連續',shRun()+' 天']);return o};
+shStat=()=>{const m=Math.floor(prayM()),w=/(\d[\d,]*)\s*字/.exec(text()||''),o=[];if(m)o.push(['禱告',m+' 分']);else if(prayM())o.push(['禱告',Math.round(prayM()*60)+' 秒']);if(text())o.push(['讀經',w?(+w[1].replace(/,/g,'')).toLocaleString()+' 字':'完成']);if(hearN())o.push(['聽道',hearN()+' 篇']);if(shRun()>1)o.push(['連續',shRun()+' 天']);return o};
 function bell(){try{for(const[f,t]of[[523,0],[659,.35],[784,.7]]){const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.frequency.value=f;g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.25,n+.03);g.gain.exponentialRampToValueAtTime(.0001,n+2.2);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+2.3)}}catch{}}
 function draw(){
  const no=!S.who;$('ask').hidden=!no;$('scene').classList.toggle('asking',no);for(const i of['who','crow','say','ctl','got'])$(i).hidden=no;
- const l=left(),c=S.free?spent():Math.ceil(l-1e-6),p=S.free?Math.min(1,spent()/1800):1-l/(S.len*60),started=S.on||l<S.len*60,acc=S.sec+(started?spent():0),min=S.pray*4+Math.floor(acc/15),rest60=acc%15*4;
+ const l=left(),c=S.free?spent():Math.ceil(l-1e-6),p=S.free?Math.min(1,spent()/1800):1-l/(S.len*60),started=S.on||l<S.len*60,acc=S.sec+(started?spent():0),min=LK()?qn(0):S.pray*4+Math.floor(acc/15),rest60=acc%15*4;
  prog();
  $('clock').textContent=pad(c/60|0)+':'+pad(c%60);
  $('scene').style.setProperty('--p',started?p.toFixed(3):S.banked?1:0);
@@ -967,9 +969,10 @@ function draw(){
  {const r=$('run'),k=S.on?'1':started?'2':S.banked?'3':'0';if(r.dataset.k!==k){r.dataset.k=k;r.classList.toggle('ic',k==='1'||k==='2');if(k==='1'||k==='2'){r.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${k==='1'?'M7 5h3.500v14H7zM13.500 5H17v14h-3.500z':'M8 5v14l11-7z'}"/></svg>`;r.setAttribute('aria-label',k==='1'?'暫停':'繼續')}else{r.textContent=k==='3'?'再來一輪':'開始禱告';r.removeAttribute('aria-label')}}}
  $('end').hidden=!started||S.free;$('lens').hidden=started||no;$('sfx').hidden=!started;
  document.querySelectorAll('#manna .m').forEach((e,i)=>e.classList.toggle('on',i*4<min));
- sand(rest60,min);orb(acc,min,rest60);$('gotT').hidden=!started&&!S.banked;$('gotT').textContent=(!started&&S.banked?'剛剛禱告了 '+span(S.banked)+'。':'')+(min>=120?'地上有 120 個嗎哪，今天禱告的份收滿了':(min?'地上有 '+min+' 個嗎哪':'')+(acc>0?(min?'，':'')+'再 '+(15-rest60/4)+' 秒就多 1 個':min?'':'每禱告 15 秒，地上就多 1 個嗎哪'));
+ sand(rest60,min);orb(acc,min,rest60);$('gotT').hidden=!started&&!S.banked;$('gotT').textContent=LK()?'今天已經送出了，再禱告不加嗎哪，神還是在聽。':(!started&&S.banked?'剛剛禱告了 '+span(S.banked)+'。':'')+(min>=120?'地上有 120 個嗎哪，今天禱告的份收滿了':(min?'地上有 '+min+' 個嗎哪':'')+(acc>0?(min?'，':'')+'再 '+(15-rest60/4)+' 秒就多 1 個':min?'':'每禱告 15 秒，地上就多 1 個嗎哪'));
 }
 function rest(){
+ if(LK())S.sent=true;
  document.querySelectorAll('#lens button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===S.len));
  const w=words(),m=Math.min(120,w/25);
  $('words').textContent=w?w.toLocaleString()+' 字，換 '+Math.round(m)+' 嗎哪'+(m===120?'（已滿）':''):'選好書卷，就會算出字數和嗎哪。';
@@ -977,7 +980,7 @@ function rest(){
  $('pm').textContent=(S.pray||!S.sec?S.pray+(S.sec?' 分 ':' 分鐘'):'')+(S.sec?S.sec+' 秒':'');
  const team=Object.keys(TEAM).find(t=>TEAM[t].includes(S.who)),d=S.day.split('-');
  const L=[['姓名',S.who||'選你的名字'],[team==='大祭司'?'身分':'隊伍',team||'選你的家族'],['日期',+d[1]+' 月 '+ +d[2]+' 日']];
- L.push(['讀經內容',paste()||'留空']);if(hearN())L.push(['聽道',S.hear.map(x=>x.t).join('、')]);
+ L.push(['讀經內容',paste()||'留空']);if(hearN())L.push(['聽道',hearT()||hearN()+' 篇']);if(LK())L.push(['禱告時間',(Math.floor(LK().p)?Math.floor(LK().p)+' 分 ':'')+(LK().p%1?Math.round(LK().p%1*60)+' 秒':Math.floor(LK().p)?'鐘':'0 分鐘')]);document.querySelector('#dlg .fix').hidden=!!LK();$('once').textContent=S.sent?'今天已經送出了，明天再來收新的嗎哪。':'一天只能送出一次，送出後不能再改。手機和電腦算同一個帳號。';$('dh').textContent=S.sent?'今天的紀錄':'確認今天的紀錄';
  
  if(askOut())L.push(['代禱事項',nums(askOut())]);
  $('list').replaceChildren(...L.flatMap(([k,v])=>{const t=document.createElement('dt'),e=document.createElement('dd');t.textContent=k;e.textContent=v;return[t,e]}));
@@ -986,7 +989,7 @@ function rest(){
  $('week').innerHTML=[...'一二三四五六日'].map((t,i)=>{const x=new Date(mon);x.setDate(mon.getDate()+i);const on=S.days.includes(iso(x));return`<div><svg viewBox="0 0 34 40"><path d="M17 3q9 10 3 17h-6q-6-7 3-17z" fill="${on?'#cf2a1c':'none'}"/><path d="M4 22h26q-2 13-13 13T4 22z" fill="${on?'#161616':'#cfc8b8'}"/></svg>週${t}</div>`}).join('');
 }
 const all=()=>{draw();rest();us();save()};
-const touch=()=>{S.saved=S.sent=false;tell('')};
+const touch=()=>{S.saved=false;S.sent=!!LK();tell('')};
 let busy=false;const tell=(t,bad)=>{$('note').textContent=t;$('note').className=bad?'bad':''};
 // 沙漏：沙是還沒滿一分鐘的秒數。滿了就翻過來，地上多一個嗎哪
 let sandMin=null,flipping=false;
@@ -1123,7 +1126,7 @@ function hoPlay(){if(!hi)return;hver=hoV(hi)[1];if(hoK()==='w'){if(np?.k==='audi
  hoDraw();hoMark();npDraw()}
 function hoKeep(){if(np?.ho){if(np.len&&np.cur>0){HO.pos[hver]=[Math.floor(np.cur),Math.floor(np.len)];hoFin(np.cur,np.len);hoSave()}return}if(hi&&HA.getAttribute('src')&&HA.currentTime>0){HO.pos[hver]=[Math.floor(HA.currentTime),Math.floor(hoLen())];hoFin(HA.currentTime,hoLen());hoSave()}}
 const hkey=s=>{let n=0;for(const c of s)n=Math.imul(n,31)+c.charCodeAt(0)>>>0;return n.toString(36)};
-function hoGain(x,say){const k=hkey(x[5][0][1]),T=S.hear||(S.hear=[]),put=m=>{$('hgot').textContent=m};if(!S.who||T.some(y=>y.k===k))return;if(HO.got[k]){if(say)put('這一篇之前已經收過嗎哪了。');return}if(T.length>=2){put('聽完了！今天聽道的嗎哪已經滿 80，這篇不再加。');return}T.push({k,t:hoName(x)});S.hdel=(S.hdel||[]).filter(y=>y!==k);touch();all();put('聽完一篇，多了 40 嗎哪！記得按「送出」。')}
+function hoGain(x,say){const k=hkey(x[5][0][1]),T=S.hear||(S.hear=[]),put=m=>{$('hgot').textContent=m};if(LK()){if(say)put('聽完了！今天已經送出，這篇不加嗎哪。');return}if(!S.who||T.some(y=>y.k===k))return;if(HO.got[k]){if(say)put('這一篇之前已經收過嗎哪了。');return}if(T.length>=2){put('聽完了！今天聽道的嗎哪已經滿 80，這篇不再加。');return}T.push({k,t:hoName(x)});S.hdel=(S.hdel||[]).filter(y=>y!==k);touch();all();put('聽完一篇，多了 40 嗎哪！記得按「送出」。')}
 function hoHeard(c){const d=c-hlast;hlast=c;if(d>0&&d<5)HO.t[hver]=(HO.t[hver]||0)+d}
 function hoFin(c,L){if(!hi||!L||c/L<=.97)return;const Q=L===1?np.len:L;const id=hi[5][0][1],first=!HO.done[id];HO.done[id]=1;if((HO.t[hver]||0)>=Q*.8)hoGain(hi);else if(first)$('hgot').textContent='這一篇有跳過的地方，聽滿八成才會加嗎哪。'}
 function hoSkip(n){if(!hi)return;const L=hoLen();if(HA.getAttribute('src')&&HA.readyState){HA.currentTime=Math.max(0,Math.min(L-1,HA.currentTime+n));hoKeep()}else{const p=HO.pos[hver]?.[0]||0;HO.pos[hver]=[Math.max(0,Math.min(L-1,p+n)),L]}hoDraw()}
@@ -1259,7 +1262,8 @@ let idMsg='',idBusy=false,idSure='',liffOn=null;
 function idUse(r){
  const was=ID?.name;if(typeof r.heard==='string'){HO.got={};for(const x of r.heard.split(' '))if(x)HO.got[x.split('.')[0]]=1;hoSave();if(HL)hoMark()}ID={token:r.token||ID?.token,name:r.name||'',team:r.team||'',line:r.line||'',wait:r.wait||'',free:r.free||[],locked:!!r.locked,all:r.all||null,admin:r.admin||null,info:'pub'in r,zoom:/^https:\/\/([a-z0-9]+\.)?zoom\.us\//.test(r.zoom||'')?r.zoom:'',pub:!!r.pub,cal:!!r.cal,mail:r.mail||'',mail2:r.mail2||'',tel:r.tel||'',face:r.face||'',up:!!r.up,remind:r.remind};if(ID.info&&ID.name&&r.ok){if(ID.face)FACE[ID.name]=ID.face;else delete FACE[ID.name]}
  if(ID.all){ALL=ID.all.map(x=>x[0]);TEAM={'銳奇家族':[],'複利家族':[],'無黨籍':[],'大祭司':[]};ID.all.forEach(([n,t])=>(TEAM[t]||TEAM['無黨籍']).push(n))}
- const own=S.owner||S.who;if(ID.name&&own&&own!==ID.name)Object.assign(S,{pray:0,sec:0,banked:0,sent:false,saved:false,ask:'',askD:undefined,told:false,days:[],reads:[{book:'',a:1,b:1,v:1,w:1}]});
+ const own=S.owner||S.who;if(ID.name&&own&&own!==ID.name)Object.assign(S,{lk:null,pray:0,sec:0,banked:0,sent:false,saved:false,ask:'',askD:undefined,told:false,days:[],reads:[{book:'',a:1,b:1,v:1,w:1}]});
+ if('today'in r&&ID.name)lkSet(r.today);
  if(ID.name)S.owner=ID.name;S.who=ID.name;idSave();return was!==ID.name}
 function idLoad(){document.body.classList.add('gated');const own=S.owner||S.who;S.owner=own;S.who='';try{const r=JSON.parse(localStorage.getItem(IK)||'null');if(r?.token)idUse(r)}catch{}}
 function idShow(changed){gateDraw();meDraw();if(changed){jotStop();askDraw();chaps();care();if(pane==='board')board();if(ID?.name&&ID.team==='無黨籍')drawer('me')}save();all();if(ID?.name){pInit();planGet();if(changed&&pane!=='board')setTimeout(()=>board(),900)}planDraw()}
@@ -1447,11 +1451,11 @@ function boot(d){
   if(!S.who){$('dlg').close();$('scene').scrollIntoView({behavior:'smooth'});return}
   if(!total()&&!(S.hdel||[]).length){tell('還沒有禱告、讀經或聽道。按＋加上禱告時間，或先選今天讀的經文。',1);return}
   busy=true;tell('');rest();
-  const state=()=>JSON.stringify([S.who,S.day,qn(0),text(),askOut(),S.hear]),sent=state(),day=S.day,told=!!askOut(),end=(ok,m)=>{busy=false;if(ok){S.told=told;S.hdel=[];for(const x of S.hear||[])HO.got[x.k]=1;hoSave()}S.sent=ok&&sent===state();if(ok){S.days=[...new Set([...S.days,day])].slice(-40)}rest();us();save();tell(m,!ok);if(ok){warAt=0;setTimeout(()=>board(true),1500);setTimeout(()=>board(true),9e3)}if(ok){S.st={d:day,n:total()};save();coin(8);buzz([40,40,80]);burst(innerWidth/2,innerHeight*.4,30)}if(ok)$('gift').scrollIntoView({block:'center',behavior:'smooth'})};
+  const state=()=>JSON.stringify([S.who,S.day,qn(0),text(),askOut(),S.hear]),sent=state(),day=S.day,told=!!askOut(),end=(ok,m)=>{busy=false;if(ok){S.told=told;S.hdel=[];for(const x of S.hear||[])HO.got[x.k]=1;hoSave()}S.sent=ok;if(ok){S.days=[...new Set([...S.days,day])].slice(-40)}rest();us();save();tell(m,!ok);if(ok){warAt=0;setTimeout(()=>board(true),1500);setTimeout(()=>board(true),9e3)}if(ok){S.st={d:day,n:total()};save();coin(8);buzz([40,40,80]);burst(innerWidth/2,innerHeight*.4,30)}if(ok)$('gift').scrollIntoView({block:'center',behavior:'smooth'})};
   const stop=new AbortController(),clock=setTimeout(()=>stop.abort(),45000);
   // text/plain 不觸發預檢；不帶 cookie，登入幾個 Google 帳號都沒關係
   fetch(API,{method:'POST',credentials:'omit',signal:stop.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({token:ID?.token,who:S.who,day:S.day,pray:qn(0)/4,read:paste()||'',hear:S.hear||[],hdel:S.hdel||[],word:askOut()?'【代禱事項】\n'+nums(askOut()):'',ask:askOut(),hide:!askOut()&&!!S.told})})
-   .then(r=>r.json()).then(r=>{if(r.login&&GATE){busy=false;$('dlg').close();out(r.message);return}end(!!r.ok,String(r.message||'沒有送出成功，請再按一次。'));if(r.ok)pull()})
+   .then(r=>r.json()).then(r=>{if(r.login&&GATE){busy=false;$('dlg').close();out(r.message);return}if(r.done){if(!r.ok){busy=false;lkSet(r.done);S.saved=true;save();all();us();tell(r.message);warAt=0;board(true);return}lkSet(r.done)}end(!!r.ok,String(r.message||'沒有送出成功，請再按一次。'));if(r.ok)pull()})
    .catch(()=>end(false,'連線中斷，不確定有沒有送出。請再按一次，不會重複計分。')).finally(()=>clearTimeout(clock));
  };
  $('less').onclick=()=>{S.pray=Math.max(0,S.pray-1);touch();all()};$('more').onclick=()=>{S.pray++;touch();all()};
