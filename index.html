@@ -480,6 +480,7 @@ body{font-family:Jost,-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans 
 .r1{display:flex;gap:3px}.r1>div{display:flex;justify-content:space-between;align-items:center;min-width:0;height:44px;padding:0 10px;font-size:18px;font-weight:800;color:#161616}.r1>div b{font-size:16px;font-weight:600}.rs{margin-top:6px}.rs span{min-width:0;font-size:14px;color:#5a554b}
 #wrf{display:grid;gap:2px}#wrf>div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 10px;padding:10px 0;border-bottom:1px solid #1616162e}#wrf b{font-size:16px;font-weight:700}.rd{display:flex;gap:4px;justify-self:end}.rd i{width:16px;height:16px;border:1.5px solid #161616;background:#fbf9f3}.rd i.on{background:var(--c)}.rq{grid-column:1/-1;font-size:16px;color:#5a554b;font-variant-numeric:tabular-nums}.rq strong{font-size:22px;font-weight:800;color:#161616}
 .r4{list-style:none;margin:0;padding:0;display:flex;align-items:flex-end;gap:3px}.r4 li{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;font-size:14px;font-weight:600;line-height:1.25;color:#161616}.r4 li::after{content:'';order:1;height:16px;margin-top:5px;background:var(--c)}.r4 li:nth-child(2)::after{height:26px}.r4 li:nth-child(3)::after{height:36px}.r4 li:nth-child(4)::after{height:46px}.r4 li:nth-child(5)::after{height:60px}.r4 b{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}</style>
+<style>#lens button{min-width:96px;max-width:none}@media(max-width:719px){#lens button{min-width:0}}</style>
 <aside id="drawer" aria-label="禱告幫手"><button id="shut" aria-label="關閉">✕</button>
 <div class="pane" data-p="music" inert><section id="music"><div class="wrap"><h2>詩歌</h2><div id="player" hidden></div><input id="sq" class="sb" type="search" autocomplete="off" enterkeyhint="search" aria-label="搜尋詩歌" placeholder="搜尋歌名或教會"><div id="sk" role="group" aria-label="詩歌類別"><button data-k="敬拜" aria-pressed="true">敬拜</button><button data-k="讚美" aria-pressed="false">讚美</button></div><p id="sn" role="status"></p><div id="songs2" class="songs"></div></div></section></div>
 <div class="pane" data-p="guide" inert><section id="guide"><div class="wrap"><header><h2>禱告轉盤</h2><p>轉一下，或直接點一個主題。</p></header>
@@ -1369,7 +1370,7 @@ function boot(d){
  if(!GATE)$('names').onclick=e=>{const n=e.target.dataset.who;if(!n)return;jotStop();S.who=$('who').value=n;S.sent=false;tell('');cnote('');all();care();$('run').focus({preventScroll:true})};
  $('mic').hidden=!(window.SpeechRecognition||window.webkitSpeechRecognition);$('mic').onclick=listen;face(5);$('roll').onclick=rollDie;
  let wait;$('said').oninput=e=>{if(ear)return;clearTimeout(wait);const v=e.target.value;wait=setTimeout(()=>showRef(v),500)};$('said').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){clearTimeout(wait);showRef(e.target.value);e.target.blur()}};
- $('lens').innerHTML=[5,10,15,30].map(n=>`<button id="len${n}" data-n="${n}">${n} 分</button>`).join('');
+ $('lens').innerHTML=[5,15,30].map(n=>`<button id="len${n}" data-n="${n}">${n} 分鐘</button>`).join('');if(S.len===10&&!S.on&&S.left===600&&!S.g){S.len=15;S.left=900}
  $('lens').onclick=e=>{const n=+e.target.dataset.n;if(n){S.g=null;S.len=n;S.left=n*60;S.banked=0;all();guide()}};
  $('run').onclick=()=>{hold=false;toggle()};
  $('end').onclick=()=>bank(spent());
