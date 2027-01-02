@@ -895,7 +895,7 @@ function prog(){
 const MS={"20":["凡求告耶和華的，就是誠心求告他的，耶和華便與他們相近。","詩篇 145:18"],"40":["你們眾民當時時倚靠他，在他面前傾心吐意；神是我們的避難所。","詩篇 62:8"],"60":["你當默然倚靠耶和華，耐性等候他","詩篇 37:7"],"80":["但那等候耶和華的必重新得力。","以賽亞書 40:31"],"100":["神並非不公義，竟忘記你們所做的工和你們為他名所顯的愛心","希伯來書 6:10"]};
 // 音效：一分鐘四個音往上走，滿一分鐘多一個和弦。FX.on 存在這支手機
 const FX={on:true,t:0};try{FX.on=localStorage.getItem('manna-sfx')!=='0'}catch{}
-function coin(n=1,at=0){if(!FX.on)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const d=ac.destination;for(let i=0;i<n;i++){const t0=ac.currentTime+at+i*(.085+Math.random()*.03),b=2250*(1+Math.random()*.07);for(const[dt,k,v]of[[0,1,.6],[.06,1.26,1]])for(const[m,a,l]of[[1,1,.5],[1.51,.55,.38],[2.33,.4,.24],[3.19,.22,.13]]){const o=ac.createOscillator(),g=ac.createGain(),t=t0+dt;o.frequency.value=b*k*m;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.085*a*v,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+l);o.connect(g).connect(d);o.start(t);o.stop(t+l+.03)}}}catch{}}
+function coin(n=1,at=0){if(!FX.on)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume();const d=ac.createDynamicsCompressor(),lp=ac.createBiquadFilter();d.threshold.value=-9;d.ratio.value=8;lp.type='lowpass';lp.frequency.value=7500;lp.connect(d).connect(ac.destination);for(let i=0;i<n;i++){const t=ac.currentTime+.01+at+i*.13,f=1047*2**([0,2,4,5,7,9,11,12][i%8]/12),last=i===n-1,L=last?.55:.16,o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.setValueAtTime(f,t);o.frequency.setValueAtTime(f*1.5,t+.065);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.004);g.gain.setValueAtTime(.16,t+.085);g.gain.exponentialRampToValueAtTime(.0001,t+.065+L);o.connect(g).connect(lp);o.start(t);o.stop(t+.1+L)}}catch{}}
 function ding(fs,gap=.09,vol=.13,len=.7){if(!FX.on||!ac)return;try{fs.forEach((f,i)=>{const n=ac.currentTime+i*gap;for(const[m,v]of[[1,1],[2,.28],[3,.09]]){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f*m;g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(vol*v,n+.012);g.gain.exponentialRampToValueAtTime(.0001,n+len/m);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+len+.05)}})}catch{}}
 const buzz=p=>{try{navigator.vibrate?.(p)}catch{}};
 const fxBox=()=>$('dlgw').open?$('dlgw'):document.body;
@@ -968,7 +968,7 @@ function sand(s,min){
  sandMin=min;if(!flipping)put(s/60)}
 // 跟著捲動的沙漏小球。S.free：不設時間，往上累加，暫停就收好
 let seeClock=true,hold=false,wasOpen=false;
-const sound=()=>{try{ac??=new(window.AudioContext||webkitAudioContext)();ac.resume()}catch{}};
+const sound=()=>{try{ac??=new(window.AudioContext||webkitAudioContext)();ac.resume()}catch{}};addEventListener('pointerdown',()=>{if(FX.on)sound()},true);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ac&&ac.state!=='running')ac.resume().catch(()=>{})});
 const settle=()=>{if(S.on||S.left<S.len*60)bank(spent())};
 // 重置。S.sp 是今天最後一次送出時的禱告時間，重置不會低過它
 function toggle(free){sound();
